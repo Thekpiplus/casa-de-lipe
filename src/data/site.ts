@@ -19,6 +19,36 @@ export const site = {
   hero: IMG('2350'),
   story: IMG('2597x800x600'),
   staff: IMG('2472'),
+  booking: {
+    baseUrl: 'https://ibe.hoteliers.guru/ibe/search-room-rate',
+    hotelId: '5346',
+    language: 'en',
+  },
+}
+
+/** Build Hoteliers.Guru IBE search URL (same engine as casadelipe.com). */
+export function bookingUrl(opts?: {
+  checkIn?: string
+  checkOut?: string
+  rooms?: number | string
+  adults?: number | string
+  children?: number | string
+  promoCode?: string
+}) {
+  const params = new URLSearchParams({
+    hotel_id: site.booking.hotelId,
+    language: site.booking.language,
+    check_in: opts?.checkIn ?? '',
+    check_out: opts?.checkOut ?? '',
+    chknoofroom: String(opts?.rooms ?? 1),
+    total_adult: String(opts?.adults ?? 2),
+    total_child: String(opts?.children ?? 0),
+  })
+  if (opts?.promoCode) params.set('promoCode', opts.promoCode)
+  // Drop empty date params so the IBE can use its own defaults
+  if (!opts?.checkIn) params.delete('check_in')
+  if (!opts?.checkOut) params.delete('check_out')
+  return `${site.booking.baseUrl}?${params.toString()}`
 }
 
 export type Villa = {

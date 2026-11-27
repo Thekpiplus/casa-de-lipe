@@ -1,6 +1,6 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import { villas } from '../data/site'
+import { bookingUrl, villas } from '../data/site'
 
 export default function StayDetailPage() {
   const { slug } = useParams()
@@ -25,9 +25,9 @@ export default function StayDetailPage() {
               ))}
             </div>
             <p style={{ marginTop: 28 }}>
-              <Link className="book-now" to={`/contact?intent=booking&villa=${villa.slug}`}>
+              <a className="book-now" href={bookingUrl()} target="_blank" rel="noreferrer">
                 Reserve this villa
-              </Link>
+              </a>
             </p>
           </div>
           <aside className="side-card">

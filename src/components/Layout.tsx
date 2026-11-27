@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { experiences, site, villas, weddings } from '../data/site'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { bookingUrl, experiences, site, villas, weddings } from '../data/site'
 
 const nav = [
   { to: '/', label: 'Home' },
@@ -45,7 +45,6 @@ function todayISO(offset = 0) {
 
 export default function Layout() {
   const location = useLocation()
-  const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const [checkIn, setCheckIn] = useState(todayISO(0))
   const [checkOut, setCheckOut] = useState(todayISO(1))
@@ -58,8 +57,15 @@ export default function Layout() {
 
   function goBook(e?: FormEvent) {
     e?.preventDefault()
-    const params = new URLSearchParams({ checkIn, checkOut, guests, intent: 'booking' })
-    navigate(`/contact?${params.toString()}`)
+    const adults = Number(guests) || 2
+    const rooms = Math.max(1, Math.ceil(adults / 2))
+    window.location.href = bookingUrl({
+      checkIn,
+      checkOut,
+      rooms,
+      adults,
+      children: 0,
+    })
   }
 
   return (
@@ -98,9 +104,9 @@ export default function Layout() {
             </div>
           ))}
         </nav>
-        <Link className="book-now" to="/contact?intent=booking">
+        <a className="book-now" href={bookingUrl()} target="_blank" rel="noreferrer">
           Book Now
-        </Link>
+        </a>
         <button
           className="menu-toggle"
           aria-label="Open menu"
@@ -128,9 +134,9 @@ export default function Layout() {
             ))}
           </div>
         ))}
-        <Link to="/contact?intent=booking" onClick={() => setOpen(false)}>
+        <a href={bookingUrl()} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
           Book Now
-        </Link>
+        </a>
       </nav>
 
       <div className="booking-bar">

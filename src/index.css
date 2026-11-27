@@ -1,15 +1,19 @@
 :root {
-  --cream: #f6f3ee;
-  --sand: #ebe4d6;
-  --bar: #e8e0d2;
-  --paper: #fbfaf7;
-  --ink: #161513;
-  --muted: #6d675f;
-  --line: #ddd6c8;
-  --gold: #b08d57;
-  --orange: #e87722;
-  --orange-hover: #d26614;
-  --dark: #111111;
+  /* Logo-led palette: ocean blue + coral red on clear cool surfaces */
+  --cream: #f4f7fb;
+  --sand: #e8eef6;
+  --bar: #e6edf6;
+  --paper: #ffffff;
+  --ink: #142238;
+  --muted: #5b6678;
+  --line: #d4dce8;
+  --gold: #3060b4;
+  --orange: #3060b4;
+  --orange-hover: #254d96;
+  --coral: #e21824;
+  --coral-hover: #c4141f;
+  --teal: #3aa0b8;
+  --dark: #101926;
   --white: #ffffff;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Outfit', system-ui, sans-serif;
@@ -99,6 +103,7 @@ p {
   z-index: 40;
   height: var(--header);
   background: var(--white);
+  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -138,7 +143,7 @@ p {
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #8a847a;
+  color: var(--muted);
 }
 
 .nav {
@@ -170,7 +175,8 @@ p {
 
 .nav-link.active,
 .nav-link:hover {
-  border-bottom-color: var(--ink);
+  color: var(--orange);
+  border-bottom-color: var(--orange);
 }
 
 .caret {
@@ -189,7 +195,7 @@ p {
   min-width: 260px;
   background: var(--white);
   padding: 14px 0;
-  box-shadow: 0 18px 40px rgba(22, 21, 19, 0.12);
+  box-shadow: 0 18px 40px rgba(20, 34, 56, 0.12);
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
@@ -207,12 +213,12 @@ p {
   display: block;
   padding: 8px 22px;
   font-size: 13px;
-  color: #3f3b36;
+  color: var(--ink);
   letter-spacing: 0.02em;
 }
 
 .dropdown a:hover {
-  color: var(--orange);
+  color: var(--coral);
 }
 
 .book-now {
@@ -277,7 +283,8 @@ p {
   top: var(--header);
   z-index: 30;
   height: var(--bar-h);
-  background: var(--bar);
+  background: linear-gradient(180deg, #eef3f9 0%, var(--bar) 100%);
+  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -296,7 +303,7 @@ p {
   gap: 10px;
   padding: 0 22px;
   min-width: 190px;
-  border-right: 1px solid rgba(22, 21, 19, 0.08);
+  border-right: 1px solid rgba(20, 34, 56, 0.08);
   background: transparent;
 }
 
@@ -304,7 +311,7 @@ p {
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #7a7368;
+  color: var(--muted);
 }
 
 .book-field input,
@@ -318,7 +325,7 @@ p {
 }
 
 .book-check {
-  background: var(--ink);
+  background: var(--coral);
   color: var(--white);
   border: 0;
   padding: 0 28px;
@@ -326,10 +333,11 @@ p {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  transition: background 0.2s;
 }
 
 .book-check:hover {
-  background: #000;
+  background: var(--coral-hover);
 }
 
 .icon-cal,
