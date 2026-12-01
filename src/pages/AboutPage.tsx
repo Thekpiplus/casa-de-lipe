@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { IMG, site } from '../data/site'
 
@@ -10,7 +11,7 @@ export default function AboutPage() {
         <div className="wrap split">
           <div>
             <p className="eyebrow">Welcome to our Casa</p>
-            <h2>A tropical beach paradise with contemporary, cosy architecture</h2>
+            <SectionHeading>A tropical beach paradise with contemporary, cosy architecture</SectionHeading>
             <p className="lead">
               Casa De Lipe edges on the sunset side of Lipe Island, 80 kilometres west of Satun
               Province. The island is known as the Maldives of Thailand for its crystal-clear
@@ -32,7 +33,7 @@ export default function AboutPage() {
           <img src={site.story} alt="Pool villa at Casa De Lipe" />
           <div>
             <p className="eyebrow">Getting here</p>
-            <h2>Hat Yai or Trang, then the sea</h2>
+            <SectionHeading>Hat Yai or Trang, then the sea</SectionHeading>
             <p className="lead">
               Guests travel to Hat Yai International Airport or Trang Airport, then take the
               resort’s limousine for a seamless drive to Pakbara Pier, followed by the ferry to Koh

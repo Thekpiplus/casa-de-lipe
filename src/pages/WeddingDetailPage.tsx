@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { weddings } from '../data/site'
 
@@ -14,7 +15,7 @@ export default function WeddingDetailPage() {
         <div className="wrap detail-grid">
           <div>
             <p className="lead">{item.capacity}</p>
-            <h2>{item.name}</h2>
+            <SectionHeading>{item.name}</SectionHeading>
             <p className="lead">{item.summary}</p>
             <p className="lead">{item.description}</p>
             <p style={{ marginTop: 28 }}>

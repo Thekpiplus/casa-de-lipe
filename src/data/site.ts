@@ -3,7 +3,7 @@ export const IMG = (id: string, ext = 'jpg') =>
 
 export const site = {
   name: 'Casa De Lipe',
-  tagline: 'Pool Villa · Resort Residence · Koh Lipe',
+  tagline: 'The Ultimate Sunset Pool Villa Residence on Koh Lipe',
   phone: '(+66) 63-649-5942',
   phoneHref: 'tel:+66636495942',
   email: 'casadelipe@gmail.com',
@@ -16,7 +16,17 @@ export const site = {
     line: 'https://line.me/R/ti/p/@123lfhjq',
   },
   logo: IMG('2348', 'png'),
-  hero: IMG('2350'),
+  hero: '/images/hero-aerial.jpg?v=6',
+  /** Used when heroVideo is empty — crossfade slideshow on the homepage. */
+  heroSlides: [
+    '/images/hero-aerial.jpg?v=6',
+    '/images/hero-slide-2.jpg?v=3',
+    '/images/hero-slide-3.jpg?v=2',
+    '/images/hero-slide-4.jpg',
+    '/images/hero-slide-5.jpg',
+  ],
+  /** Drop an MP4 at public/videos/casa-de-lipe-hero.mp4 (or set a remote URL). */
+  heroVideo: '',
   story: IMG('2597x800x600'),
   staff: IMG('2472'),
   booking: {
@@ -34,10 +44,11 @@ export function bookingUrl(opts?: {
   adults?: number | string
   children?: number | string
   promoCode?: string
+  language?: string
 }) {
   const params = new URLSearchParams({
     hotel_id: site.booking.hotelId,
-    language: site.booking.language,
+    language: opts?.language ?? site.booking.language,
     check_in: opts?.checkIn ?? '',
     check_out: opts?.checkOut ?? '',
     chknoofroom: String(opts?.rooms ?? 1),
@@ -74,8 +85,8 @@ export const villas: Villa[] = [
     type: 'Pool Villa',
     guests: '2 Persons',
     bed: 'King Bed',
-    image: IMG('2356x380x400', ''),
-    gallery: [IMG('2356x380x400', ''), IMG('2475'), IMG('2476'), IMG('2477')],
+    image: '/images/oceanfront-pool-villa.jpg?v=3',
+    gallery: ['/images/oceanfront-pool-villa.jpg?v=3'],
     summary:
       'Situated on the private corner of Casa De Lipe, these villas promise the most secluded corner of the property.',
     description:
@@ -96,8 +107,8 @@ export const villas: Villa[] = [
     type: 'Pool Villa',
     guests: '2 Persons',
     bed: 'King Bed',
-    image: IMG('2375x380x400', ''),
-    gallery: [IMG('2375x380x400', ''), IMG('2478'), IMG('2479'), IMG('2480')],
+    image: '/images/deluxe-ocean-pool-villa.jpg?v=1',
+    gallery: ['/images/deluxe-ocean-pool-villa.jpg?v=1'],
     summary:
       'Located near the resort swimming pool, where everyone can unwind in peaceful time.',
     description:
@@ -118,8 +129,8 @@ export const villas: Villa[] = [
     type: 'Pool Villa',
     guests: '2 Persons',
     bed: 'King or Twin',
-    image: IMG('2388x380x400', ''),
-    gallery: [IMG('2388x380x400', ''), IMG('2481'), IMG('2482'), IMG('2483')],
+    image: '/images/superior-ocean-pool-villa.jpg?v=1',
+    gallery: ['/images/superior-ocean-pool-villa.jpg?v=1'],
     summary:
       'Vistas of a private pool from a spacious balcony, framed by tropical lush and the ocean from the hill.',
     description:
@@ -147,8 +158,8 @@ export const villas: Villa[] = [
     type: 'Family Villa',
     guests: '4 Persons',
     bed: 'Two King Beds',
-    image: IMG('2405x380x400', ''),
-    gallery: [IMG('2405x380x400', ''), IMG('2484'), IMG('2485'), IMG('2486')],
+    image: '/images/deluxe-family-ocean-pool-villa.jpg?v=1',
+    gallery: ['/images/deluxe-family-ocean-pool-villa.jpg?v=1'],
     summary:
       'Unhindered views of verdant landscape and shoreline from a private terrace and pool.',
     description:
@@ -176,8 +187,8 @@ export const villas: Villa[] = [
     type: 'Family Villa',
     guests: '4 Persons',
     bed: 'Two King Beds',
-    image: IMG('2414x380x400', ''),
-    gallery: [IMG('2414x380x400', ''), IMG('2487'), IMG('2488'), IMG('2489')],
+    image: '/images/superior-family-ocean-pool-villa.jpg?v=1',
+    gallery: ['/images/superior-family-ocean-pool-villa.jpg?v=1'],
     summary:
       'A tranquil family villa with a private terrace pool looking out to landscape and sea.',
     description:
@@ -200,46 +211,79 @@ export const villas: Villa[] = [
   },
 ]
 
-export type Experience = {
+export type DiningVenue = {
   slug: string
   name: string
-  category: 'dining' | 'wellness' | 'sea'
   kicker: string
   image: string
+  gallery?: string[]
+  /** Extra photos shown below copy (lightbox) */
+  photos?: string[]
   summary: string
   description: string
   details?: string[]
+  sections?: { title: string; body: string }[]
   hours?: { label: string; time: string }[]
 }
 
-export const experiences: Experience[] = [
+export const diningVenues: DiningVenue[] = [
   {
     slug: 'the-deck',
     name: 'The Deck',
-    category: 'dining',
     kicker: 'All-Day Dining Restaurant',
-    image: IMG('2619x380x400', ''),
+    image: '/images/the-deck-1.jpg?v=2',
+    gallery: [
+      '/images/the-deck-1.jpg?v=2',
+      '/images/the-deck-2.jpg?v=3',
+      '/images/the-deck-3.jpg?v=2',
+    ],
+    photos: [
+      '/images/the-deck-1.jpg?v=2',
+      '/images/the-deck-2.jpg?v=3',
+      '/images/the-deck-3.jpg?v=2',
+      '/images/the-deck-photo-1.jpg?v=1',
+      '/images/the-deck-photo-2.jpg?v=1',
+      '/images/the-deck-photo-3.jpg?v=1',
+      '/images/the-deck-photo-4.jpg?v=1',
+      '/images/the-deck-photo-5.jpg?v=1',
+      '/images/the-deck-photo-6.jpg?v=1',
+      '/images/the-deck-photo-7.jpg?v=1',
+      '/images/the-deck-photo-8.jpg?v=1',
+      '/images/the-deck-photo-9.jpg?v=1',
+      '/images/the-deck-photo-10.jpg?v=1',
+      '/images/the-deck-photo-11.jpg?v=1',
+      '/images/the-deck-photo-12.jpg?v=1',
+    ],
     summary:
-      'All-day dining beside the resort pool, with Thai, seafood, and international favourites looking out to Adang Island.',
+      'Located near resort’s swimming pool where everyone can unwind their peaceful time.',
     description:
-      'The Deck is Casa De Lipe’s all-day dining restaurant, set beside the swimming pool where guests unwind between the sea and the hill. Breakfast, lunch, and dinner are served in a relaxed tropical setting. Oceanfront Pool Villa guests may also reserve the Oceanfront Deck — a 180-degree panoramic scene overlooking Adang Island, the perfect setting for a private romantic dinner.',
+      'These rooms offer fantastic view across Adang Island. Enjoy the vista from your private balcony as you soak in the pool. Well appointed slide doors let you enjoy the view from your bed. These spacious rooms are perfect for 2 adults.',
     hours: [
       { label: 'Breakfast', time: '7.00 AM – 10.30 AM' },
       { label: 'Lunch', time: '11.00 AM – 2.00 PM' },
-      { label: 'Dinner', time: '5.00 PM – 8.00 PM' },
+      { label: 'Dinner', time: '5.00 PM – 8 PM' },
     ],
-    details: [
-      'All-day dining by the pool',
-      'Oceanfront Deck reserved for Oceanfront Pool Villa guests',
-      'Romantic dinner by the beach, balcony, or deck on request',
+    sections: [
+      {
+        title: 'Oceanfront Pool Villa Deck',
+        body: 'Reserved exclusively for Oceanfront Pool Villa guests, this spot offers a 180 degree panoramic scene of the overlooking the Adang Island. Perfect setting for romantic dinner.',
+      },
+      {
+        title: 'Special Romantic Dinner',
+        body: 'Indulge your culinary fantasies with the ultimate private fining experience by Casa de Lipe team. Orchestrate the dinning of your dream at the location of your choice. Romantic Dinner for two can be arranged by the beach, at your balcony or exclusively on the deck.',
+      },
     ],
   },
   {
     slug: 'the-red-bar',
     name: 'The Red Bar',
-    category: 'dining',
     kicker: 'Sunset Drinks',
-    image: IMG('2576x380x400', ''),
+    image: '/images/the-red-bar.jpg?v=2',
+    gallery: [
+      '/images/the-red-bar.jpg?v=2',
+      '/images/the-red-bar-2.jpg?v=2',
+      '/images/the-red-bar-3.jpg?v=2',
+    ],
     summary:
       'Beachfront alfresco bar for fresh juices, classic cocktails, and snacks as the sun drops into the Andaman.',
     description:
@@ -249,16 +293,32 @@ export const experiences: Experience[] = [
       { label: 'Dinner', time: '5.00 PM – 8.00 PM' },
     ],
   },
+]
+
+export type Experience = {
+  slug: string
+  name: string
+  category: 'wellness' | 'sea'
+  kicker: string
+  image: string
+  gallery?: string[]
+  summary: string
+  description: string
+  details?: string[]
+  hours?: { label: string; time: string }[]
+}
+
+export const experiences: Experience[] = [
   {
     slug: 'kayaking',
     name: 'Kayaking',
     category: 'sea',
     kicker: '60 mins',
-    image: IMG('2425x1190x600', ''),
+    image: '/images/exp-kayaking.jpg?v=1',
     summary:
-      'Make your own adventure. Explore the rich marine nature of Koh Lipe with our clear kayak.',
+      'Make your own adventures! Explore the rich marine nature of Koh Lipe with our clear kayak. It is an amazing experience for you to see the corals and fishes under the ocean from the kayak!',
     description:
-      'Make your own adventures. Explore the rich marine nature of Koh Lipe with our clear kayak. It is an amazing experience to see the corals and fishes under the ocean from the kayak, gliding above one of the most beautiful coastlines in Thailand.',
+      'Make your own adventures! Explore the rich marine nature of Koh Lipe with our clear kayak. It is an amazing experience for you to see the corals and fishes under the ocean from the kayak!',
     details: ['Duration: 60 minutes', 'Clear kayak over coral gardens', 'Best enjoyed in calm morning water'],
   },
   {
@@ -266,16 +326,16 @@ export const experiences: Experience[] = [
     name: 'Massage',
     category: 'wellness',
     kicker: 'Spa Treatment',
-    image: IMG('2426x1190x600', ''),
+    image: '/images/exp-massage.jpg?v=2',
     summary:
-      'Indulge in a rejuvenating spa treatment at your balcony or at our spa.',
+      'Indulge in rejuvenating spa treatment at your balcony or at our spa.',
     description:
-      'Indulge in rejuvenating spa treatments at your balcony or at our spa. Traditional Thai techniques and gentle oil work restore the body after a day at sea, with treatments arranged privately for two or for a quiet hour alone.',
+      'Indulge in rejuvenating spa treatment at your balcony or at our spa.',
     details: [
-      'Foot Massage · 60 mins',
-      'Traditional Thai Massage · 60 mins',
-      'Traditional Thai Massage Oil · 60 mins',
-      'Tension Reliever · 60 mins',
+      'Foot Massage: 60 mins',
+      'Traditional Thai Massage: 60 mins',
+      'Traditional Thai Massage Oil: 60 mins',
+      'Tension Reliever: 60 mins',
     ],
   },
   {
@@ -283,17 +343,19 @@ export const experiences: Experience[] = [
     name: 'Island Tour Join Trip',
     category: 'sea',
     kicker: '5–6 hours',
-    image: IMG('2423x1190x600', ''),
+    image: '/images/exp-island-tour-join.jpg?v=1',
     summary:
-      'A shared island day from our private beach, with snorkelling, a guide, and lunch on the water.',
+      'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
     description:
-      'Explore the islands around Koh Lipe on a shared trip departing from Casa De Lipe’s private beach. Duration is approximately 5–6 hours, depending on the tides and weather conditions.',
+      'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
     details: [
-      '9.30 AM depart from Casa De Lipe Private Beach',
-      '3.00 PM arrive back at Casa De Lipe',
-      'Includes transportation, guide, water, snorkelling equipment, life jacket, and lunch box',
-      'Reservation required at least 1 day in advance',
-      'Trip depends on weather conditions',
+      'Programme Outline:',
+      '9.30 am Depart from Casa de Lipe Private Beach',
+      '3.00 pm Arrive back at Casa de Lipe',
+      'Include: Transportation, guide, water, snorkelling equipment, life jacket',
+      'Include: Lunch box',
+      '*Reservation is required at least 1 day in advance.',
+      'Trip depends on weather conditions.',
     ],
   },
   {
@@ -301,17 +363,19 @@ export const experiences: Experience[] = [
     name: 'Island Tour Private Trip',
     category: 'sea',
     kicker: '5–6 hours · Private',
-    image: IMG('2419x1190x600', ''),
+    image: '/images/exp-island-tour-private.jpg?v=1',
     summary:
-      'A private island day for your party alone, departing from Casa De Lipe’s beach.',
+      'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
     description:
-      'The same island circuit, reserved entirely for your group. Duration is approximately 5–6 hours, depending on the tides and weather conditions — an unhurried way to see Tarutao’s waters without a shared boat.',
+      'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
     details: [
-      '9.30 AM depart from Casa De Lipe Private Beach',
-      '3.00 PM arrive back at Casa De Lipe',
-      'Includes transportation, guide, water, snorkelling equipment, life jacket, and lunch box',
-      'Reservation required at least 1 day in advance',
-      'Trip depends on weather conditions',
+      'Programme Outline:',
+      '9.30 am Depart from Casa de Lipe Private Beach',
+      '3.00 pm Arrive back at Casa de Lipe',
+      'Include: Transportation, guide, water, snorkelling equipment, life jacket',
+      'Include: Lunch box',
+      '*Reservation is required at least 1 day in advance.',
+      'Trip depends on weather conditions.',
     ],
   },
   {
@@ -319,15 +383,16 @@ export const experiences: Experience[] = [
     name: 'Sunset Catamaran Join Trip',
     category: 'sea',
     kicker: '2 hours',
-    image: IMG('2648x1190x600', ''),
+    image: '/images/exp-sunset-catamaran.jpg?v=1',
     summary:
-      'An exciting and relaxing evening at sea on a luxury catamaran as the Andaman turns gold.',
+      'Enjoy an exciting and relaxing day out at sea on a luxury catamaran. Discover the beautiful sunset in the middle of the Andaman ocean.',
     description:
-      'Enjoy an exciting and relaxing day out at sea on a luxury catamaran. Discover the beautiful sunset in the middle of the Andaman ocean. Duration is approximately 2 hours, depending on the tides and weather conditions.',
+      'Enjoy an exciting and relaxing day out at sea on a luxury catamaran. Discover the beautiful sunset in the middle of the Andaman ocean.',
     details: [
-      'Includes snack and transfer from the resort',
-      'Reservation required at least 1 day in advance',
-      'Trip depends on weather conditions',
+      'Duration: Approximately 2 hours, depending on the tides and weather conditions',
+      'Include: Snack and transfer from the resort',
+      '*Reservation is required at least 1 day in advance.',
+      'Trip depends on weather conditions.',
     ],
   },
 ]
@@ -416,7 +481,7 @@ export const faqs = [
   },
   {
     q: 'What time is breakfast, lunch, and dinner?',
-    a: 'The Deck serves breakfast 7.00–10.30 AM, lunch 11.00 AM–2.00 PM, and dinner 5.00–8.00 PM. The Red Bar serves lunch and dinner in the same afternoon and evening windows.',
+    a: 'Breakfast is served 7.00–10.30 AM, lunch 11.00 AM–2.00 PM, and dinner 5.00–8.00 PM.',
   },
   {
     q: 'Can you arrange island tours and kayaking?',
@@ -462,24 +527,60 @@ export const testimonials = [
       'A literal sanctuary at the edge of the Andaman. The moment you step into Casa De Lipe, the island slows down and the sunset takes over.',
     name: 'Jameson R.',
     source: 'Booking.com',
+    score: '8.9/10',
+    stars: 5,
   },
   {
     quote:
       'Best sunset on Koh Lipe. We walked to the private beach every evening, then slept to the sound of the sea with Adang Island on the horizon.',
     name: 'Elena V.',
     source: 'Agoda',
+    score: '8.8/10',
+    stars: 5,
   },
   {
     quote:
       'Ten villas, private pools, and service that appears exactly when you need it. We will be back next season.',
     name: 'Sarah M.',
     source: 'Direct Guest',
+    stars: 5,
   },
 ]
 
 export const distances = [
   { label: 'Private Beach', value: 'On the property', note: 'Sunset shore' },
   { label: 'Walking Street', value: '10 mins walk', note: 'Island centre' },
-  { label: 'Sunrise Beach', value: '20 mins walk', note: 'East coast' },
-  { label: 'Pakbara Pier', value: 'Ferry transfer', note: 'From Satun' },
+  { label: 'North Point Beach', value: '35 mins walk', note: 'From Hotel' },
+  { label: 'Koh Kai', value: 'Island day trip', note: 'Nearby islands' },
+]
+
+export const homeHighlights = [
+  {
+    title: 'Private Beach',
+    text: 'On the property. Sunset shore.',
+    image: '/images/highlight-private-beach-2.jpg?v=1',
+    to: '/location',
+    focus: 'focus-highlight-private',
+  },
+  {
+    title: 'Walking Street',
+    text: '10 mins walk. Island centre.',
+    image: '/images/highlight-walking-street.jpg?v=1',
+    to: '/location',
+    focus: 'focus-highlight-walking',
+  },
+  {
+    title: 'North Point Beach',
+    text: '35 mins walk. From Hotel.',
+    image: '/images/highlight-private-beach.jpg?v=1',
+    to: '/location',
+    focus: 'focus-highlight-beach',
+  },
+  {
+    title: 'Koh Kai',
+    text: 'Island day trip. Nearby islands.',
+    image: '/images/highlight-koh-kai.jpg?v=1',
+    to: '/experiences/island-tour-join',
+    focus: 'focus-highlight-kai',
+  },
 ]

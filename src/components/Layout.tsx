@@ -1,28 +1,34 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { bookingUrl, experiences, site, villas, weddings } from '../data/site'
+import { DatePicker } from './DatePicker'
+import { GuestPicker } from './GuestPicker'
+import { SmoothScroll } from './SmoothScroll'
+import { SocialLinks } from './SocialLinks'
+import { bookingUrl, diningVenues, site, villas } from '../data/site'
+import { LangFlag } from '../i18n/flags'
+import { languages, useLanguage, type Lang } from '../i18n/LanguageContext'
+
+const bookingLang: Record<Lang, string> = {
+  en: 'en',
+  th: 'th',
+  zh: 'zh_CN',
+}
 
 const nav = [
   { to: '/', label: 'Home' },
   {
     to: '/stays',
-    label: 'Stays',
+    label: 'Villas',
     children: villas.map((v) => ({ to: `/stays/${v.slug}`, label: v.name })),
   },
   {
-    to: '/experiences',
-    label: 'Experiences',
-    children: experiences.map((e) => ({ to: `/experiences/${e.slug}`, label: e.name })),
+    to: '/dining',
+    label: 'Dining',
+    children: diningVenues.map((d) => ({ to: `/dining/${d.slug}`, label: d.name })),
   },
-  {
-    to: '/events',
-    label: 'Events',
-    children: [
-      { to: '/events', label: 'Special Events' },
-      ...weddings.map((w) => ({ to: `/events/${w.slug}`, label: w.name })),
-    ],
-  },
-  { to: '/offers', label: 'Offers' },
+  { to: '/experiences', label: 'Experiences' },
+  { to: '/events', label: 'Special Events' },
+  { to: '/offers', label: 'Special Offers' },
   { to: '/gallery', label: 'Gallery' },
   {
     to: '/about',
@@ -30,7 +36,6 @@ const nav = [
     children: [
       { to: '/about', label: 'Our Story' },
       { to: '/location', label: 'Location' },
-      { to: '/faq', label: 'FAQ' },
       { to: '/villas-for-sale', label: 'Villas For Sale' },
     ],
   },
@@ -45,6 +50,7 @@ function todayISO(offset = 0) {
 
 export default function Layout() {
   const location = useLocation()
+  const { lang, setLang } = useLanguage()
   const [open, setOpen] = useState(false)
   const [checkIn, setCheckIn] = useState(todayISO(0))
   const [checkOut, setCheckOut] = useState(todayISO(1))
@@ -52,7 +58,6 @@ export default function Layout() {
 
   useEffect(() => {
     setOpen(false)
-    window.scrollTo(0, 0)
   }, [location.pathname])
 
   function goBook(e?: FormEvent) {
@@ -65,11 +70,13 @@ export default function Layout() {
       rooms,
       adults,
       children: 0,
+      language: bookingLang[lang],
     })
   }
 
   return (
     <>
+      <SmoothScroll />
       <a className="skip" href="#main">
         Skip to content
       </a>
@@ -104,9 +111,26 @@ export default function Layout() {
             </div>
           ))}
         </nav>
-        <a className="book-now" href={bookingUrl()} target="_blank" rel="noreferrer">
-          Book Now
-        </a>
+        <div className="lang-switch" role="group" aria-label="Language">
+          {languages.map((item, index) => (
+            <span className="lang-item" key={item.code}>
+              {index > 0 ? (
+                <span className="lang-divider" aria-hidden="true">
+                  |
+                </span>
+              ) : null}
+              <button
+                type="button"
+                className={`lang-option${item.code === lang ? ' active' : ''}`}
+                aria-pressed={item.code === lang}
+                onClick={() => setLang(item.code)}
+              >
+                <LangFlag code={item.code} />
+                {item.short}
+              </button>
+            </span>
+          ))}
+        </div>
         <button
           className="menu-toggle"
           aria-label="Open menu"
@@ -134,60 +158,86 @@ export default function Layout() {
             ))}
           </div>
         ))}
-        <a href={bookingUrl()} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
-          Book Now
-        </a>
+        <div className="mobile-lang">
+          {languages.map((item) => (
+            <button
+              key={item.code}
+              type="button"
+              className={item.code === lang ? 'active' : undefined}
+              onClick={() => {
+                setLang(item.code)
+                setOpen(false)
+              }}
+            >
+              <LangFlag code={item.code} />
+              {item.label}
+            </button>
+          ))}
+        </div>
       </nav>
 
       <div className="booking-bar">
-        <form onSubmit={goBook}>
-          <div className="book-field">
-            <svg className="icon-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <rect x="3" y="5" width="18" height="16" rx="1" />
-              <path d="M3 9h18M8 3v4M16 3v4" />
-            </svg>
-            <div>
-              <label htmlFor="checkin">Check in</label>
-              <input
-                id="checkin"
-                type="date"
-                value={checkIn}
-                onChange={(e) => setCheckIn(e.target.value)}
-              />
+        <form className="booking-form" onSubmit={goBook}>
+          <div className="book-dates">
+            <div className="book-field">
+              <svg className="icon-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M3 9h18M8 3v4M16 3v4" />
+              </svg>
+              <div className="book-field-text">
+                <DatePicker
+                  id="checkin"
+                  label="Check-in"
+                  value={checkIn}
+                  min={todayISO(0)}
+                  onChange={(next) => {
+                    setCheckIn(next)
+                    if (checkOut <= next) {
+                      const d = new Date(`${next}T12:00:00`)
+                      d.setDate(d.getDate() + 1)
+                      const y = d.getFullYear()
+                      const m = String(d.getMonth() + 1).padStart(2, '0')
+                      const day = String(d.getDate()).padStart(2, '0')
+                      setCheckOut(`${y}-${m}-${day}`)
+                    }
+                  }}
+                />
+              </div>
+            </div>
+            <span className="book-date-arrow" aria-hidden="true">
+              →
+            </span>
+            <div className="book-field">
+              <svg className="icon-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M3 9h18M8 3v4M16 3v4" />
+              </svg>
+              <div className="book-field-text">
+                <DatePicker
+                  id="checkout"
+                  label="Check-out"
+                  value={checkOut}
+                  min={checkIn || todayISO(1)}
+                  onChange={setCheckOut}
+                />
+              </div>
             </div>
           </div>
-          <div className="book-field">
-            <svg className="icon-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <rect x="3" y="5" width="18" height="16" rx="1" />
-              <path d="M3 9h18M8 3v4M16 3v4" />
-            </svg>
-            <div>
-              <label htmlFor="checkout">Check out</label>
-              <input
-                id="checkout"
-                type="date"
-                value={checkOut}
-                onChange={(e) => setCheckOut(e.target.value)}
-              />
-            </div>
-          </div>
-          <div className="book-field">
-            <svg className="icon-guest" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <div className="book-field book-field-guests">
+            <svg className="icon-guest" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <circle cx="12" cy="8" r="3.2" />
               <path d="M5 19c.8-3.2 3.4-5 7-5s6.2 1.8 7 5" />
             </svg>
-            <div>
-              <label htmlFor="guests">Guests</label>
-              <select id="guests" value={guests} onChange={(e) => setGuests(e.target.value)}>
-                {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <option key={n} value={n}>
-                    {n} {n === 1 ? 'Adult' : 'Adults'}
-                  </option>
-                ))}
-              </select>
+            <div className="book-field-text">
+              <GuestPicker id="guests" value={guests} onChange={setGuests} />
             </div>
           </div>
           <button className="book-check" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M3 10h18M8 3v4M16 3v4" strokeLinecap="round" />
+              <path d="M9.5 15.5l1.8 1.8 3.7-3.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             Check Availability
           </button>
         </form>
@@ -200,7 +250,9 @@ export default function Layout() {
       <footer className="footer">
         <div className="wrap footer-grid">
           <div>
-            <p className="eyebrow">Casa De Lipe</p>
+            <Link to="/" className="footer-logo" aria-label="Casa De Lipe home">
+              <img src={site.logo} alt="Casa De Lipe" />
+            </Link>
             <h3>The only sunset-side pool villa residence on Koh Lipe.</h3>
             <p>
               An exclusive ten-villa retreat on the west shore of Lipe Island, where private luxury,
@@ -211,7 +263,10 @@ export default function Layout() {
             <p className="col-title">Explore</p>
             <ul>
               <li>
-                <Link to="/stays">Stays</Link>
+                <Link to="/stays">Villas</Link>
+              </li>
+              <li>
+                <Link to="/dining">Dining</Link>
               </li>
               <li>
                 <Link to="/experiences">Experiences</Link>
@@ -220,7 +275,7 @@ export default function Layout() {
                 <Link to="/events">Weddings</Link>
               </li>
               <li>
-                <Link to="/offers">Offers</Link>
+                <Link to="/offers">Special Offers</Link>
               </li>
               <li>
                 <Link to="/gallery">Gallery</Link>
@@ -229,7 +284,7 @@ export default function Layout() {
                 <Link to="/location">Location</Link>
               </li>
               <li>
-                <Link to="/faq">FAQ</Link>
+                <Link to="/contact#faq">FAQ</Link>
               </li>
               <li>
                 <Link to="/villas-for-sale">Villas For Sale</Link>
@@ -249,21 +304,17 @@ export default function Layout() {
             <p>
               <a href={site.emailHref}>{site.email}</a>
             </p>
-            <div className="socials">
-              <a href={site.social.instagram} target="_blank" rel="noreferrer">
-                Instagram
-              </a>
-              <a href={site.social.facebook} target="_blank" rel="noreferrer">
-                Facebook
-              </a>
-              <a href={site.social.line} target="_blank" rel="noreferrer">
-                Line
-              </a>
-            </div>
+            <SocialLinks />
           </div>
         </div>
         <div className="wrap legal">
           <span>© {new Date().getFullYear()} Casa De Lipe Pool Villa. All Rights Reserved.</span>
+          <span className="legal-credit">
+            Hotel Website Design By{' '}
+            <a href="https://thekpiplus.com" target="_blank" rel="noreferrer">
+              The KPI Plus
+            </a>
+          </span>
           <span>Koh Lipe, Satun, Thailand</span>
         </div>
       </footer>

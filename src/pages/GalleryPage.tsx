@@ -1,44 +1,73 @@
 import { useMemo, useState } from 'react'
 import PageHero from '../components/PageHero'
-import { gallery, IMG } from '../data/site'
+import { gallery, IMG, type GalleryItem } from '../data/site'
 
-const tabs = ['All', 'The Resort', 'Accommodation', 'Dining', 'Guest Experiences']
+const categories = ['The Resort', 'Accommodation', 'Dining', 'Guest Experiences'] as const
+const tabs = ['Overview', ...categories]
+const OVERVIEW_PER_CATEGORY = 3
 
 export default function GalleryPage() {
-  const [tab, setTab] = useState('All')
+  const [tab, setTab] = useState('Overview')
   const [active, setActive] = useState<string | null>(null)
-  const items = useMemo(
-    () => (tab === 'All' ? gallery : gallery.filter((g) => g.category === tab)),
-    [tab],
+  const isOverview = tab === 'Overview'
+
+  const overviewItems = useMemo(
+    () =>
+      categories.flatMap((category) =>
+        gallery.filter((g) => g.category === category).slice(0, OVERVIEW_PER_CATEGORY),
+      ),
+    [],
   )
+
+  const categoryItems = useMemo(
+    () => (isOverview ? [] : gallery.filter((g) => g.category === tab)),
+    [isOverview, tab],
+  )
+
+  const items: GalleryItem[] = isOverview ? overviewItems : categoryItems
+  const heading = isOverview ? 'Overview' : tab
 
   return (
     <>
-      <PageHero title="The Casa De Lipe Gallery" image={IMG('2350')} />
-      <section className="section">
+      <PageHero
+        title="The Casa De Lipe Gallery"
+        subtitle="Casa De Lipe Pool Villa"
+        image={IMG('2350')}
+        fullHeight
+      />
+      <section className="section gallery-content-section">
         <div className="wrap">
-          <p className="eyebrow">A glimpse into life at Casa De Lipe</p>
-          <h2>Spaces, sunsets, and the Andaman</h2>
-          <p className="lead">
-            Explore the villas, private beach, dining rooms, and island hours that define a stay on
-            the sunset shore of Koh Lipe.
-          </p>
-          <div className="tabs" style={{ marginTop: 36 }}>
+          <div className="tabs gallery-tabs">
             {tabs.map((t) => (
-              <button key={t} className={tab === t ? 'active' : ''} type="button" onClick={() => setTab(t)}>
+              <button
+                key={t}
+                className={tab === t ? 'active' : ''}
+                type="button"
+                onClick={() => setTab(t)}
+              >
                 {t}
               </button>
             ))}
           </div>
-          <div className="masonry">
-            {items.map((item) => (
-              <img
-                key={item.src}
-                src={item.src}
-                alt={item.alt}
-                onClick={() => setActive(item.src)}
-              />
-            ))}
+
+          <div className="gallery-sections" key={tab}>
+            <div className="gallery-category gallery-category-enter" id={`gallery-${tab}`}>
+              <div className="gallery-category-head">
+                <h2>{heading}</h2>
+              </div>
+              <div className="masonry">
+                {items.map((item, i) => (
+                  <img
+                    key={item.src}
+                    className="gallery-thumb-enter"
+                    style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}
+                    src={item.src}
+                    alt={item.alt}
+                    onClick={() => setActive(item.src)}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

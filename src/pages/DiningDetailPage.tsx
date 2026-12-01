@@ -1,0 +1,123 @@
+import { useState } from 'react'
+import { Navigate, useParams } from 'react-router-dom'
+import { SectionHeading } from '../components/SectionHeading'
+import PageHero from '../components/PageHero'
+import { diningVenues } from '../data/site'
+
+export default function DiningDetailPage() {
+  const { slug } = useParams()
+  const item = diningVenues.find((d) => d.slug === slug)
+  const [active, setActive] = useState<string | null>(null)
+
+  if (!item) return <Navigate to="/dining" replace />
+
+  const photos = item.photos?.length ? item.photos : item.gallery
+  const showPhotoGrid = Boolean(photos?.length)
+
+  return (
+    <>
+      <PageHero
+        title={item.name}
+        subtitle="Casa De Lipe Pool Villa"
+        image={item.image}
+        images={item.gallery}
+        imageClassName="focus-dining-hero"
+        fullHeight
+      />
+      <section className="section dining-page-section">
+        <div className="wrap detail-grid">
+          <div>
+            <SectionHeading waveLabel={item.kicker}>{item.name}</SectionHeading>
+            <p className="lead">{item.summary}</p>
+            <p className="lead">{item.description}</p>
+            {item.sections?.map((section) => (
+              <div className="dining-copy-block" key={section.title}>
+                <h3>{section.title}</h3>
+                <p className="lead">{section.body}</p>
+              </div>
+            ))}
+            {item.details ? (
+              <ul className="lead" style={{ paddingLeft: 18 }}>
+                {item.details.map((line) => (
+                  <li key={line} style={{ marginBottom: 8 }}>
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <p style={{ marginTop: 28 }}>
+              <a
+                className="book-now"
+                href="/CasaDeLipe-Lunch-Dinner-Menu.pdf"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg
+                  className="book-now-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M8 4h9a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2V6a2 2 0 0 1 2-2z" />
+                  <path d="M11 9h5M11 13h5M11 17h3" />
+                </svg>
+                View Menu
+              </a>
+            </p>
+          </div>
+          <aside className="side-card">
+            {item.hours ? (
+              <>
+                <h3>Opening Hours</h3>
+                <div className="hours">
+                  {item.hours.map((h) => (
+                    <div key={h.label}>
+                      <span>{h.label}</span>
+                      <strong>{h.time}</strong>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <h3>Good to know</h3>
+                <p className="lead" style={{ marginTop: 0 }}>
+                  Our hosts can reserve a table or arrange drinks to your lounger during your stay.
+                </p>
+              </>
+            )}
+          </aside>
+        </div>
+
+        {showPhotoGrid ? (
+          <div className="wrap dining-photo-wrap">
+            <div className="dining-photo-grid">
+              {photos!.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  className="dining-photo-item"
+                  onClick={() => setActive(src)}
+                  aria-label={`Open photo ${i + 1}`}
+                >
+                  <img src={src} alt={`${item.name} ${i + 1}`} />
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </section>
+
+      {active ? (
+        <div className="lightbox" onClick={() => setActive(null)} role="presentation">
+          <button type="button" aria-label="Close" onClick={() => setActive(null)}>
+            ×
+          </button>
+          <img src={active} alt="" />
+        </div>
+      ) : null}
+    </>
+  )
+}

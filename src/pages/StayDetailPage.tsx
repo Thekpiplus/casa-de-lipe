@@ -1,4 +1,5 @@
 import { Navigate, useParams } from 'react-router-dom'
+import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { bookingUrl, villas } from '../data/site'
 
@@ -9,14 +10,29 @@ export default function StayDetailPage() {
 
   return (
     <>
-      <PageHero title={villa.name} image={villa.image} kicker="Stays" />
+      <PageHero
+        title={villa.name}
+        image={villa.image}
+        kicker="Villas"
+        imageClassName={
+          (
+            {
+              'oceanfront-pool-villa': 'focus-oceanfront',
+              'deluxe-ocean-pool-villa': 'focus-deluxe',
+              'superior-ocean-pool-villa': 'focus-superior',
+              'deluxe-family-ocean-pool-villa': 'focus-deluxe-family',
+              'superior-family-ocean-pool-villa': 'focus-superior-family',
+            } as Record<string, string>
+          )[villa.slug]
+        }
+      />
       <section className="section">
         <div className="wrap detail-grid">
           <div>
             <p className="eyebrow">
               {villa.size} • {villa.type}
             </p>
-            <h2>{villa.name}</h2>
+            <SectionHeading>{villa.name}</SectionHeading>
             <p className="lead">{villa.summary}</p>
             <p className="lead">{villa.description}</p>
             <div className="thumb-row">

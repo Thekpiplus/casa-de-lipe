@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { site, villas } from '../data/site'
 
@@ -9,7 +10,7 @@ export default function StaysPage() {
       <section className="section">
         <div className="wrap">
           <p className="eyebrow">Accommodation</p>
-          <h2>Rooms, Suites & Private Pool Villas</h2>
+          <SectionHeading>Rooms, Suites & Private Pool Villas</SectionHeading>
           <p className="lead">
             Soak up the picturesque view of Adang Island from a stylish modern pool villa. Unwind in
             comfort with the most beautiful sunset spot of Koh Lipe at the end of a day spent

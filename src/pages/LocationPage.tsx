@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { distances, site } from '../data/site'
 
@@ -10,7 +11,7 @@ export default function LocationPage() {
         <div className="wrap split">
           <div>
             <p className="eyebrow">Koh Lipe, Satun</p>
-            <h2>On the sunset side of the island</h2>
+            <SectionHeading>On the sunset side of the island</SectionHeading>
             <p className="lead">{site.address}</p>
             <p className="lead">
               Perched on the west shore of Lipe Island — queen of the Andaman Sea, north of the Malay
@@ -48,7 +49,7 @@ export default function LocationPage() {
         </div>
       </section>
       <section className="cta-dark">
-        <h2>Let us arrange your transfer</h2>
+        <SectionHeading>Let us arrange your transfer</SectionHeading>
         <p>Limousine, ferry, and villa arrival can be planned in one message.</p>
         <Link className="ghost" to="/contact">
           Contact the team

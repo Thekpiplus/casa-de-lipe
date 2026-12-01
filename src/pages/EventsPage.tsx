@@ -1,38 +1,35 @@
-import { Link } from 'react-router-dom'
+import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
-import { IMG, weddings } from '../data/site'
 
 export default function EventsPage() {
   return (
     <>
-      <PageHero title="Events & Weddings" image={IMG('2469')} />
-      <section className="section">
+      <PageHero
+        title="Special Events"
+        subtitle="Casa De Lipe Pool Villa"
+        image="/images/events-header.jpg?v=1"
+        imageClassName="focus-events-hero"
+        fullHeight
+      />
+      <section className="section events-content-section">
         <div className="wrap split">
           <div>
             <p className="eyebrow">Special Events</p>
-            <h2>Celebrate on the white sand shore</h2>
+            <SectionHeading className="events-heading">
+              Tailored Events And Ceremony
+            </SectionHeading>
             <p className="lead">
-              Celebrate your union at paradise on the white sand shore — the ideal wedding scene.
-              Enhance the day with an unforgettable dining experience tailored by our chefs, as our
-              event team takes care of every last detail.
-            </p>
-            <p className="lead">
-              From intimate beachfront vows to traditional Thai ceremonies for up to thirty guests,
-              Casa De Lipe is reserved for gatherings that prefer privacy over scale.
+              Celebrate your union at paradise on the white sand shore emphasize the ideal wedding
+              scene. Enhance the day to remember with unforgettable indulge dining experience
+              tailored by our team of experienced chefs as our event team takes care of every last
+              detail to ensure perfection.
             </p>
           </div>
-          <img src={IMG('2470')} alt="Wedding on Koh Lipe" />
-        </div>
-      </section>
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap grid-2">
-          {weddings.map((w) => (
-            <Link className="room-card" key={w.slug} to={`/events/${w.slug}`}>
-              <img src={w.image} alt={w.name} style={{ height: 340 }} />
-              <h3>{w.name}</h3>
-              <p>{w.summary}</p>
-            </Link>
-          ))}
+          <img
+            className="events-content-image"
+            src="/images/events-content.jpg?v=1"
+            alt="Private dinner table overlooking the sea"
+          />
         </div>
       </section>
     </>

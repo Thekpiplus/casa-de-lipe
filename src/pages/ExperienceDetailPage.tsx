@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { experiences } from '../data/site'
 
@@ -13,7 +14,7 @@ export default function ExperienceDetailPage() {
       <section className="section">
         <div className="wrap detail-grid">
           <div>
-            <h2>{item.name}</h2>
+            <SectionHeading>{item.name}</SectionHeading>
             <p className="lead">{item.summary}</p>
             <p className="lead">{item.description}</p>
             {item.details ? (

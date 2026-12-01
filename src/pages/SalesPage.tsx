@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { IMG, site } from '../data/site'
 
@@ -10,7 +11,7 @@ export default function SalesPage() {
         <div className="wrap split">
           <div>
             <p className="eyebrow">Residence</p>
-            <h2>A hillside of ten villas on the sunset shore</h2>
+            <SectionHeading>A hillside of ten villas on the sunset shore</SectionHeading>
             <p className="lead">
               Perched on the sunset side of Lipe Island — queen of the Andaman Sea, north of the
               Malay Peninsula — Casa De Lipe is known for offering unique, warm, homey beachfront
