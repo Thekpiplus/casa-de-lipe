@@ -25,6 +25,14 @@ export const site = {
     '/images/hero-slide-4.jpg',
     '/images/hero-slide-5.jpg',
   ],
+  /** Header slideshow on the Villas page. */
+  villasHeaderSlides: [
+    '/images/villas-header-1.jpg?v=1',
+    '/images/villas-header-2.jpg?v=2',
+    '/images/villas-header-3.jpg?v=6',
+    '/images/villas-header-4.jpg?v=1',
+    '/images/villas-header-5.jpg?v=1',
+  ],
   /** Drop an MP4 at public/videos/casa-de-lipe-hero.mp4 (or set a remote URL). */
   heroVideo: '',
   story: IMG('2597x800x600'),
@@ -71,6 +79,8 @@ export type Villa = {
   bed: string
   image: string
   gallery: string[]
+  /** Extra photos shown below copy (lightbox), same pattern as dining */
+  photos?: string[]
   summary: string
   description: string
   amenities: string[]
@@ -85,12 +95,29 @@ export const villas: Villa[] = [
     type: 'Pool Villa',
     guests: '2 Persons',
     bed: 'King Bed',
-    image: '/images/oceanfront-pool-villa.jpg?v=3',
-    gallery: ['/images/oceanfront-pool-villa.jpg?v=3'],
+    image: '/images/oceanfront-pool-villa-home.jpg?v=1',
+    gallery: [
+      '/images/villas-header-3.jpg?v=6',
+      '/images/oceanfront-pool-villa.jpg?v=3',
+    ],
+    photos: [
+      '/images/oceanfront-pool-villa.jpg?v=3',
+      '/images/oceanfront-pool-villa-photo-1.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-6.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-7.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-8.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-9.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-10.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-11.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-12.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-13.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-14.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-15.jpg?v=1',
+    ],
     summary:
-      'Situated on the private corner of Casa De Lipe, these villas promise the most secluded corner of the property.',
+      'Situated on the private corner of Casa De Lipe, these rooms promise the most secluded corner of the property.',
     description:
-      'Watch a mesmerising sunset from the private balcony as you immerse yourself in the villa’s plunge pool. Spend a romantic evening in the private indoor dining area where our butler and chef tailor a memorable experience, with Adang Island unfolding across the horizon.',
+      'Watch mesmerising sunset from the private balcony as you immerse yourself in the villa’s plunge pool. Spend a romantic evening in the private indoor dining area where our butler and chef tailor your memorable experience.',
     amenities: ['42 SQ.M.', '2 Persons', 'Private Pool', 'Balcony', 'Sea View', 'King Bed'],
     features: [
       'Smart TV',
@@ -107,8 +134,11 @@ export const villas: Villa[] = [
     type: 'Pool Villa',
     guests: '2 Persons',
     bed: 'King Bed',
-    image: '/images/deluxe-ocean-pool-villa.jpg?v=1',
-    gallery: ['/images/deluxe-ocean-pool-villa.jpg?v=1'],
+    image: '/images/villas-header-4.jpg?v=1',
+    gallery: [
+      '/images/villas-header-4.jpg?v=1',
+      '/images/deluxe-ocean-pool-villa.jpg?v=1',
+    ],
     summary:
       'Located near the resort swimming pool, where everyone can unwind in peaceful time.',
     description:
@@ -129,8 +159,11 @@ export const villas: Villa[] = [
     type: 'Pool Villa',
     guests: '2 Persons',
     bed: 'King or Twin',
-    image: '/images/superior-ocean-pool-villa.jpg?v=1',
-    gallery: ['/images/superior-ocean-pool-villa.jpg?v=1'],
+    image: '/images/villas-header-2.jpg?v=2',
+    gallery: [
+      '/images/villas-header-2.jpg?v=2',
+      '/images/superior-ocean-pool-villa.jpg?v=1',
+    ],
     summary:
       'Vistas of a private pool from a spacious balcony, framed by tropical lush and the ocean from the hill.',
     description:
@@ -158,8 +191,11 @@ export const villas: Villa[] = [
     type: 'Family Villa',
     guests: '4 Persons',
     bed: 'Two King Beds',
-    image: '/images/deluxe-family-ocean-pool-villa.jpg?v=1',
-    gallery: ['/images/deluxe-family-ocean-pool-villa.jpg?v=1'],
+    image: '/images/villas-header-1.jpg?v=1',
+    gallery: [
+      '/images/villas-header-1.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa.jpg?v=1',
+    ],
     summary:
       'Unhindered views of verdant landscape and shoreline from a private terrace and pool.',
     description:
@@ -187,8 +223,11 @@ export const villas: Villa[] = [
     type: 'Family Villa',
     guests: '4 Persons',
     bed: 'Two King Beds',
-    image: '/images/superior-family-ocean-pool-villa.jpg?v=1',
-    gallery: ['/images/superior-family-ocean-pool-villa.jpg?v=1'],
+    image: '/images/villas-header-5.jpg?v=1',
+    gallery: [
+      '/images/villas-header-5.jpg?v=1',
+      '/images/superior-family-ocean-pool-villa.jpg?v=1',
+    ],
     summary:
       'A tranquil family villa with a private terrace pool looking out to landscape and sea.',
     description:

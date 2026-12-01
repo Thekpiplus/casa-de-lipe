@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, Navigate, RouterProvider, useParams } from 'react-router-dom'
 import Layout from './components/Layout'
 import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
@@ -16,13 +16,20 @@ import StayDetailPage from './pages/StayDetailPage'
 import StaysPage from './pages/StaysPage'
 import WeddingDetailPage from './pages/WeddingDetailPage'
 
+function StayToVillaRedirect() {
+  const { slug } = useParams()
+  return <Navigate to={`/villas/${slug}`} replace />
+}
+
 const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
       { path: '/', element: <HomePage /> },
-      { path: '/stays', element: <StaysPage /> },
-      { path: '/stays/:slug', element: <StayDetailPage /> },
+      { path: '/villas', element: <StaysPage /> },
+      { path: '/villas/:slug', element: <StayDetailPage /> },
+      { path: '/stays', element: <Navigate to="/villas" replace /> },
+      { path: '/stays/:slug', element: <StayToVillaRedirect /> },
       { path: '/dining', element: <DiningPage /> },
       { path: '/dining/:slug', element: <DiningDetailPage /> },
       { path: '/experiences', element: <ExperiencesPage /> },

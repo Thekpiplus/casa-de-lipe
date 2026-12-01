@@ -161,7 +161,7 @@ export function OfferCarousel({ villas }: Props) {
               <Link
                 className="offer-card"
                 key={villa.slug}
-                to={`/stays/${villa.slug}`}
+                to={`/villas/${villa.slug}`}
                 draggable={false}
                 style={
                   cardW

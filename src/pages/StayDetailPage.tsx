@@ -1,32 +1,39 @@
+import { useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
+import { AmenityIcon } from '../components/AmenityIcon'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { bookingUrl, villas } from '../data/site'
 
+const focusBySlug: Record<string, string> = {
+  'oceanfront-pool-villa': 'focus-oceanfront',
+  'deluxe-ocean-pool-villa': 'focus-deluxe',
+  'superior-ocean-pool-villa': 'focus-superior',
+  'deluxe-family-ocean-pool-villa': 'focus-deluxe-family',
+  'superior-family-ocean-pool-villa': 'focus-superior-family',
+}
+
 export default function StayDetailPage() {
   const { slug } = useParams()
   const villa = villas.find((v) => v.slug === slug)
-  if (!villa) return <Navigate to="/stays" replace />
+  const [active, setActive] = useState<string | null>(null)
+
+  if (!villa) return <Navigate to="/villas" replace />
+
+  const photos = villa.photos?.length ? villa.photos : villa.gallery
+  const showPhotoGrid = Boolean(photos?.length)
 
   return (
     <>
       <PageHero
         title={villa.name}
+        subtitle="Casa De Lipe Pool Villa"
         image={villa.image}
-        kicker="Villas"
-        imageClassName={
-          (
-            {
-              'oceanfront-pool-villa': 'focus-oceanfront',
-              'deluxe-ocean-pool-villa': 'focus-deluxe',
-              'superior-ocean-pool-villa': 'focus-superior',
-              'deluxe-family-ocean-pool-villa': 'focus-deluxe-family',
-              'superior-family-ocean-pool-villa': 'focus-superior-family',
-            } as Record<string, string>
-          )[villa.slug]
-        }
+        images={villa.gallery}
+        imageClassName={focusBySlug[villa.slug]}
+        fullHeight
       />
-      <section className="section">
+      <section className="section villas-content-section">
         <div className="wrap detail-grid">
           <div>
             <p className="eyebrow">
@@ -35,11 +42,23 @@ export default function StayDetailPage() {
             <SectionHeading>{villa.name}</SectionHeading>
             <p className="lead">{villa.summary}</p>
             <p className="lead">{villa.description}</p>
-            <div className="thumb-row">
-              {villa.gallery.map((src) => (
-                <img key={src} src={src} alt={villa.name} />
-              ))}
-            </div>
+            {showPhotoGrid ? (
+              <div className="dining-photo-wrap villa-detail-photos">
+                <div className="dining-photo-grid">
+                  {photos!.map((src, i) => (
+                    <button
+                      key={src}
+                      type="button"
+                      className="dining-photo-item"
+                      onClick={() => setActive(src)}
+                      aria-label={`Open photo ${i + 1}`}
+                    >
+                      <img src={src} alt={`${villa.name} ${i + 1}`} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
             <p style={{ marginTop: 28 }}>
               <a className="book-now" href={bookingUrl()} target="_blank" rel="noreferrer">
                 Reserve this villa
@@ -48,20 +67,39 @@ export default function StayDetailPage() {
           </div>
           <aside className="side-card">
             <h3>Room amenities</h3>
-            <ul>
+            <ul className="amenity-list">
               {villa.amenities.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <span className="amenity-list-icon">
+                    <AmenityIcon label={item} />
+                  </span>
+                  <span>{item}</span>
+                </li>
               ))}
             </ul>
             <h3 style={{ marginTop: 28 }}>Room features</h3>
-            <ul>
+            <ul className="amenity-list">
               {villa.features.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <span className="amenity-list-icon">
+                    <AmenityIcon label={item} />
+                  </span>
+                  <span>{item}</span>
+                </li>
               ))}
             </ul>
           </aside>
         </div>
       </section>
+
+      {active ? (
+        <div className="lightbox" onClick={() => setActive(null)} role="presentation">
+          <button type="button" aria-label="Close" onClick={() => setActive(null)}>
+            ×
+          </button>
+          <img src={active} alt="" />
+        </div>
+      ) : null}
     </>
   )
 }

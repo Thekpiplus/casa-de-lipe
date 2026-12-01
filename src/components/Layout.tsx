@@ -17,9 +17,9 @@ const bookingLang: Record<Lang, string> = {
 const nav = [
   { to: '/', label: 'Home' },
   {
-    to: '/stays',
+    to: '/villas',
     label: 'Villas',
-    children: villas.map((v) => ({ to: `/stays/${v.slug}`, label: v.name })),
+    children: villas.map((v) => ({ to: `/villas/${v.slug}`, label: v.name })),
   },
   {
     to: '/dining',
@@ -263,7 +263,7 @@ export default function Layout() {
             <p className="col-title">Explore</p>
             <ul>
               <li>
-                <Link to="/stays">Villas</Link>
+                <Link to="/villas">Villas</Link>
               </li>
               <li>
                 <Link to="/dining">Dining</Link>

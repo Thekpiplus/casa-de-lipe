@@ -6,11 +6,13 @@ import { ParallaxVideo } from '../components/ParallaxVideo'
 import { SectionHeading } from '../components/SectionHeading'
 import { WaveLine } from '../components/WaveLine'
 import { experiences, homeHighlights, site, testimonials, villas } from '../data/site'
+import { useSlideSwipe } from '../hooks/useSlideSwipe'
 
 const HERO_INTERVAL_MS = 7800
 
 export default function HomePage() {
   const [heroIndex, setHeroIndex] = useState(0)
+  const [dragging, setDragging] = useState(false)
   const [videoOk, setVideoOk] = useState(Boolean(site.heroVideo))
   const heroSlides = site.heroSlides?.length ? site.heroSlides : [site.hero]
   const featured = experiences.filter((e) =>
@@ -18,18 +20,26 @@ export default function HomePage() {
       e.slug,
     ),
   )
+  const slideEnabled = !videoOk && heroSlides.length > 1
+  const { bindIndex, swipeHandlers } = useSlideSwipe({
+    enabled: slideEnabled,
+    length: heroSlides.length,
+    onChange: setHeroIndex,
+    onDragStateChange: setDragging,
+  })
+  bindIndex(heroIndex)
 
   useEffect(() => {
-    if (videoOk || heroSlides.length < 2) return
+    if (!slideEnabled || dragging) return
     const id = window.setInterval(() => {
       setHeroIndex((i) => (i + 1) % heroSlides.length)
     }, HERO_INTERVAL_MS)
     return () => window.clearInterval(id)
-  }, [videoOk, heroSlides.length, heroIndex])
+  }, [slideEnabled, heroSlides.length, heroIndex, dragging])
 
   return (
     <>
-      <section className="hero">
+      <section className={`hero${dragging ? ' is-swiping' : ''}`} {...(slideEnabled ? swipeHandlers : {})}>
         {videoOk ? (
           <video
             className="hero-bg hero-video"
@@ -51,6 +61,7 @@ export default function HomePage() {
                 className={`hero-bg hero-still${i === heroIndex ? ' is-active' : ''}${i === 1 ? ' focus-hero-slide-2' : i >= 1 ? ' hero-focus-down' : ''}`}
                 src={src}
                 alt=""
+                draggable={false}
               />
             ))}
           </div>
@@ -59,7 +70,7 @@ export default function HomePage() {
           <h1>{site.name}</h1>
           <p>{site.tagline}</p>
         </div>
-        {!videoOk && heroSlides.length > 1 ? (
+        {slideEnabled ? (
           <div className="hero-dots" role="tablist" aria-label="Hero slides">
             {heroSlides.map((_, i) => (
               <button

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useSlideSwipe } from '../hooks/useSlideSwipe'
 import { WaveLine } from './WaveLine'
 
 const SLIDE_INTERVAL_MS = 7800
@@ -8,6 +9,8 @@ type Props = {
   image: string
   /** When provided (2+), header crossfades like the homepage hero */
   images?: string[]
+  /** Optional per-slide titles; falls back to `title` */
+  slideTitles?: string[]
   kicker?: string
   subtitle?: string
   imageClassName?: string
@@ -19,6 +22,7 @@ export default function PageHero({
   title,
   image,
   images,
+  slideTitles,
   kicker,
   subtitle,
   imageClassName,
@@ -31,22 +35,35 @@ export default function PageHero({
   }, [image, images])
 
   const [index, setIndex] = useState(0)
+  const [dragging, setDragging] = useState(false)
   const sliding = slides.length > 1
+  const activeTitle = slideTitles?.[index]?.trim() || title
+
+  const { bindIndex, swipeHandlers } = useSlideSwipe({
+    enabled: sliding,
+    length: slides.length,
+    onChange: setIndex,
+    onDragStateChange: setDragging,
+  })
+  bindIndex(index)
 
   useEffect(() => {
     setIndex(0)
   }, [slides])
 
   useEffect(() => {
-    if (!sliding) return
+    if (!sliding || dragging) return
     const id = window.setInterval(() => {
       setIndex((i) => (i + 1) % slides.length)
     }, SLIDE_INTERVAL_MS)
     return () => window.clearInterval(id)
-  }, [sliding, slides.length, index])
+  }, [sliding, slides.length, index, dragging])
 
   return (
-    <section className={`page-hero${fullHeight ? ' page-hero-full' : ''}${sliding ? ' page-hero-slides' : ''}`}>
+    <section
+      className={`page-hero${fullHeight ? ' page-hero-full' : ''}${sliding ? ' page-hero-slides' : ''}${dragging ? ' is-swiping' : ''}`}
+      {...(sliding ? swipeHandlers : {})}
+    >
       {sliding ? (
         <div className="page-hero-slides-layer" aria-hidden="true">
           {slides.map((src, i) => (
@@ -55,6 +72,7 @@ export default function PageHero({
               className={`page-hero-still${imageClassName ? ` ${imageClassName}` : ''}${i === index ? ' is-active' : ''}`}
               src={src}
               alt=""
+              draggable={false}
             />
           ))}
         </div>
@@ -63,7 +81,9 @@ export default function PageHero({
       )}
       <div className="page-hero-copy">
         {kicker ? <p className="eyebrow page-hero-kicker">{kicker}</p> : null}
-        <h1>{title}</h1>
+        <h1 key={activeTitle} className="page-hero-title-swap">
+          {activeTitle}
+        </h1>
         {subtitle ? (
           <p className="page-hero-subtitle">
             <WaveLine className="page-hero-wave" />
