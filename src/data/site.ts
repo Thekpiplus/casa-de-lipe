@@ -284,6 +284,17 @@ export const diningVenues: DiningVenue[] = [
       '/images/the-red-bar-2.jpg?v=2',
       '/images/the-red-bar-3.jpg?v=2',
     ],
+    photos: [
+      '/images/the-red-bar.jpg?v=2',
+      '/images/the-red-bar-2.jpg?v=2',
+      '/images/the-red-bar-3.jpg?v=2',
+      '/images/the-red-bar-photo-1.jpg?v=1',
+      '/images/the-red-bar-photo-2.jpg?v=1',
+      '/images/the-red-bar-photo-3.jpg?v=1',
+      '/images/the-red-bar-photo-4.jpg?v=1',
+      '/images/the-red-bar-photo-5.jpg?v=1',
+      '/images/the-red-bar-photo-6.jpg?v=1',
+    ],
     summary:
       'Beachfront alfresco bar for fresh juices, classic cocktails, and snacks as the sun drops into the Andaman.',
     description:
