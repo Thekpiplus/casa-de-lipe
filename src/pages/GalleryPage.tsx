@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import PageHero from '../components/PageHero'
-import { gallery, IMG, type GalleryItem } from '../data/site'
+import { gallery, type GalleryItem } from '../data/site'
 
 const tabs = ['Overview', 'Resort', 'Villas', 'Dining'] as const
 
@@ -19,7 +19,7 @@ export default function GalleryPage() {
       <PageHero
         title="The Casa De Lipe Gallery"
         subtitle="Casa De Lipe Pool Villa"
-        image={IMG('2350')}
+        image="/images/gallery-hero.webp?v=1"
         fullHeight
       />
       <section className="section gallery-content-section">

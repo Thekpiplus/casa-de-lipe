@@ -9,7 +9,7 @@ export default function DiningPage() {
       <PageHero
         title="Dining"
         subtitle="Casa De Lipe Pool Villa"
-        image="/images/the-deck-2.jpg?v=3"
+        image="/images/the-deck-2.webp?v=3"
         imageClassName="focus-dining-hero"
         fullHeight
       />

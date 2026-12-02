@@ -1068,11 +1068,12 @@ p {
 
 .hero h1 {
   color: var(--white);
-  font-size: clamp(56px, 8.5vw, 108px);
+  font-size: clamp(36px, 7.2vw, 108px);
   line-height: 1.02;
   font-weight: 600;
   letter-spacing: -0.02em;
   margin-bottom: 22px;
+  white-space: nowrap;
   text-shadow:
     0 1px 2px rgba(0, 0, 0, 0.55),
     0 4px 28px rgba(0, 0, 0, 0.55),
@@ -1117,13 +1118,20 @@ p {
 .page-hero-subtitle {
   display: inline-flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 12px;
   margin: 14px 0 0;
   color: rgba(255, 255, 255, 0.9);
   font-family: var(--serif);
-  font-size: clamp(18px, 2vw, 26px);
+  font-size: clamp(15px, 2vw, 26px);
   letter-spacing: 0.04em;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.page-hero-subtitle > span {
+  white-space: nowrap;
 }
 
 .page-hero-subtitle .page-hero-wave {
@@ -3761,8 +3769,9 @@ p {
   }
 
   .hero h1 {
-    font-size: clamp(40px, 11vw, 52px);
+    font-size: clamp(28px, 9vw, 44px);
     margin-bottom: 14px;
+    white-space: nowrap;
   }
 
   .hero p {

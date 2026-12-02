@@ -8,7 +8,7 @@ export default function OffersPage() {
       <PageHero
         title="Special Offers"
         subtitle="Casa De Lipe Pool Villa"
-        image="/images/offers-header.jpg?v=1"
+        image="/images/offers-header.webp?v=1"
         imageClassName="focus-offers-hero"
         fullHeight
       />
@@ -34,7 +34,7 @@ export default function OffersPage() {
           </div>
           <img
             className="offers-content-image"
-            src="/images/offers-content.jpg?v=1"
+            src="/images/offers-content.webp?v=1"
             alt="Casa De Lipe pool deck and ocean view"
           />
         </div>

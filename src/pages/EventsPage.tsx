@@ -9,7 +9,7 @@ export default function EventsPage() {
       <PageHero
         title="Special Events"
         subtitle="Casa De Lipe Pool Villa"
-        image="/images/events-header.jpg?v=1"
+        image="/images/events-header.webp?v=1"
         imageClassName="focus-events-hero"
         fullHeight
       />
@@ -29,7 +29,7 @@ export default function EventsPage() {
           </div>
           <img
             className="events-content-image"
-            src="/images/events-content.jpg?v=1"
+            src="/images/events-content.webp?v=1"
             alt="Private dinner table overlooking the sea"
           />
         </div>

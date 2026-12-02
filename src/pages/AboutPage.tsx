@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
-import { IMG, site } from '../data/site'
+import { site } from '../data/site'
 
 export default function AboutPage() {
   return (
@@ -31,7 +31,7 @@ export default function AboutPage() {
               greeted by the sea life of Tarutao.
             </p>
           </div>
-          <img src={IMG('2349')} alt="Casa De Lipe architecture" />
+          <img src="/images/about-architecture.webp?v=1" alt="Casa De Lipe architecture" />
         </div>
       </section>
       <section className="section about-content-section" style={{ paddingTop: 0 }}>

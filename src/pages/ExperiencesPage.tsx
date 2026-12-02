@@ -9,7 +9,7 @@ export default function ExperiencesPage() {
       <PageHero
         title="Experiences"
         subtitle="Casa De Lipe Pool Villa"
-        image="/images/experiences-header.jpg?v=1"
+        image="/images/experiences-header.webp?v=1"
         imageClassName="focus-experiences-hero"
         fullHeight
       />

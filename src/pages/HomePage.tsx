@@ -96,7 +96,7 @@ export default function HomePage() {
             <div className="point">
               <img
                 className="point-icon point-icon-img"
-                src="/images/icon-private-beach.png"
+                src="/images/icon-private-beach.webp"
                 alt=""
                 width={72}
                 height={72}
@@ -110,7 +110,7 @@ export default function HomePage() {
             <div className="point">
               <img
                 className="point-icon point-icon-img"
-                src="/images/icon-ten-villas.png"
+                src="/images/icon-ten-villas.webp"
                 alt=""
                 width={72}
                 height={72}
@@ -124,7 +124,7 @@ export default function HomePage() {
             <div className="point">
               <img
                 className="point-icon point-icon-img"
-                src="/images/icon-heart-tarutao.png"
+                src="/images/icon-heart-tarutao.webp"
                 alt=""
                 width={72}
                 height={72}
@@ -150,7 +150,7 @@ export default function HomePage() {
       </section>
 
       <ParallaxVideo
-        src="/images/parallax-clear-kayak.jpg?v=1"
+        src="/images/parallax-clear-kayak.webp?v=1"
         alt="Clear kayak over turquoise water at Casa De Lipe"
       >
         <div className="wrap benefits-on-parallax">

@@ -58,7 +58,7 @@ export default function ContactPage() {
       <PageHero
         title="Contact"
         subtitle="Casa De Lipe Pool Villa"
-        image="/images/contact-hero.jpg?v=1"
+        image="/images/contact-hero.webp?v=1"
         imageClassName="focus-contact-hero"
         fullHeight
       />
