@@ -2,30 +2,17 @@ import { useMemo, useState } from 'react'
 import PageHero from '../components/PageHero'
 import { gallery, IMG, type GalleryItem } from '../data/site'
 
-const categories = ['The Resort', 'Accommodation', 'Dining', 'Guest Experiences'] as const
-const tabs = ['Overview', ...categories]
-const OVERVIEW_PER_CATEGORY = 3
+const tabs = ['Overview', 'Resort', 'Villas', 'Dining'] as const
 
 export default function GalleryPage() {
-  const [tab, setTab] = useState('Overview')
+  const [tab, setTab] = useState<(typeof tabs)[number]>('Overview')
   const [active, setActive] = useState<string | null>(null)
-  const isOverview = tab === 'Overview'
 
-  const overviewItems = useMemo(
-    () =>
-      categories.flatMap((category) =>
-        gallery.filter((g) => g.category === category).slice(0, OVERVIEW_PER_CATEGORY),
-      ),
-    [],
+  const items: GalleryItem[] = useMemo(
+    () => gallery.filter((g) => g.category === tab),
+    [tab],
   )
-
-  const categoryItems = useMemo(
-    () => (isOverview ? [] : gallery.filter((g) => g.category === tab)),
-    [isOverview, tab],
-  )
-
-  const items: GalleryItem[] = isOverview ? overviewItems : categoryItems
-  const heading = isOverview ? 'Overview' : tab
+  const heading = tab
 
   return (
     <>

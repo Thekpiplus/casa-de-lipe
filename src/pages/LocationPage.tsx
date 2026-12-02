@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
-import { distances, site } from '../data/site'
+import { homeHighlights, site } from '../data/site'
 
 export default function LocationPage() {
   return (
     <>
-      <PageHero title="Location" image={site.hero} />
-      <section className="section">
+      <PageHero title="Location" subtitle="Casa De Lipe Pool Villa" image={site.hero} fullHeight />
+      <section className="section location-content-section">
         <div className="wrap split">
           <div>
             <p className="eyebrow">Koh Lipe, Satun</p>
@@ -37,13 +37,25 @@ export default function LocationPage() {
           />
         </div>
         <div className="wrap" style={{ marginTop: 56 }}>
-          <div className="distance-row">
-            {distances.map((d) => (
-              <div className="distance" key={d.label}>
-                {d.label}
-                <strong>{d.value}</strong>
-                <span>{d.note}</span>
-              </div>
+          <div className="offers-head">
+            <p className="eyebrow">At the Edge of Everything</p>
+            <SectionHeading align="center">
+              Experience the best of Koh Lipe from the sunset shore.
+            </SectionHeading>
+          </div>
+          <div className="highlight-grid">
+            {homeHighlights.map((item) => (
+              <Link className="highlight-card" to={item.to} key={item.title}>
+                <div className="highlight-card-media">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className={'focus' in item ? item.focus : undefined}
+                  />
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </Link>
             ))}
           </div>
         </div>

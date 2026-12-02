@@ -246,7 +246,7 @@ export default function HomePage() {
           </div>
           <div className="highlight-grid">
             {homeHighlights.map((item) => (
-              <article className="highlight-card" key={item.title}>
+              <Link className="highlight-card" to={item.to} key={item.title}>
                 <div className="highlight-card-media">
                   <img
                     src={item.image}
@@ -256,7 +256,7 @@ export default function HomePage() {
                 </div>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-              </article>
+              </Link>
             ))}
           </div>
         </div>

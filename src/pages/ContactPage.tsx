@@ -154,7 +154,11 @@ export default function ContactPage() {
                   </select>
                   <select
                     name="interest"
-                    defaultValue={defaults.experience || defaults.wedding || defaults.intent}
+                    defaultValue={
+                      defaults.experience ||
+                      defaults.wedding ||
+                      (defaults.intent === 'general' ? 'booking' : defaults.intent)
+                    }
                   >
                     <option value="booking">Villa reservation</option>
                     {experiences.map((item) => (

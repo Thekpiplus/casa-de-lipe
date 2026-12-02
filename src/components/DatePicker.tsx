@@ -47,24 +47,29 @@ export function DatePicker({ id, label, value, min, onChange }: DatePickerProps)
   const minDate = min ? startOfDay(parseISO(min)) : null
   const [view, setView] = useState(() => selected ?? new Date())
 
+  const wasOpenRef = useRef(false)
   useEffect(() => {
-    if (open && selected) setView(new Date(selected.getFullYear(), selected.getMonth(), 1))
-  }, [open, selected])
+    if (open && !wasOpenRef.current) {
+      const base = value ? parseISO(value) : new Date()
+      setView(new Date(base.getFullYear(), base.getMonth(), 1))
+    }
+    wasOpenRef.current = open
+  }, [open, value])
 
   useEffect(() => {
     if (!open) return
 
-    function onPointer(e: MouseEvent) {
+    function onPointer(e: PointerEvent) {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false)
     }
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') setOpen(false)
     }
 
-    document.addEventListener('mousedown', onPointer)
+    document.addEventListener('pointerdown', onPointer)
     document.addEventListener('keydown', onKey)
     return () => {
-      document.removeEventListener('mousedown', onPointer)
+      document.removeEventListener('pointerdown', onPointer)
       document.removeEventListener('keydown', onKey)
     }
   }, [open])
@@ -126,11 +131,31 @@ export function DatePicker({ id, label, value, min, onChange }: DatePickerProps)
       {open ? (
         <div className="date-picker-panel" id={panelId} role="dialog" aria-label={label}>
           <div className="date-picker-head">
-            <button type="button" className="date-picker-nav" aria-label="Previous month" onClick={() => shiftMonth(-1)}>
+            <button
+              type="button"
+              className="date-picker-nav"
+              aria-label="Previous month"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                shiftMonth(-1)
+              }}
+            >
               ‹
             </button>
             <p className="date-picker-month">{monthLabel(view)}</p>
-            <button type="button" className="date-picker-nav" aria-label="Next month" onClick={() => shiftMonth(1)}>
+            <button
+              type="button"
+              className="date-picker-nav"
+              aria-label="Next month"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                shiftMonth(1)
+              }}
+            >
               ›
             </button>
           </div>

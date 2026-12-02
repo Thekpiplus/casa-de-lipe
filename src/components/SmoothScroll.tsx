@@ -3,31 +3,34 @@ import { useLocation } from 'react-router-dom'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 
-/** Momentum-style page scroll (closer to mobile/tablet feel on desktop). */
+/** Soft momentum scroll — desktop wheel feels closer to mobile/tablet inertia. */
 export function SmoothScroll() {
   const location = useLocation()
 
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.6,
-      wheelMultiplier: 0.95,
-      syncTouch: false,
-    })
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return
 
-    let frame = 0
-    const raf = (time: number) => {
-      lenis.raf(time)
-      frame = requestAnimationFrame(raf)
-    }
-    frame = requestAnimationFrame(raf)
+    const lenis = new Lenis({
+      autoRaf: true,
+      // Lerp (not duration) = continuous inertia, closer to touch devices
+      lerp: 0.068,
+      smoothWheel: true,
+      syncTouch: true,
+      syncTouchLerp: 0.068,
+      touchInertiaExponent: 1.25,
+      // Softer wheel steps so momentum can coast
+      wheelMultiplier: 0.82,
+      touchMultiplier: 1.35,
+      overscroll: false,
+      anchors: true,
+      stopInertiaOnNavigate: true,
+      respectReducedMotion: true,
+    })
 
     ;(window as Window & { __lenis?: Lenis }).__lenis = lenis
 
     return () => {
-      cancelAnimationFrame(frame)
       lenis.destroy()
       delete (window as Window & { __lenis?: Lenis }).__lenis
     }

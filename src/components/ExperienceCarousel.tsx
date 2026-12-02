@@ -1,23 +1,30 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import type { Experience } from '../data/site'
 
 const GAP = 16
 const SIDE_PAD = 20
+const DRAG_THRESHOLD = 8
 
 type Props = {
   items: Experience[]
 }
 
 function cardsPerView() {
-  return 1
+  const w = window.innerWidth
+  if (w <= 640) return 1
+  if (w <= 900) return 2
+  return 3
 }
 
 function displayName(item: Experience) {
-  return item.slug === 'sunset-catamaran' ? 'Sunset Catamaran' : item.name
+  if (item.slug === 'island-tour-join') return 'Island Hopping'
+  if (item.slug === 'island-tour-private') return 'Private Island Tour'
+  return item.name
 }
 
 export function ExperienceCarousel({ items }: Props) {
+  const navigate = useNavigate()
   const shellRef = useRef<HTMLDivElement>(null)
   const scrollerRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef({
@@ -27,6 +34,7 @@ export function ExperienceCarousel({ items }: Props) {
     scrollLeft: 0,
     moved: false,
   })
+  const suppressClickRef = useRef(false)
   const [page, setPage] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [perPage, setPerPage] = useState(3)
@@ -41,8 +49,10 @@ export function ExperienceCarousel({ items }: Props) {
     function layout() {
       const node = scrollerRef.current
       if (!node) return
+
       const count = cardsPerView()
       setPerPage(count)
+
       const width = node.clientWidth
       const nextCardW = Math.floor((width - GAP * (count - 1)) / count)
       setCardW(nextCardW)
@@ -82,14 +92,11 @@ export function ExperienceCarousel({ items }: Props) {
     el.scrollTo({ left: index * (cardW + GAP), behavior: 'smooth' })
   }
 
-  function nextPage() {
-    scrollToPage((page + 1) % pages)
-  }
-
   function onPointerDown(e: ReactPointerEvent<HTMLDivElement>) {
     if (e.button !== 0) return
     const el = scrollerRef.current
     if (!el) return
+    suppressClickRef.current = false
     dragRef.current = {
       active: true,
       pointerId: e.pointerId,
@@ -97,8 +104,6 @@ export function ExperienceCarousel({ items }: Props) {
       scrollLeft: el.scrollLeft,
       moved: false,
     }
-    el.setPointerCapture(e.pointerId)
-    setDragging(true)
   }
 
   function onPointerMove(e: ReactPointerEvent<HTMLDivElement>) {
@@ -106,36 +111,47 @@ export function ExperienceCarousel({ items }: Props) {
     const el = scrollerRef.current
     if (!drag.active || !el) return
     const dx = e.clientX - drag.startX
-    if (Math.abs(dx) > 4) drag.moved = true
+    if (Math.abs(dx) <= DRAG_THRESHOLD) return
+
+    if (!drag.moved) {
+      drag.moved = true
+      suppressClickRef.current = true
+      setDragging(true)
+      try {
+        el.setPointerCapture(e.pointerId)
+      } catch {
+        /* ignore */
+      }
+    }
     el.scrollLeft = drag.scrollLeft - dx
   }
 
   function endDrag(_e: ReactPointerEvent<HTMLDivElement>) {
     const drag = dragRef.current
     if (!drag.active) return
+    const didDrag = drag.moved
     drag.active = false
     setDragging(false)
-    try {
-      scrollerRef.current?.releasePointerCapture(drag.pointerId)
-    } catch {
-      /* ignore */
-    }
 
     const el = scrollerRef.current
-    if (el && cardW) {
-      const step = cardW + GAP
-      const index = Math.round(el.scrollLeft / step)
-      const clamped = Math.max(0, Math.min(pages - 1, index))
-      el.scrollTo({ left: clamped * step, behavior: 'smooth' })
-    }
-
-    if (drag.moved) {
-      const block = (ev: Event) => {
-        ev.preventDefault()
-        ev.stopPropagation()
+    if (didDrag && el) {
+      try {
+        el.releasePointerCapture(drag.pointerId)
+      } catch {
+        /* ignore */
       }
-      el?.addEventListener('click', block, { capture: true, once: true })
+      if (cardW) {
+        const step = cardW + GAP
+        const index = Math.round(el.scrollLeft / step)
+        const clamped = Math.max(0, Math.min(pages - 1, index))
+        el.scrollTo({ left: clamped * step, behavior: 'smooth' })
+      }
     }
+  }
+
+  function openItem(slug: string) {
+    if (suppressClickRef.current || dragRef.current.moved) return
+    navigate(`/experiences/${slug}`)
   }
 
   return (
@@ -156,20 +172,29 @@ export function ExperienceCarousel({ items }: Props) {
         >
           <div className="offer-track" style={{ gap: GAP }}>
             {items.map((item) => (
-              <Link
+              <article
                 className="exp-card exp-carousel-card"
                 key={item.slug}
-                to={`/experiences/${item.slug}`}
+                role="link"
+                tabIndex={0}
+                aria-label={displayName(item)}
                 draggable={false}
                 style={
                   cardW
                     ? { width: cardW, flexBasis: cardW, minWidth: cardW, maxWidth: cardW }
                     : undefined
                 }
+                onClick={() => openItem(item.slug)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    openItem(item.slug)
+                  }
+                }}
               >
                 <img
                   src={item.image}
-                  alt={displayName(item)}
+                  alt=""
                   draggable={false}
                   className={
                     (
@@ -188,7 +213,7 @@ export function ExperienceCarousel({ items }: Props) {
                   <h3>{displayName(item)}</h3>
                   <p>{item.summary}</p>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </div>
@@ -208,12 +233,6 @@ export function ExperienceCarousel({ items }: Props) {
             />
           ))}
         </div>
-        <button type="button" className="offer-more" onClick={nextPage}>
-          Explore More
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
       </div>
     </>
   )

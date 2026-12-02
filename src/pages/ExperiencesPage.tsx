@@ -44,7 +44,9 @@ export default function ExperiencesPage() {
                 </Link>
                 <div className="experience-row-copy">
                   <p className="eyebrow">{item.kicker}</p>
-                  <h3>{item.name}</h3>
+                  <h3>
+                    <Link to={`/experiences/${item.slug}`}>{item.name}</Link>
+                  </h3>
                   <p>{item.summary}</p>
                   {item.details ? (
                     <ul className="experience-details">

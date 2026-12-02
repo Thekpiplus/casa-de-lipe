@@ -6,8 +6,14 @@ import { IMG, site } from '../data/site'
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="Our Story" image={site.hero} />
-      <section className="section">
+      <PageHero
+        title="Our Story"
+        subtitle="Casa De Lipe Pool Villa"
+        image={site.hero}
+        images={site.heroSlides}
+        fullHeight
+      />
+      <section className="section about-content-section">
         <div className="wrap split">
           <div>
             <p className="eyebrow">Welcome to our Casa</p>
@@ -28,7 +34,7 @@ export default function AboutPage() {
           <img src={IMG('2349')} alt="Casa De Lipe architecture" />
         </div>
       </section>
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section about-content-section" style={{ paddingTop: 0 }}>
         <div className="wrap split">
           <img src={site.story} alt="Pool villa at Casa De Lipe" />
           <div>

@@ -99,19 +99,19 @@ export const villas: Villa[] = [
     gallery: [
       '/images/villas-header-3.jpg?v=6',
       '/images/oceanfront-pool-villa.jpg?v=3',
+      '/images/oceanfront-pool-villa-slide-3.jpg?v=1',
     ],
     photos: [
-      '/images/oceanfront-pool-villa.jpg?v=3',
-      '/images/oceanfront-pool-villa-photo-1.jpg?v=1',
-      '/images/oceanfront-pool-villa-photo-6.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-11.jpg?v=1',
       '/images/oceanfront-pool-villa-photo-7.jpg?v=1',
       '/images/oceanfront-pool-villa-photo-8.jpg?v=1',
-      '/images/oceanfront-pool-villa-photo-9.jpg?v=1',
-      '/images/oceanfront-pool-villa-photo-10.jpg?v=1',
-      '/images/oceanfront-pool-villa-photo-11.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-14.jpg?v=1',
       '/images/oceanfront-pool-villa-photo-12.jpg?v=1',
       '/images/oceanfront-pool-villa-photo-13.jpg?v=1',
-      '/images/oceanfront-pool-villa-photo-14.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-10.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-9.jpg?v=1',
+      '/images/oceanfront-pool-villa-photo-1.jpg?v=1',
+      '/images/oceanfront-pool-villa.jpg?v=3',
       '/images/oceanfront-pool-villa-photo-15.jpg?v=1',
     ],
     summary:
@@ -138,11 +138,21 @@ export const villas: Villa[] = [
     gallery: [
       '/images/villas-header-4.jpg?v=1',
       '/images/deluxe-ocean-pool-villa.jpg?v=1',
+      '/images/deluxe-ocean-pool-villa-slide-3.jpg?v=1',
+    ],
+    photos: [
+      '/images/deluxe-ocean-pool-villa-photo-2.jpg?v=1',
+      '/images/deluxe-ocean-pool-villa.jpg?v=1',
+      '/images/deluxe-ocean-pool-villa-photo-1.jpg?v=1',
+      '/images/deluxe-ocean-pool-villa-photo-4.jpg?v=1',
+      '/images/deluxe-ocean-pool-villa-slide-3.jpg?v=1',
+      '/images/villas-header-4.jpg?v=1',
+      '/images/deluxe-ocean-pool-villa-photo-3.jpg?v=1',
     ],
     summary:
-      'Located near the resort swimming pool, where everyone can unwind in peaceful time.',
+      'Located near resort’s swimming pool where everyone can unwind their peaceful time.',
     description:
-      'These villas offer a fantastic view across Adang Island. Enjoy the vista from your private balcony as you soak in the pool. Well-appointed sliding doors let you enjoy the view from your bed. These spacious rooms are perfect for two adults.',
+      'These rooms offer fantastic view across Adang Island. Enjoy the vista from your private balcony as you soak in the pool. Well appointed slide doors let you enjoy the view from your bed.',
     amenities: ['44 sq.m.', '2 Persons', 'Private Pool', 'Balcony', 'Sea View', 'King Bed'],
     features: [
       'Smart TV',
@@ -162,12 +172,25 @@ export const villas: Villa[] = [
     image: '/images/villas-header-2.jpg?v=2',
     gallery: [
       '/images/villas-header-2.jpg?v=2',
-      '/images/superior-ocean-pool-villa.jpg?v=1',
+      '/images/superior-ocean-pool-villa.jpg?v=2',
+      '/images/superior-ocean-pool-villa-slide-3.jpg?v=1',
+    ],
+    photos: [
+      '/images/superior-ocean-pool-villa-photo-9.jpg?v=1',
+      '/images/superior-ocean-pool-villa.jpg?v=2',
+      '/images/superior-ocean-pool-villa-slide-3.jpg?v=1',
+      '/images/superior-ocean-pool-villa-photo-3.jpg?v=1',
+      '/images/superior-ocean-pool-villa-photo-4.jpg?v=1',
+      '/images/superior-ocean-pool-villa-photo-5.jpg?v=1',
+      '/images/superior-ocean-pool-villa-photo-1.jpg?v=1',
+      '/images/superior-ocean-pool-villa-photo-2.jpg?v=1',
+      '/images/superior-ocean-pool-villa-photo-8.jpg?v=1',
+      '/images/superior-ocean-pool-villa-photo-7.jpg?v=1',
+      '/images/villas-header-2.jpg?v=2',
     ],
     summary:
-      'Vistas of a private pool from a spacious balcony, framed by tropical lush and the ocean from the hill.',
-    description:
-      'Superior Ocean Pool Villas offer vistas of the private pool from a spacious private balcony surrounded with tropical lush, as well as the view of the ocean from the top of the hill. A calm, elevated retreat after a day on the Andaman.',
+      'Superior Ocean Pool Villas offer vistas of private pool from spacious private balcony surrounding with the tropical lush, as well as the view of the ocean from top of the hill.',
+    description: '',
     amenities: [
       '42 sq.m.',
       '2 Persons',
@@ -195,11 +218,25 @@ export const villas: Villa[] = [
     gallery: [
       '/images/villas-header-1.jpg?v=1',
       '/images/deluxe-family-ocean-pool-villa.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa-slide-3.jpg?v=1',
+    ],
+    photos: [
+      '/images/deluxe-family-ocean-pool-villa-photo-1.jpg?v=1',
+      '/images/villas-header-1.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa-photo-4.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa-photo-9.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa-photo-2.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa-photo-3.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa-slide-3.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa-photo-5.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa-photo-6.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa-photo-7.jpg?v=1',
+      '/images/deluxe-family-ocean-pool-villa-photo-8.jpg?v=1',
     ],
     summary:
-      'Unhindered views of verdant landscape and shoreline from a private terrace and pool.',
-    description:
-      'Admire an unhindered view from the verdant landscape and shoreline, where the scene is one of absolute tranquillity, from your private terrace where you submerse into your private pool. Spacious enough for families who want privacy without leaving the water.',
+      'Admire unhindered view from the verdant landscape and shoreline where the scene is one of absolute tranquillity from your private terrace where you submerse into your private pool.',
+    description: '',
     amenities: [
       '50 sq.m.',
       '4 Persons',
@@ -228,10 +265,18 @@ export const villas: Villa[] = [
       '/images/villas-header-5.jpg?v=1',
       '/images/superior-family-ocean-pool-villa.jpg?v=1',
     ],
+    photos: [
+      '/images/superior-family-ocean-pool-villa-photo-5.jpg?v=1',
+      '/images/superior-family-ocean-pool-villa.jpg?v=1',
+      '/images/villas-header-5.jpg?v=1',
+      '/images/superior-family-ocean-pool-villa-photo-1.jpg?v=1',
+      '/images/superior-family-ocean-pool-villa-photo-2.jpg?v=1',
+      '/images/superior-family-ocean-pool-villa-photo-3.jpg?v=1',
+      '/images/superior-family-ocean-pool-villa-photo-4.jpg?v=1',
+    ],
     summary:
-      'A tranquil family villa with a private terrace pool looking out to landscape and sea.',
-    description:
-      'Admire an unhindered view from the verdant landscape and shoreline, where the scene is one of absolute tranquillity, from your private terrace where you submerse into your private pool. Designed for families who travel together and linger longer.',
+      'Admire unhindered view from the verdant landscape and shoreline where the scene is one of absolute tranquillity from your private terrace where you submerse into your private pool.',
+    description: '',
     amenities: [
       '50 sq.m.',
       '4 Persons',
@@ -550,25 +595,54 @@ export const faqs = [
 export type GalleryItem = { src: string; alt: string; category: string }
 
 export const gallery: GalleryItem[] = [
-  ...['2457', '2458', '2459', '2460', '2461', '2462', '2463', '2464', '2465', '2466', '2467', '2468'].map(
-    (id) => ({ src: IMG(id), alt: 'The Resort', category: 'The Resort' }),
-  ),
-  ...['2469', '2470', '2471', '2472', '2473', '2474', '2475', '2476', '2477', '2478', '2479', '2480'].map(
-    (id) => ({ src: IMG(id), alt: 'Accommodation', category: 'Accommodation' }),
-  ),
-  ...['2481', '2482', '2483', '2484', '2485', '2486', '2487', '2488', '2489', '2490', '2491', '2492'].map(
-    (id) => ({ src: IMG(id), alt: 'Villas', category: 'Accommodation' }),
-  ),
-  ...['2494', '2500', '2501', '2502', '2503', '2506', '2507', '2508', '2510', '2513', '2514', '2619x380x400'].map(
-    (id, i) => ({
-      src: id.includes('x') ? IMG(id, '') : IMG(id),
-      alt: 'Dining',
-      category: i > 9 ? 'Dining' : 'Dining',
-    }),
-  ),
-  ...['2425x1190x600', '2426x1190x600', '2423x1190x600', '2419x1190x600', '2648x1190x600', '2576x380x400'].map(
-    (id) => ({ src: IMG(id, ''), alt: 'Experiences', category: 'Guest Experiences' }),
-  ),
+  ...[
+    '01.jpg',
+    '02.jpg',
+    '03.jpg',
+    '04.png',
+    '05.jpg',
+    '06.jpg',
+    '07.png',
+    '08.jpg',
+    '09.jpg',
+    '10.jpg',
+    '11.jpg',
+    '12.jpg',
+    '13.jpg',
+    '14.jpg',
+    '15.jpg',
+    '16.jpg',
+    '17.jpg',
+    '18.jpg',
+  ].map((file, i) => ({
+    src: `/images/gallery-overview-${file}?v=1`,
+    alt: `Overview ${i + 1}`,
+    category: 'Overview',
+  })),
+  ...Array.from({ length: 45 }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0')
+    return {
+      src: `/images/gallery-resort-${n}.jpg?v=1`,
+      alt: `Resort ${i + 1}`,
+      category: 'Resort',
+    }
+  }),
+  ...Array.from({ length: 29 }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0')
+    return {
+      src: `/images/gallery-villas-${n}.jpg?v=1`,
+      alt: `Villas ${i + 1}`,
+      category: 'Villas',
+    }
+  }),
+  ...Array.from({ length: 25 }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0')
+    return {
+      src: `/images/gallery-dining-${n}.jpg?v=1`,
+      alt: `Dining ${i + 1}`,
+      category: 'Dining',
+    }
+  }),
 ]
 
 export const testimonials = [

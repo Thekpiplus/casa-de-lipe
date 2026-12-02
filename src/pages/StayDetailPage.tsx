@@ -41,7 +41,7 @@ export default function StayDetailPage() {
             </p>
             <SectionHeading>{villa.name}</SectionHeading>
             <p className="lead">{villa.summary}</p>
-            <p className="lead">{villa.description}</p>
+            {villa.description ? <p className="lead">{villa.description}</p> : null}
             {showPhotoGrid ? (
               <div className="dining-photo-wrap villa-detail-photos">
                 <div className="dining-photo-grid">

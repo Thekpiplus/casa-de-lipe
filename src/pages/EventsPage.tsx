@@ -1,5 +1,7 @@
+import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
+import { weddings } from '../data/site'
 
 export default function EventsPage() {
   return (
@@ -30,6 +32,34 @@ export default function EventsPage() {
             src="/images/events-content.jpg?v=1"
             alt="Private dinner table overlooking the sea"
           />
+        </div>
+
+        <div className="experiences-list" style={{ marginTop: 56 }}>
+          {weddings.map((item, index) => {
+            const reverse = index % 2 === 1
+            return (
+              <article
+                className={`experience-row${reverse ? ' experience-row-reverse' : ''}`}
+                key={item.slug}
+              >
+                <Link className="experience-row-media" to={`/events/${item.slug}`}>
+                  <img src={item.image} alt={item.name} />
+                </Link>
+                <div className="experience-row-copy">
+                  <p className="eyebrow">Weddings</p>
+                  <h3>
+                    <Link to={`/events/${item.slug}`}>{item.name}</Link>
+                  </h3>
+                  <p>{item.summary}</p>
+                  <p style={{ marginTop: 20 }}>
+                    <Link className="villa-detail-btn" to={`/events/${item.slug}`}>
+                      More Detail
+                    </Link>
+                  </p>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </section>
     </>

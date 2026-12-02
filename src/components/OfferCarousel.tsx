@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import type { Villa } from '../data/site'
 
 const GAP = 16
 const SIDE_PAD = 20
+const DRAG_THRESHOLD = 8
 
 type Props = {
   villas: Villa[]
@@ -17,6 +18,7 @@ function cardsPerView() {
 }
 
 export function OfferCarousel({ villas }: Props) {
+  const navigate = useNavigate()
   const shellRef = useRef<HTMLDivElement>(null)
   const scrollerRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef({
@@ -26,6 +28,7 @@ export function OfferCarousel({ villas }: Props) {
     scrollLeft: 0,
     moved: false,
   })
+  const suppressClickRef = useRef(false)
   const [page, setPage] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [perPage, setPerPage] = useState(3)
@@ -44,7 +47,6 @@ export function OfferCarousel({ villas }: Props) {
       const count = cardsPerView()
       setPerPage(count)
 
-      // Full-bleed: 3 cards span the entire viewport width
       const width = node.clientWidth
       const nextCardW = Math.floor((width - GAP * (count - 1)) / count)
       setCardW(nextCardW)
@@ -84,14 +86,11 @@ export function OfferCarousel({ villas }: Props) {
     el.scrollTo({ left: index * (cardW + GAP), behavior: 'smooth' })
   }
 
-  function nextPage() {
-    scrollToPage((page + 1) % pages)
-  }
-
   function onPointerDown(e: ReactPointerEvent<HTMLDivElement>) {
     if (e.button !== 0) return
     const el = scrollerRef.current
     if (!el) return
+    suppressClickRef.current = false
     dragRef.current = {
       active: true,
       pointerId: e.pointerId,
@@ -99,8 +98,6 @@ export function OfferCarousel({ villas }: Props) {
       scrollLeft: el.scrollLeft,
       moved: false,
     }
-    el.setPointerCapture(e.pointerId)
-    setDragging(true)
   }
 
   function onPointerMove(e: ReactPointerEvent<HTMLDivElement>) {
@@ -108,36 +105,47 @@ export function OfferCarousel({ villas }: Props) {
     const el = scrollerRef.current
     if (!drag.active || !el) return
     const dx = e.clientX - drag.startX
-    if (Math.abs(dx) > 4) drag.moved = true
+    if (Math.abs(dx) <= DRAG_THRESHOLD) return
+
+    if (!drag.moved) {
+      drag.moved = true
+      suppressClickRef.current = true
+      setDragging(true)
+      try {
+        el.setPointerCapture(e.pointerId)
+      } catch {
+        /* ignore */
+      }
+    }
     el.scrollLeft = drag.scrollLeft - dx
   }
 
   function endDrag(_e: ReactPointerEvent<HTMLDivElement>) {
     const drag = dragRef.current
     if (!drag.active) return
+    const didDrag = drag.moved
     drag.active = false
     setDragging(false)
-    try {
-      scrollerRef.current?.releasePointerCapture(drag.pointerId)
-    } catch {
-      /* ignore */
-    }
 
     const el = scrollerRef.current
-    if (el && cardW) {
-      const step = cardW + GAP
-      const index = Math.round(el.scrollLeft / step)
-      const clamped = Math.max(0, Math.min(pages - 1, index))
-      el.scrollTo({ left: clamped * step, behavior: 'smooth' })
-    }
-
-    if (drag.moved) {
-      const block = (ev: Event) => {
-        ev.preventDefault()
-        ev.stopPropagation()
+    if (didDrag && el) {
+      try {
+        el.releasePointerCapture(drag.pointerId)
+      } catch {
+        /* ignore */
       }
-      el?.addEventListener('click', block, { capture: true, once: true })
+      if (cardW) {
+        const step = cardW + GAP
+        const index = Math.round(el.scrollLeft / step)
+        const clamped = Math.max(0, Math.min(pages - 1, index))
+        el.scrollTo({ left: clamped * step, behavior: 'smooth' })
+      }
     }
+  }
+
+  function openVilla(slug: string) {
+    if (suppressClickRef.current || dragRef.current.moved) return
+    navigate(`/villas/${slug}`)
   }
 
   return (
@@ -158,20 +166,29 @@ export function OfferCarousel({ villas }: Props) {
         >
           <div className="offer-track" style={{ gap: GAP }}>
             {villas.map((villa) => (
-              <Link
+              <article
                 className="offer-card"
                 key={villa.slug}
-                to={`/villas/${villa.slug}`}
+                role="link"
+                tabIndex={0}
+                aria-label={villa.name}
                 draggable={false}
                 style={
                   cardW
                     ? { width: cardW, flexBasis: cardW, minWidth: cardW, maxWidth: cardW }
                     : undefined
                 }
+                onClick={() => openVilla(villa.slug)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    openVilla(villa.slug)
+                  }
+                }}
               >
                 <img
                   src={villa.image}
-                  alt={villa.name}
+                  alt=""
                   draggable={false}
                   className={
                     (
@@ -197,7 +214,7 @@ export function OfferCarousel({ villas }: Props) {
                     </svg>
                   </span>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </div>
@@ -217,12 +234,12 @@ export function OfferCarousel({ villas }: Props) {
             />
           ))}
         </div>
-        <button type="button" className="offer-more" onClick={nextPage}>
+        <Link className="offer-more" to="/villas">
           Explore More
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-        </button>
+        </Link>
       </div>
     </>
   )
