@@ -193,11 +193,10 @@ export function OfferCarousel({ villas }: Props) {
                   className={
                     (
                       {
-                        'oceanfront-pool-villa': 'focus-oceanfront',
-                        'deluxe-ocean-pool-villa': 'focus-deluxe',
-                        'superior-ocean-pool-villa': 'focus-superior',
-                        'deluxe-family-ocean-pool-villa': 'focus-deluxe-family',
-                        'superior-family-ocean-pool-villa': 'focus-superior-family',
+                        'honeymoon-oceanfront-villa-with-private-pool': 'focus-oceanfront',
+                        'honeymoon-ocean-view-villa-with-private-pool': 'focus-deluxe',
+                        'deluxe-ocean-view-villa-with-private-pool': 'focus-superior',
+                        'family-ocean-view-villa-with-private-pool': 'focus-superior-family',
                       } as Record<string, string>
                     )[villa.slug]
                   }

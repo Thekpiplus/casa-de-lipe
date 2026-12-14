@@ -54,7 +54,7 @@ export default function Layout() {
   const [open, setOpen] = useState(false)
   const [checkIn, setCheckIn] = useState(todayISO(0))
   const [checkOut, setCheckOut] = useState(todayISO(1))
-  const [guests, setGuests] = useState('2')
+  const [guests, setGuests] = useState('1')
 
   useEffect(() => {
     setOpen(false)
@@ -62,7 +62,7 @@ export default function Layout() {
 
   function goBook(e?: FormEvent) {
     e?.preventDefault()
-    const adults = Number(guests) || 2
+    const adults = Number(guests) || 1
     const rooms = Math.max(1, Math.ceil(adults / 2))
     window.location.href = bookingUrl({
       checkIn,
@@ -317,8 +317,14 @@ export default function Layout() {
           <span>© {new Date().getFullYear()} Casa De Lipe Pool Villa. All Rights Reserved.</span>
           <span className="legal-credit">
             Hotel Website Design By{' '}
-            <a href="https://thekpiplus.com" target="_blank" rel="noreferrer">
-              The KPI Plus
+            <a
+              className="legal-credit-logo"
+              href="https://thekpiplus.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="The KPI Plus"
+            >
+              <img src="/images/the-kpi-plus-logo.png" alt="The KPI Plus" width={148} height={36} />
             </a>
           </span>
           <span>Koh Lipe, Satun, Thailand</span>

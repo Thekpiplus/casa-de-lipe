@@ -14,7 +14,7 @@ export default function ContactPage() {
     () => ({
       checkIn: params.get('checkIn') ?? '',
       checkOut: params.get('checkOut') ?? '',
-      guests: params.get('guests') ?? '2',
+      guests: params.get('guests') ?? '1',
       villa: params.get('villa') ?? '',
       experience: params.get('experience') ?? '',
       wedding: params.get('wedding') ?? '',

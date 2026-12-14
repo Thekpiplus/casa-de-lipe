@@ -198,39 +198,143 @@ p {
   border-bottom: 1px solid currentColor;
   transform: rotate(45deg) translateY(-2px);
   opacity: 0.7;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.nav-item:hover .caret,
+.nav-item:focus-within .caret {
+  transform: rotate(225deg) translateY(1px);
+  opacity: 1;
 }
 
 .dropdown {
   position: absolute;
   top: calc(100% - 2px);
   left: 0;
-  min-width: 260px;
+  min-width: 280px;
   background: var(--white);
-  padding: 14px 0;
+  padding: 12px 0;
   box-shadow: 0 18px 40px rgba(37, 37, 37, 0.12);
+  border-radius: 0 0 2px 2px;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transform: translateY(8px);
-  transition: 0.18s ease;
+  transform: translateY(12px) scale(0.98);
+  transform-origin: top left;
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.32s;
+}
+
+.dropdown::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ocean), var(--coral), transparent);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition:
+    opacity 0.35s ease 0.05s,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
 }
 
 .nav-item:hover .dropdown,
 .nav-item:focus-within .dropdown {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
-  transform: none;
+  transform: translateY(0) scale(1);
+}
+
+.nav-item:hover .dropdown::before,
+.nav-item:focus-within .dropdown::before {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .dropdown a {
   display: block;
-  padding: 8px 22px;
+  padding: 10px 22px;
   font-size: 13px;
   color: var(--ink);
   letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    padding-left 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-item:hover .dropdown a,
+.nav-item:focus-within .dropdown a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-item:hover .dropdown a:nth-child(1),
+.nav-item:focus-within .dropdown a:nth-child(1) {
+  transition-delay: 40ms;
+}
+
+.nav-item:hover .dropdown a:nth-child(2),
+.nav-item:focus-within .dropdown a:nth-child(2) {
+  transition-delay: 70ms;
+}
+
+.nav-item:hover .dropdown a:nth-child(3),
+.nav-item:focus-within .dropdown a:nth-child(3) {
+  transition-delay: 100ms;
+}
+
+.nav-item:hover .dropdown a:nth-child(4),
+.nav-item:focus-within .dropdown a:nth-child(4) {
+  transition-delay: 130ms;
+}
+
+.nav-item:hover .dropdown a:nth-child(5),
+.nav-item:focus-within .dropdown a:nth-child(5) {
+  transition-delay: 160ms;
+}
+
+.nav-item:hover .dropdown a:nth-child(n + 6),
+.nav-item:focus-within .dropdown a:nth-child(n + 6) {
+  transition-delay: 190ms;
 }
 
 .dropdown a:hover {
   color: var(--coral);
+  background: rgba(213, 31, 31, 0.04);
+  padding-left: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .dropdown,
+  .dropdown::before,
+  .dropdown a {
+    transition: none;
+  }
+
+  .dropdown {
+    transform: none;
+  }
+
+  .dropdown a {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-item:hover .caret,
+  .nav-item:focus-within .caret {
+    transform: rotate(225deg) translateY(1px);
+  }
 }
 
 .lang-switch {
@@ -1673,28 +1777,6 @@ p {
   object-position: 55% 48%;
 }
 
-/* Family room: balance family on bed with pool & ocean beyond */
-.offer-card img.focus-deluxe-family {
-  object-position: 58% 38%;
-}
-
-.page-hero img.focus-deluxe-family {
-  object-position: 55% 40%;
-}
-
-/* Deluxe family header: reading guest + pool (1) / family on bed + ocean (2) */
-.page-hero-still.focus-deluxe-family:nth-child(1) {
-  object-position: 42% 58%;
-}
-
-.page-hero-still.focus-deluxe-family:nth-child(2) {
-  object-position: 62% 70%;
-}
-
-.page-hero-still.focus-deluxe-family:nth-child(3) {
-  object-position: 48% 55%;
-}
-
 /* Superior family: keep family group centered in the portrait crop */
 .offer-card img.focus-superior-family {
   object-position: 62% 42%;
@@ -2846,6 +2928,30 @@ p {
   color: var(--ink);
 }
 
+.legal-credit-logo {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 4px;
+  text-decoration: none;
+  line-height: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.legal-credit-logo img {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+.legal-credit-logo:hover {
+  color: inherit;
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
 /* Inner pages */
 .detail-grid {
   display: grid;
@@ -3692,6 +3798,35 @@ p {
     z-index: 45;
     padding: 18px 22px 40px;
     overflow: auto;
+    animation: mobile-nav-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .mobile-nav.open > div {
+    animation: mobile-nav-item-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .mobile-nav.open > div:nth-child(1) {
+    animation-delay: 40ms;
+  }
+
+  .mobile-nav.open > div:nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .mobile-nav.open > div:nth-child(3) {
+    animation-delay: 100ms;
+  }
+
+  .mobile-nav.open > div:nth-child(4) {
+    animation-delay: 130ms;
+  }
+
+  .mobile-nav.open > div:nth-child(5) {
+    animation-delay: 160ms;
+  }
+
+  .mobile-nav.open > div:nth-child(n + 6) {
+    animation-delay: 190ms;
   }
 
   .mobile-nav a,
@@ -3702,6 +3837,11 @@ p {
     font-size: 13px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
+    transition: color 0.2s ease, padding-left 0.25s ease;
+  }
+
+  .mobile-nav a:hover {
+    color: var(--coral);
   }
 
   .mobile-nav .sub {
@@ -3710,6 +3850,13 @@ p {
     letter-spacing: 0.02em;
     font-size: 14px;
     border: 0;
+    color: var(--muted);
+    transition: color 0.2s ease, padding-left 0.25s ease, opacity 0.25s ease;
+  }
+
+  .mobile-nav .sub:hover {
+    color: var(--coral);
+    padding-left: 18px;
   }
 
   .experience-row,
@@ -3723,7 +3870,34 @@ p {
   }
 }
 
+@keyframes mobile-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mobile-nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .mobile-nav.open,
+  .mobile-nav.open > div {
+    animation: none;
+  }
+
   .hero-copy {
     animation: none;
   }

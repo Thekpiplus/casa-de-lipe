@@ -12,11 +12,10 @@ export default function StaysPage() {
         image={site.villasHeaderSlides[0]}
         images={site.villasHeaderSlides}
         slideTitles={[
-          'Deluxe Family Ocean Pool Villa',
-          'Superior Ocean Pool Villa',
-          'Oceanfront Pool Villa',
-          'Deluxe Ocean Pool Villa',
-          'Superior Family Ocean Pool Villa',
+          'Deluxe Ocean View Villa With Private Pool',
+          'Honeymoon Oceanfront Villa With Private Pool',
+          'Honeymoon Ocean View Villa With Private Pool',
+          'Family Ocean View Villa With Private Pool',
         ]}
         fullHeight
       />

@@ -14,7 +14,7 @@ export function GuestPicker({ id, value, onChange }: GuestPickerProps) {
   const panelId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
-  const count = Number(value) || 2
+  const count = Number(value) || 1
 
   useEffect(() => {
     if (!open) return

@@ -6,18 +6,27 @@ import PageHero from '../components/PageHero'
 import { bookingUrl, villas } from '../data/site'
 
 const focusBySlug: Record<string, string> = {
-  'oceanfront-pool-villa': 'focus-oceanfront',
-  'deluxe-ocean-pool-villa': 'focus-deluxe',
-  'superior-ocean-pool-villa': 'focus-superior',
-  'deluxe-family-ocean-pool-villa': 'focus-deluxe-family',
-  'superior-family-ocean-pool-villa': 'focus-superior-family',
+  'honeymoon-oceanfront-villa-with-private-pool': 'focus-oceanfront',
+  'honeymoon-ocean-view-villa-with-private-pool': 'focus-deluxe',
+  'deluxe-ocean-view-villa-with-private-pool': 'focus-superior',
+  'family-ocean-view-villa-with-private-pool': 'focus-superior-family',
+}
+
+const slugRedirects: Record<string, string> = {
+  'oceanfront-pool-villa': 'honeymoon-oceanfront-villa-with-private-pool',
+  'deluxe-ocean-pool-villa': 'honeymoon-ocean-view-villa-with-private-pool',
+  'superior-ocean-pool-villa': 'deluxe-ocean-view-villa-with-private-pool',
+  'superior-family-ocean-pool-villa': 'family-ocean-view-villa-with-private-pool',
+  'deluxe-family-ocean-pool-villa': 'family-ocean-view-villa-with-private-pool',
 }
 
 export default function StayDetailPage() {
   const { slug } = useParams()
-  const villa = villas.find((v) => v.slug === slug)
   const [active, setActive] = useState<string | null>(null)
+  const redirected = slug ? slugRedirects[slug] : undefined
+  const villa = redirected ? undefined : villas.find((v) => v.slug === slug)
 
+  if (redirected) return <Navigate to={`/villas/${redirected}`} replace />
   if (!villa) return <Navigate to="/villas" replace />
 
   const photos = villa.photos?.length ? villa.photos : villa.gallery
