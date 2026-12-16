@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
+import { SiteImage } from '../components/SiteImage'
 import { site } from '../data/site'
 
 export default function AboutPage() {
@@ -31,12 +32,12 @@ export default function AboutPage() {
               greeted by the sea life of Tarutao.
             </p>
           </div>
-          <img src="/images/about-architecture.webp?v=1" alt="Casa De Lipe architecture" />
+          <SiteImage src="/images/about-architecture.webp?v=1" />
         </div>
       </section>
       <section className="section about-content-section" style={{ paddingTop: 0 }}>
         <div className="wrap split">
-          <img src={site.story} alt="Pool villa at Casa De Lipe" />
+          <SiteImage src={site.story} />
           <div>
             <p className="eyebrow">Getting here</p>
             <SectionHeading>Hat Yai or Trang, then the sea</SectionHeading>

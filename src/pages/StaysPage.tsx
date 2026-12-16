@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
+import { SiteImage } from '../components/SiteImage'
 import { site, villas } from '../data/site'
 
 export default function StaysPage() {
@@ -39,7 +40,7 @@ export default function StaysPage() {
                 key={villa.slug}
               >
                 <Link className="experience-row-media" to={`/villas/${villa.slug}`}>
-                  <img src={villa.image} alt={villa.name} />
+                  <SiteImage src={villa.image} altHint={villa.name} />
                 </Link>
                 <div className="experience-row-copy">
                   <p className="eyebrow">{villa.type}</p>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import PageHero from '../components/PageHero'
+import { SiteImage } from '../components/SiteImage'
 import { gallery, type GalleryItem } from '../data/site'
 
 const tabs = ['Overview', 'Resort', 'Villas', 'Dining'] as const
@@ -44,12 +45,11 @@ export default function GalleryPage() {
               </div>
               <div className="masonry">
                 {items.map((item, i) => (
-                  <img
+                  <SiteImage
                     key={item.src}
                     className="gallery-thumb-enter"
                     style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}
                     src={item.src}
-                    alt={item.alt}
                     onClick={() => setActive(item.src)}
                   />
                 ))}
@@ -63,7 +63,7 @@ export default function GalleryPage() {
           <button type="button" aria-label="Close" onClick={() => setActive(null)}>
             ×
           </button>
-          <img src={active} alt="" />
+          <SiteImage src={active} />
         </div>
       ) : null}
     </>

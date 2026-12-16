@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { SiteImage } from './SiteImage'
 
 type Props = {
   src: string
@@ -7,7 +8,7 @@ type Props = {
 }
 
 /** Full-bleed image band with subtle scroll parallax and optional overlay. */
-export function ParallaxVideo({ src, alt = '', children }: Props) {
+export function ParallaxVideo({ src, alt, children }: Props) {
   const sectionRef = useRef<HTMLElement>(null)
   const mediaRef = useRef<HTMLImageElement>(null)
 
@@ -45,13 +46,12 @@ export function ParallaxVideo({ src, alt = '', children }: Props) {
 
   return (
     <section className={`parallax-video${children ? ' has-overlay' : ''}`} ref={sectionRef}>
-      <img
+      <SiteImage
         ref={mediaRef}
         className="parallax-video-media focus-parallax-kayak"
         src={src}
-        alt={alt}
+        altHint={alt}
         draggable={false}
-        aria-hidden={alt ? undefined : true}
       />
       {children ? <div className="parallax-video-overlay">{children}</div> : null}
     </section>

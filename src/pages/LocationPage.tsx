@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
+import { SiteImage } from '../components/SiteImage'
 import { homeHighlights, site } from '../data/site'
 
 export default function LocationPage() {
@@ -47,9 +48,9 @@ export default function LocationPage() {
             {homeHighlights.map((item) => (
               <Link className="highlight-card" to={item.to} key={item.title}>
                 <div className="highlight-card-media">
-                  <img
+                  <SiteImage
                     src={item.image}
-                    alt={item.title}
+                    altHint={item.title}
                     className={'focus' in item ? item.focus : undefined}
                   />
                 </div>

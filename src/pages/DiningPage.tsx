@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
+import { SiteImage } from '../components/SiteImage'
 import { diningVenues } from '../data/site'
 
 export default function DiningPage() {
@@ -32,7 +33,7 @@ export default function DiningPage() {
                 key={item.slug}
               >
                 <Link className="experience-row-media" to={`/dining/${item.slug}`}>
-                  <img src={item.image} alt={item.name} />
+                  <SiteImage src={item.image} altHint={item.name} />
                 </Link>
                 <div className="experience-row-copy">
                   <SectionHeading as="h3" waveLabel={item.kicker} className="dining-venue-heading">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
+import { SiteImage } from '../components/SiteImage'
 import { site } from '../data/site'
 
 export default function SalesPage() {
@@ -55,7 +56,7 @@ export default function SalesPage() {
               </Link>
             </p>
           </div>
-          <img src={site.hero} alt="Casa De Lipe villas for sale" />
+          <SiteImage src={site.hero} altHint="Casa De Lipe villas for sale" />
         </div>
       </section>
     </>

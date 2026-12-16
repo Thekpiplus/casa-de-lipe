@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
+import { SiteImage } from '../components/SiteImage'
 import { experiences } from '../data/site'
 
 export default function ExperiencesPage() {
@@ -40,7 +41,7 @@ export default function ExperiencesPage() {
                 key={item.slug}
               >
                 <Link className="experience-row-media" to={`/experiences/${item.slug}`}>
-                  <img src={item.image} alt={item.name} />
+                  <SiteImage src={item.image} altHint={item.name} />
                 </Link>
                 <div className="experience-row-copy">
                   <p className="eyebrow">{item.kicker}</p>

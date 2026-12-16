@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
+import { SiteImage } from '../components/SiteImage'
 
 export default function OffersPage() {
   return (
@@ -32,11 +33,7 @@ export default function OffersPage() {
               </Link>
             </p>
           </div>
-          <img
-            className="offers-content-image"
-            src="/images/offers-content.webp?v=1"
-            alt="Casa De Lipe pool deck and ocean view"
-          />
+          <SiteImage className="offers-content-image" src="/images/offers-content.webp?v=1" />
         </div>
       </section>
     </>

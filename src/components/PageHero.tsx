@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSlideSwipe } from '../hooks/useSlideSwipe'
+import { SiteImage } from './SiteImage'
 import { WaveLine } from './WaveLine'
 
 const SLIDE_INTERVAL_MS = 7800
@@ -65,19 +66,19 @@ export default function PageHero({
       {...(sliding ? swipeHandlers : {})}
     >
       {sliding ? (
-        <div className="page-hero-slides-layer" aria-hidden="true">
+        <div className="page-hero-slides-layer">
           {slides.map((src, i) => (
-            <img
+            <SiteImage
               key={src}
               className={`page-hero-still${imageClassName ? ` ${imageClassName}` : ''}${i === index ? ' is-active' : ''}`}
               src={src}
-              alt=""
+              altHint={slideTitles?.[i] || title}
               draggable={false}
             />
           ))}
         </div>
       ) : (
-        <img className={imageClassName} src={image} alt={title} />
+        <SiteImage className={imageClassName} src={image} altHint={title} />
       )}
       <div className="page-hero-copy">
         {kicker ? <p className="eyebrow page-hero-kicker">{kicker}</p> : null}

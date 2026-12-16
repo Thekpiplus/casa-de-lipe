@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import type { Villa } from '../data/site'
+import { SiteImage } from './SiteImage'
 
 const GAP = 16
 const SIDE_PAD = 20
@@ -186,9 +187,9 @@ export function OfferCarousel({ villas }: Props) {
                   }
                 }}
               >
-                <img
+                <SiteImage
                   src={villa.image}
-                  alt=""
+                  altHint={villa.name}
                   draggable={false}
                   className={
                     (

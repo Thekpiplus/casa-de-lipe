@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
+import { SiteImage } from '../components/SiteImage'
 import { weddings } from '../data/site'
 
 export default function EventsPage() {
@@ -27,11 +28,7 @@ export default function EventsPage() {
               detail to ensure perfection.
             </p>
           </div>
-          <img
-            className="events-content-image"
-            src="/images/events-content.webp?v=1"
-            alt="Private dinner table overlooking the sea"
-          />
+          <SiteImage className="events-content-image" src="/images/events-content.webp?v=1" />
         </div>
 
         <div className="experiences-list" style={{ marginTop: 56 }}>
@@ -43,7 +40,7 @@ export default function EventsPage() {
                 key={item.slug}
               >
                 <Link className="experience-row-media" to={`/events/${item.slug}`}>
-                  <img src={item.image} alt={item.name} />
+                  <SiteImage src={item.image} altHint={item.name} />
                 </Link>
                 <div className="experience-row-copy">
                   <p className="eyebrow">Weddings</p>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
+import { SiteImage } from '../components/SiteImage'
 import { diningVenues } from '../data/site'
 
 export default function DiningDetailPage() {
@@ -102,7 +103,7 @@ export default function DiningDetailPage() {
                   onClick={() => setActive(src)}
                   aria-label={`Open photo ${i + 1}`}
                 >
-                  <img src={src} alt={`${item.name} ${i + 1}`} />
+                  <SiteImage src={src} altHint={`${item.name} ${i + 1}`} />
                 </button>
               ))}
             </div>
@@ -115,7 +116,7 @@ export default function DiningDetailPage() {
           <button type="button" aria-label="Close" onClick={() => setActive(null)}>
             ×
           </button>
-          <img src={active} alt="" />
+          <SiteImage src={active} />
         </div>
       ) : null}
     </>

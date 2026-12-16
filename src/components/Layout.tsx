@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { DatePicker } from './DatePicker'
 import { GuestPicker } from './GuestPicker'
+import { SiteImage } from './SiteImage'
 import { SmoothScroll } from './SmoothScroll'
 import { SocialLinks } from './SocialLinks'
 import { bookingUrl, diningVenues, site, villas } from '../data/site'
@@ -82,7 +83,7 @@ export default function Layout() {
       </a>
       <header className="header">
         <Link to="/" className="logo" aria-label="Casa De Lipe home">
-          <img src={site.logo} alt="" />
+          <SiteImage src={site.logo} />
           <span className="wordmark">
             Casa De Lipe
             <small>Koh Lipe</small>
@@ -251,7 +252,7 @@ export default function Layout() {
         <div className="wrap footer-grid">
           <div>
             <Link to="/" className="footer-logo" aria-label="Casa De Lipe home">
-              <img src={site.logo} alt="Casa De Lipe" />
+              <SiteImage src={site.logo} />
             </Link>
             <h3>The only sunset-side pool villa residence on Koh Lipe.</h3>
             <p>
@@ -324,7 +325,7 @@ export default function Layout() {
               rel="noreferrer"
               aria-label="The KPI Plus"
             >
-              <img src="/images/the-kpi-plus-logo.png" alt="The KPI Plus" width={148} height={36} />
+              <SiteImage src="/images/the-kpi-plus-logo.png" width={148} height={36} />
             </a>
           </span>
           <span>Koh Lipe, Satun, Thailand</span>

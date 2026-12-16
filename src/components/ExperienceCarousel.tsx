@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { Experience } from '../data/site'
+import { SiteImage } from './SiteImage'
 
 const GAP = 16
 const SIDE_PAD = 20
@@ -192,9 +193,9 @@ export function ExperienceCarousel({ items }: Props) {
                   }
                 }}
               >
-                <img
+                <SiteImage
                   src={item.image}
-                  alt=""
+                  altHint={item.name}
                   draggable={false}
                   className={
                     (

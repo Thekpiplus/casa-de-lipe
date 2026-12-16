@@ -4,9 +4,11 @@ import { ExperienceCarousel } from '../components/ExperienceCarousel'
 import { OfferCarousel } from '../components/OfferCarousel'
 import { ParallaxVideo } from '../components/ParallaxVideo'
 import { SectionHeading } from '../components/SectionHeading'
+import { SiteImage } from '../components/SiteImage'
 import { WaveLine } from '../components/WaveLine'
 import { experiences, homeHighlights, site, testimonials, villas } from '../data/site'
 import { useSlideSwipe } from '../hooks/useSlideSwipe'
+import { useImageAlt } from '../i18n/useImageAlt'
 
 const HERO_INTERVAL_MS = 7800
 
@@ -14,6 +16,7 @@ export default function HomePage() {
   const [heroIndex, setHeroIndex] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [videoOk, setVideoOk] = useState(Boolean(site.heroVideo))
+  const imageAlt = useImageAlt()
   const heroSlides = site.heroSlides?.length ? site.heroSlides : [site.hero]
   const featured = experiences.filter((e) =>
     ['kayaking', 'massage', 'island-tour-join', 'island-tour-private', 'sunset-catamaran'].includes(
@@ -49,18 +52,18 @@ export default function HomePage() {
             playsInline
             preload="metadata"
             poster={site.hero}
+            aria-label={imageAlt(site.hero)}
             onError={() => setVideoOk(false)}
           >
             <source src={site.heroVideo} type="video/mp4" />
           </video>
         ) : (
-          <div className="hero-slides" aria-hidden="true">
+          <div className="hero-slides">
             {heroSlides.map((src, i) => (
-              <img
+              <SiteImage
                 key={src}
                 className={`hero-bg hero-still${i === heroIndex ? ' is-active' : ''}${i === 1 ? ' focus-hero-slide-2' : i >= 1 ? ' hero-focus-down' : ''}`}
                 src={src}
-                alt=""
                 draggable={false}
               />
             ))}
@@ -94,10 +97,9 @@ export default function HomePage() {
           <h2 className="intro-title">PRIVATE BEACH · SUNSET VILLAS · ANDAMAN CALM</h2>
           <div className="points">
             <div className="point">
-              <img
+              <SiteImage
                 className="point-icon point-icon-img"
                 src="/images/icon-private-beach.webp"
-                alt=""
                 width={72}
                 height={72}
               />
@@ -108,10 +110,9 @@ export default function HomePage() {
               </p>
             </div>
             <div className="point">
-              <img
+              <SiteImage
                 className="point-icon point-icon-img"
                 src="/images/icon-ten-villas.webp"
-                alt=""
                 width={72}
                 height={72}
               />
@@ -122,10 +123,9 @@ export default function HomePage() {
               </p>
             </div>
             <div className="point">
-              <img
+              <SiteImage
                 className="point-icon point-icon-img"
                 src="/images/icon-heart-tarutao.webp"
-                alt=""
                 width={72}
                 height={72}
               />
@@ -151,7 +151,7 @@ export default function HomePage() {
 
       <ParallaxVideo
         src="/images/parallax-clear-kayak.webp?v=1"
-        alt="Clear kayak over turquoise water at Casa De Lipe"
+        alt="Clear kayak on the Koh Lipe shore"
       >
         <div className="wrap benefits-on-parallax">
           <div className="benefits-parallax-head">
@@ -248,9 +248,9 @@ export default function HomePage() {
             {homeHighlights.map((item) => (
               <Link className="highlight-card" to={item.to} key={item.title}>
                 <div className="highlight-card-media">
-                  <img
+                  <SiteImage
                     src={item.image}
-                    alt={item.title}
+                    altHint={item.title}
                     className={'focus' in item ? item.focus : undefined}
                   />
                 </div>

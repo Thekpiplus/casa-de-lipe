@@ -3,6 +3,7 @@ import { Navigate, useParams } from 'react-router-dom'
 import { AmenityIcon } from '../components/AmenityIcon'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
+import { SiteImage } from '../components/SiteImage'
 import { bookingUrl, villas } from '../data/site'
 
 const focusBySlug: Record<string, string> = {
@@ -62,7 +63,7 @@ export default function StayDetailPage() {
                       onClick={() => setActive(src)}
                       aria-label={`Open photo ${i + 1}`}
                     >
-                      <img src={src} alt={`${villa.name} ${i + 1}`} />
+                      <SiteImage src={src} altHint={`${villa.name} ${i + 1}`} />
                     </button>
                   ))}
                 </div>
@@ -106,7 +107,7 @@ export default function StayDetailPage() {
           <button type="button" aria-label="Close" onClick={() => setActive(null)}>
             ×
           </button>
-          <img src={active} alt="" />
+          <SiteImage src={active} />
         </div>
       ) : null}
     </>

@@ -557,7 +557,7 @@ export const faqs = [
   },
 ]
 
-export type GalleryItem = { src: string; alt: string; category: string }
+export type GalleryItem = { src: string; category: string }
 
 export const gallery: GalleryItem[] = [
   ...[
@@ -579,16 +579,14 @@ export const gallery: GalleryItem[] = [
     '16.webp',
     '17.webp',
     '18.webp',
-  ].map((file, i) => ({
+  ].map((file) => ({
     src: `/images/gallery-overview-${file}?v=1`,
-    alt: `Overview ${i + 1}`,
     category: 'Overview',
   })),
   ...Array.from({ length: 45 }, (_, i) => {
     const n = String(i + 1).padStart(2, '0')
     return {
       src: `/images/gallery-resort-${n}.webp?v=1`,
-      alt: `Resort ${i + 1}`,
       category: 'Resort',
     }
   }),
@@ -596,7 +594,6 @@ export const gallery: GalleryItem[] = [
     const n = String(i + 1).padStart(2, '0')
     return {
       src: `/images/gallery-villas-${n}.webp?v=1`,
-      alt: `Villas ${i + 1}`,
       category: 'Villas',
     }
   }),
@@ -604,7 +601,6 @@ export const gallery: GalleryItem[] = [
     const n = String(i + 1).padStart(2, '0')
     return {
       src: `/images/gallery-dining-${n}.webp?v=1`,
-      alt: `Dining ${i + 1}`,
       category: 'Dining',
     }
   }),
