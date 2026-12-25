@@ -173,16 +173,13 @@ export const villas: Villa[] = [
       '/images/deluxe-ocean-view-villa-with-private-pool-slide-3.webp?v=1',
     ],
     photos: [
-      '/images/deluxe-ocean-view-villa-with-private-pool-photo-9.webp?v=1',
       '/images/deluxe-ocean-view-villa-with-private-pool.webp?v=2',
       '/images/deluxe-ocean-view-villa-with-private-pool-slide-3.webp?v=1',
       '/images/deluxe-ocean-view-villa-with-private-pool-photo-3.webp?v=1',
       '/images/deluxe-ocean-view-villa-with-private-pool-photo-4.webp?v=1',
-      '/images/deluxe-ocean-view-villa-with-private-pool-photo-5.webp?v=1',
       '/images/deluxe-ocean-view-villa-with-private-pool-photo-1.webp?v=1',
       '/images/deluxe-ocean-view-villa-with-private-pool-photo-2.webp?v=1',
       '/images/deluxe-ocean-view-villa-with-private-pool-photo-8.webp?v=1',
-      '/images/deluxe-ocean-view-villa-with-private-pool-photo-7.webp?v=1',
       '/images/villas-header-2.webp?v=2',
     ],
     summary:
@@ -235,10 +232,8 @@ export const villas: Villa[] = [
       '/images/family-ocean-view-villa-with-private-pool-b-photo-2.webp?v=1',
       '/images/family-ocean-view-villa-with-private-pool-b-photo-3.webp?v=1',
       '/images/family-ocean-view-villa-with-private-pool-b-slide-3.webp?v=1',
-      '/images/family-ocean-view-villa-with-private-pool-b-photo-5.webp?v=1',
       '/images/family-ocean-view-villa-with-private-pool-b-photo-6.webp?v=1',
       '/images/family-ocean-view-villa-with-private-pool-b-photo-7.webp?v=1',
-      '/images/family-ocean-view-villa-with-private-pool-b-photo-8.webp?v=1',
     ],
     summary:
       'Admire unhindered view from the verdant landscape and shoreline where the scene is one of absolute tranquillity from your private terrace where you submerse into your private pool.',
