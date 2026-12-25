@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Outlet, Link as RouterLink, useLocation } from 'react-router-dom'
+import { CookieBanner } from './CookieBanner'
 import { DatePicker } from './DatePicker'
 import { FloatingCta } from './FloatingCta'
 import { GuestPicker } from './GuestPicker'
@@ -13,6 +14,7 @@ import { LanguageProvider, languages, type Lang } from '../i18n/LanguageContext'
 import { Link, NavLink } from '../i18n/LocalLink'
 import { LANG_TAG, langFromPath, localizePath } from '../i18n/paths'
 import { useT } from '../i18n/useT'
+import { findPageMeta } from '../seo'
 
 const bookingLang: Record<Lang, string> = {
   en: 'en',
@@ -81,7 +83,9 @@ function SiteLayout() {
   const location = useLocation()
   const { t, lang } = useT()
   const [open, setOpen] = useState(false)
-  const switchTo = (code: Lang) => localizePath(location.pathname, code) + location.search + location.hash
+  const isMissing = findPageMeta(location.pathname).path === '/404'
+  const switchTo = (code: Lang) =>
+    isMissing ? localizePath('/', code) : localizePath(location.pathname, code) + location.search + location.hash
   const [checkIn, setCheckIn] = useState(todayISO(0))
   const [checkOut, setCheckOut] = useState(todayISO(1))
   const [guests, setGuests] = useState('1')
@@ -343,6 +347,7 @@ function SiteLayout() {
         </div>
       </footer>
       <FloatingCta bookingLanguage={bookingLang[lang]} />
+      <CookieBanner />
     </>
   )
 }

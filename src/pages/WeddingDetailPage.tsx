@@ -2,14 +2,15 @@ import { useParams } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { weddings } from '../data/site'
-import { Link, Navigate } from '../i18n/LocalLink'
+import { Link } from '../i18n/LocalLink'
 import { useT } from '../i18n/useT'
+import NotFoundPage from './NotFoundPage'
 
 export default function WeddingDetailPage() {
   const { slug } = useParams()
   const { t } = useT()
   const item = weddings.find((w) => w.slug === slug)
-  if (!item) return <Navigate to="/events" replace />
+  if (!item) return <NotFoundPage />
 
   return (
     <>

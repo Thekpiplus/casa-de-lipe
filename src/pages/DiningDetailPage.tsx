@@ -4,8 +4,8 @@ import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
 import { diningVenues } from '../data/site'
-import { Navigate } from '../i18n/LocalLink'
 import { useT } from '../i18n/useT'
+import NotFoundPage from './NotFoundPage'
 
 export default function DiningDetailPage() {
   const { slug } = useParams()
@@ -13,7 +13,7 @@ export default function DiningDetailPage() {
   const item = diningVenues.find((d) => d.slug === slug)
   const [active, setActive] = useState<string | null>(null)
 
-  if (!item) return <Navigate to="/dining" replace />
+  if (!item) return <NotFoundPage />
 
   const photos = item.photos?.length ? item.photos : item.gallery
   const showPhotoGrid = Boolean(photos?.length)

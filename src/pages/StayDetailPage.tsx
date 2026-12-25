@@ -7,6 +7,7 @@ import { SiteImage } from '../components/SiteImage'
 import { bookingUrl, villas } from '../data/site'
 import { Navigate } from '../i18n/LocalLink'
 import { useT } from '../i18n/useT'
+import NotFoundPage from './NotFoundPage'
 
 const focusBySlug: Record<string, string> = {
   'honeymoon-oceanfront-villa-with-private-pool': 'focus-oceanfront',
@@ -33,7 +34,7 @@ export default function StayDetailPage() {
   const villa = redirected ? undefined : villas.find((v) => v.slug === slug)
 
   if (redirected) return <Navigate to={`/villas/${redirected}`} replace />
-  if (!villa) return <Navigate to="/villas" replace />
+  if (!villa) return <NotFoundPage />
 
   const name = t(villa.name)
   const photos = villa.photos?.length ? villa.photos : villa.gallery

@@ -16,9 +16,13 @@ RewriteBase /
 RewriteRule (^|/)\.git(/|$) - [F,L]
 
 # Legacy URLs
-RewriteRule ^stays/?$ /villas [R=301,L]
-RewriteRule ^stays/([^/]+)/?$ /villas/$1 [R=301,L]
-RewriteRule ^faq/?$ /contact#faq [R=301,NE,L]
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/oceanfront-pool-villa/?$ /$1villas/honeymoon-oceanfront-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/deluxe-ocean-pool-villa/?$ /$1villas/honeymoon-ocean-view-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/superior-ocean-pool-villa/?$ /$1villas/deluxe-ocean-view-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/(?:superior|deluxe)-family-ocean-pool-villa/?$ /$1villas/family-ocean-view-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?stays/?$ /$1villas [R=301,L]
+RewriteRule ^((?:th|zh)/)?stays/([^/]+)/?$ /$1villas/$2 [R=301,L]
+RewriteRule ^((?:th|zh)/)?faq/?$ /$1contact#faq [R=301,NE,L]
 
 # MCP endpoint
 RewriteRule ^mcp/?$ mcp.php [L]

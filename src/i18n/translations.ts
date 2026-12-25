@@ -52,6 +52,17 @@ export const translations: Record<string, Entry> = {
   'Close contact options': { th: 'ปิดช่องทางติดต่อ', zh: '关闭联系方式' },
   'Chat on LINE': { th: 'แชตทาง LINE', zh: '通过 LINE 咨询' },
   'How can we help?': { th: 'มีอะไรให้เราช่วยไหม', zh: '需要我们帮忙吗？' },
+
+  // Cookie notice (client only, so the prerender check cannot see these keys)
+  'Cookie notice': { th: 'ประกาศการใช้คุกกี้', zh: 'Cookie 声明' },
+  'Close cookie notice': { th: 'ปิดประกาศการใช้คุกกี้', zh: '关闭 Cookie 声明' },
+  Cookies: { th: 'คุกกี้', zh: 'Cookie' },
+  'Your privacy at Casa De Lipe': { th: 'ความเป็นส่วนตัวของคุณที่ Casa De Lipe', zh: '您在 Casa De Lipe 的隐私' },
+  'We use only essential browser storage to run this website and remember this notice. We do not use advertising or tracking cookies.': {
+    th: 'เราใช้เพียงพื้นที่จัดเก็บข้อมูลในเบราว์เซอร์ที่จำเป็นต่อการทำงานของเว็บไซต์และจดจำการแจ้งเตือนนี้ เราไม่ใช้คุกกี้เพื่อการโฆษณาหรือการติดตาม',
+    zh: '我们仅使用网站运行所必需的浏览器存储，并记住您已看过此通知。我们不使用广告或跟踪 Cookie。',
+  },
+  Accept: { th: 'ยอมรับ', zh: '接受' },
   'The only sunset-side pool villa residence on Koh Lipe.': {
     th: 'พูลวิลล่าแห่งเดียวบนฝั่งพระอาทิตย์ตกของเกาะหลีเป๊ะ',
     zh: '丽贝岛唯一坐落于日落海岸的泳池别墅度假村。',
@@ -633,6 +644,19 @@ export const translations: Record<string, Entry> = {
     th: 'ภาษาที่คุณเลือกเป็นส่วนหนึ่งของที่อยู่หน้าเว็บ (เช่น /th สำหรับภาษาไทย) จึงไม่ต้องใช้คุกกี้หรือพื้นที่เก็บข้อมูลของเบราว์เซอร์เพื่อจดจำ เราไม่ขายข้อมูลส่วนบุคคล',
     zh: '您选择的语言是网页地址的一部分（例如中文为 /zh），因此无需使用 Cookie 或浏览器存储来记住它。我们不会出售个人信息。',
   },
+  'Cookies and browser storage': { th: 'คุกกี้และการจัดเก็บข้อมูลในเบราว์เซอร์', zh: 'Cookie 与浏览器存储' },
+  'casadelipe.com does not use advertising, analytics or tracking cookies.': {
+    th: 'casadelipe.com ไม่ใช้คุกกี้เพื่อการโฆษณา การวิเคราะห์ หรือการติดตาม',
+    zh: 'casadelipe.com 不使用广告、分析或跟踪 Cookie。',
+  },
+  'When you accept or close the cookie notice, your browser stores one small item (casa-cookie-consent) so the notice is not shown again. It holds only your choice and the date, and you can remove it at any time by clearing your browser data.': {
+    th: 'เมื่อคุณกดยอมรับหรือปิดประกาศการใช้คุกกี้ เบราว์เซอร์ของคุณจะจัดเก็บข้อมูลขนาดเล็กหนึ่งรายการ (casa-cookie-consent) เพื่อไม่ให้แสดงประกาศซ้ำ ข้อมูลนี้มีเพียงตัวเลือกของคุณและวันที่ และคุณลบได้ทุกเมื่อด้วยการล้างข้อมูลเบราว์เซอร์',
+    zh: '当您接受或关闭 Cookie 声明时，浏览器会保存一项小数据（casa-cookie-consent），以免再次显示该声明。其中仅包含您的选择和日期，您可随时通过清除浏览器数据将其删除。',
+  },
+  'Fonts are loaded from Google Fonts, which receives your IP address in order to deliver them. Our booking engine (Hoteliers.Guru), Google Maps, LINE, Facebook and Instagram may set their own cookies when you open them, under their own privacy policies.': {
+    th: 'ฟอนต์ของเว็บไซต์โหลดจาก Google Fonts ซึ่งจะได้รับหมายเลข IP ของคุณเพื่อส่งฟอนต์ ระบบจองห้องพัก (Hoteliers.Guru), Google Maps, LINE, Facebook และ Instagram อาจตั้งค่าคุกกี้ของตนเองเมื่อคุณเปิดใช้งาน ภายใต้นโยบายความเป็นส่วนตัวของแต่ละบริการ',
+    zh: '网站字体由 Google Fonts 加载，Google 会因此获得您的 IP 地址。当您打开我们的预订引擎（Hoteliers.Guru）、Google 地图、LINE、Facebook 和 Instagram 时，这些服务可能会依据其各自的隐私政策设置自己的 Cookie。',
+  },
   'Your rights': { th: 'สิทธิของคุณ', zh: '您的权利' },
   'You may ask us to access, correct or delete the personal information we hold about you, in line with the Thai Personal Data Protection Act (PDPA). Email us and we will respond promptly.': {
     th: 'คุณสามารถขอเข้าถึง แก้ไข หรือลบข้อมูลส่วนบุคคลที่เราเก็บไว้ได้ ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล (PDPA) ส่งอีเมลถึงเราแล้วเราจะตอบกลับโดยเร็ว',
@@ -646,6 +670,13 @@ export const translations: Record<string, Entry> = {
     zh: '您要找的页面不存在或已移动。请返回{home}、浏览我们的{villas}，或{contact}。',
   },
   homepage: { th: 'หน้าแรก', zh: '首页' },
+  'Taking you to the homepage in {seconds} seconds.': {
+    th: 'กำลังพาคุณกลับไปยังหน้าแรกใน {seconds} วินาที',
+    zh: '{seconds} 秒后将自动返回首页。',
+  },
+  'Automatic redirect cancelled.': { th: 'ยกเลิกการพากลับหน้าแรกอัตโนมัติแล้ว', zh: '已取消自动跳转。' },
+  'Go to homepage': { th: 'กลับหน้าแรก', zh: '返回首页' },
+  'Stay on this page': { th: 'อยู่หน้านี้ต่อ', zh: '留在此页' },
   villas: { th: 'วิลล่า', zh: '别墅' },
   'contact us': { th: 'ติดต่อเรา', zh: '联系我们' },
   'Page Not Found | Casa De Lipe Pool Villa': {

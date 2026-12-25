@@ -98,6 +98,14 @@ export function PrivacyPage() {
           ],
         },
         {
+          title: 'Cookies and browser storage',
+          body: [
+            'casadelipe.com does not use advertising, analytics or tracking cookies.',
+            'When you accept or close the cookie notice, your browser stores one small item (casa-cookie-consent) so the notice is not shown again. It holds only your choice and the date, and you can remove it at any time by clearing your browser data.',
+            'Fonts are loaded from Google Fonts, which receives your IP address in order to deliver them. Our booking engine (Hoteliers.Guru), Google Maps, LINE, Facebook and Instagram may set their own cookies when you open them, under their own privacy policies.',
+          ],
+        },
+        {
           title: 'Your rights',
           body: [
             'You may ask us to access, correct or delete the personal information we hold about you, in line with the Thai Personal Data Protection Act (PDPA). Email us and we will respond promptly.',

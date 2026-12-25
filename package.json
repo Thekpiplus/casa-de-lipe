@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/convert-images.mjs && node scripts/sync-image-alts.mjs && vite",
-    "build": "node scripts/convert-images.mjs && node scripts/sync-image-alts.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "node scripts/convert-images.mjs && node scripts/sync-image-alts.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/check-links.mjs",
+    "links:check": "node scripts/check-links.mjs --external",
     "lint": "oxlint",
     "preview": "vite preview",
     "alts:sync": "node scripts/sync-image-alts.mjs",
