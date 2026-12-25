@@ -84,10 +84,19 @@ export default function PageHero({
         <SiteImage className={imageClassName} src={image} altHint={title} />
       )}
       <div className="page-hero-copy">
-        {kicker ? <p className="eyebrow page-hero-kicker">{kicker}</p> : null}
-        <h1 key={activeTitle} className="page-hero-title-swap">
-          {activeTitle}
-        </h1>
+        {slideTitles?.length ? (
+          <>
+            <h1 className="eyebrow page-hero-kicker">{title}</h1>
+            <p key={activeTitle} className="page-hero-title page-hero-title-swap">
+              {activeTitle}
+            </p>
+          </>
+        ) : (
+          <>
+            {kicker ? <p className="eyebrow page-hero-kicker">{kicker}</p> : null}
+            <h1 className="page-hero-title">{title}</h1>
+          </>
+        )}
         {subtitleText ? (
           <p className="page-hero-subtitle">
             <WaveLine className="page-hero-wave" />

@@ -72,8 +72,9 @@ export default function HomePage() {
           </div>
         )}
         <div className="hero-copy">
-          <h1>{site.name}</h1>
-          <p>{t(site.tagline)}</p>
+          <h1>
+            <span className="hero-name">{site.name}</span> <span className="hero-tagline">{t(site.tagline)}</span>
+          </h1>
         </div>
         {slideEnabled ? (
           <div className="hero-dots" role="tablist" aria-label={t('Hero slides')}>
