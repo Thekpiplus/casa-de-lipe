@@ -9,7 +9,7 @@ const GENERATED_PATH = path.join(ROOT, 'src', 'i18n', 'imageAlts.generated.json'
 const ROOM_LABEL = {
   'honeymoon-oceanfront-villa-with-private-pool': {
     en: 'Honeymoon Oceanfront Villa With Private Pool',
-    th: 'วิลล่าฮันนีมูนโอเชียนฟรอนต์พร้อมสระส่วนตัว',
+    th: 'วิลล่าฮันนีมูนริมทะเลพร้อมสระส่วนตัว',
     zh: '蜜月海滨私人泳池别墅',
   },
   'honeymoon-ocean-view-villa-with-private-pool': {

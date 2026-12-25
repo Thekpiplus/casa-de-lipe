@@ -5,6 +5,7 @@ export const site = {
   phoneHref: 'tel:+66636495942',
   email: 'casadelipe@gmail.com',
   emailHref: 'mailto:casadelipe@gmail.com',
+  lineId: '@123lfhjq',
   address: '88 M.8 Koh Lipe, T. Koh Sarai, Mueang Satun, Satun, 91000 Thailand',
   maps: 'https://maps.google.com/?q=Casa+De+Lipe+Koh+Lipe',
   social: {

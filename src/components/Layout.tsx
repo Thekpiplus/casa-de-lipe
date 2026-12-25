@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Outlet, Link as RouterLink, useLocation } from 'react-router-dom'
 import { DatePicker } from './DatePicker'
+import { FloatingCta } from './FloatingCta'
 import { GuestPicker } from './GuestPicker'
 import { HeadManager } from './HeadManager'
 import { SiteImage } from './SiteImage'
@@ -335,12 +336,13 @@ function SiteLayout() {
               rel="noreferrer"
               aria-label="The KPI Plus"
             >
-              <SiteImage src="/images/the-kpi-plus-logo.png" width={148} height={36} />
+              <SiteImage src="/images/the-kpi-plus-logo.webp" width={148} height={36} />
             </a>
           </span>
           <span>{t('Koh Lipe, Satun, Thailand')}</span>
         </div>
       </footer>
+      <FloatingCta bookingLanguage={bookingLang[lang]} />
     </>
   )
 }

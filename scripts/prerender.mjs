@@ -150,6 +150,14 @@ const latinAllowed = [
   /Hoteliers\.Guru/g,
   /88 M\.8 Koh Lipe.*Thailand/g,
 ]
+const missingAlts = []
+function checkImageAlts(where, body) {
+  for (const [tag] of body.matchAll(/<img\b[^>]*>/g)) {
+    const alt = tag.match(/\salt="([^"]*)"/)?.[1]
+    if (!alt?.trim()) missingAlts.push(`${where}: ${tag.match(/\ssrc="([^"]*)"/)?.[1] ?? tag}`)
+  }
+}
+
 function scanUntranslated(meta, body) {
   const text = body
     .replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')
@@ -169,12 +177,14 @@ function scanUntranslated(meta, body) {
 for (const meta of pages) {
   const body = await render(meta.path)
   if (!body.includes('<h1')) throw new Error(`No <h1> rendered for ${meta.path}`)
+  checkImageAlts(meta.path, body)
   if (meta.lang !== 'en') scanUntranslated(meta, body)
   writeFileSync(outFile(meta.path, 'html'), buildHtml(meta, body))
   writeFileSync(outFile(meta.path, 'md'), buildMarkdown(meta, body))
 }
 
 const notFoundBody = await render('/__not-found__')
+checkImageAlts('404', notFoundBody)
 writeFileSync(path.join(dist, '404.html'), buildHtml(notFoundMeta, notFoundBody, { missing: true }))
 
 const sitemap = [
@@ -266,6 +276,11 @@ console.log(`Prerendered ${pages.length} pages + 404, sitemap.xml, llms.txt, sit
 if (untranslated.size) {
   console.warn(`\nPossibly untranslated text (${untranslated.size}):`)
   for (const [line, where] of untranslated) console.warn(`  [${where}] ${line}`)
+}
+if (missingAlts.length) {
+  console.error(`\nImages without alt text (${missingAlts.length}), add them to src/i18n/imageAlts.json:`)
+  for (const line of missingAlts) console.error(`  ${line}`)
+  process.exitCode = 1
 }
 const missing = missingTranslations()
 const missingCount = missing.th.length + missing.zh.length

@@ -9,7 +9,7 @@ const catalog = {
     'โลโก้ Casa De Lipe ลายคลื่นทะเลสามเส้น',
     'Casa De Lipe 标志，三条海浪图案',
   ),
-  'the-kpi-plus-logo.png': L(
+  'the-kpi-plus-logo.webp': L(
     'The KPI Plus logo',
     'โลโก้ The KPI Plus',
     'The KPI Plus 标志',
@@ -205,72 +205,72 @@ const catalog = {
 
   'honeymoon-oceanfront-villa-with-private-pool-home.webp': L(
     'Honeymoon Oceanfront Villa with private pool at Casa De Lipe',
-    'วิลล่าฮันนีมูนโอเชียนฟรอนต์พร้อมสระส่วนตัวที่ Casa De Lipe',
+    'วิลล่าฮันนีมูนริมทะเลพร้อมสระส่วนตัวที่ Casa De Lipe',
     'Casa De Lipe 蜜月海滨私人泳池别墅',
   ),
   'honeymoon-oceanfront-villa-with-private-pool.webp': L(
     'Private plunge pool of the Honeymoon Oceanfront Villa facing the Andaman Sea',
-    'สระส่วนตัวของวิลล่าฮันนีมูนโอเชียนฟรอนต์หันสู่ทะเลอันดามัน',
+    'สระส่วนตัวของวิลล่าฮันนีมูนริมทะเลหันสู่ทะเลอันดามัน',
     '蜜月海滨别墅私人泳池，面向安达曼海',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-slide-3.webp': L(
     'Red lounge chair on the oceanfront deck of the Honeymoon Oceanfront Villa',
-    'เก้าอี้อาบแดดสีแดงบนระเบียงริมทะเลของวิลล่าฮันนีมูนโอเชียนฟรอนต์',
+    'เก้าอี้อาบแดดสีแดงบนระเบียงของวิลล่าฮันนีมูนริมทะเล',
     '蜜月海滨别墅海景甲板上的红色躺椅',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-photo-1.webp': L(
     'King bed with red pillows in the Honeymoon Oceanfront Villa',
-    'เตียงคิงไซส์พร้อมหมอนสีแดงในวิลล่าฮันนีมูนโอเชียนฟรอนต์',
+    'เตียงคิงไซส์พร้อมหมอนสีแดงในวิลล่าฮันนีมูนริมทะเล',
     '蜜月海滨别墅中的特大床与红色靠枕',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-photo-6.webp': L(
     'Bedroom of the Honeymoon Oceanfront Villa opening to the private pool',
-    'ห้องนอนวิลล่าฮันนีมูนโอเชียนฟรอนต์เปิดสู่สระส่วนตัว',
+    'ห้องนอนวิลล่าฮันนีมูนริมทะเลเปิดสู่สระส่วนตัว',
     '蜜月海滨别墅卧室，通向私人泳池',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-photo-7.webp': L(
     'Wooden deck, red chair, and private pool at the Honeymoon Oceanfront Villa',
-    'ระเบียงไม้ เก้าอี้สีแดง และสระส่วนตัวที่วิลล่าฮันนีมูนโอเชียนฟรอนต์',
+    'ระเบียงไม้ เก้าอี้สีแดง และสระส่วนตัวที่วิลล่าฮันนีมูนริมทะเล',
     '蜜月海滨别墅木甲板、红色座椅与私人泳池',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-photo-8.webp': L(
     'Guest relaxing on the Honeymoon Oceanfront Villa deck above the sea',
-    'แขกพักผ่อนบนระเบียงวิลล่าฮันนีมูนโอเชียนฟรอนต์เหนือทะเล',
+    'แขกพักผ่อนบนระเบียงวิลล่าฮันนีมูนริมทะเลเหนือทะเล',
     '客人在蜜月海滨别墅甲板上休憩，下方是大海',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-photo-9.webp': L(
     'Bathroom vanity with teal accent wall in the Honeymoon Oceanfront Villa',
-    'อ่างล้างหน้าพร้อมผนังสีเขียวน้ำทะเลในวิลล่าฮันนีมูนโอเชียนฟรอนต์',
+    'อ่างล้างหน้าพร้อมผนังสีเขียวน้ำทะเลในวิลล่าฮันนีมูนริมทะเล',
     '蜜月海滨别墅浴室洗手台与湖绿色墙面',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-photo-10.webp': L(
     'Shower with glass louvres looking toward the pool in the Honeymoon Oceanfront Villa',
-    'ห้องอาบน้ำบานเกล็ดกระจกมองไปทางสระในวิลล่าฮันนีมูนโอเชียนฟรอนต์',
+    'ห้องอาบน้ำบานเกล็ดกระจกมองไปทางสระในวิลล่าฮันนีมูนริมทะเล',
     '蜜月海滨别墅淋浴间玻璃百叶，望向泳池',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-photo-11.webp': L(
     'Private indoor-outdoor pool terrace of the Honeymoon Oceanfront Villa',
-    'ระเบียงสระในร่มกึ่งกลางแจ้งของวิลล่าฮันนีมูนโอเชียนฟรอนต์',
+    'ระเบียงสระในร่มกึ่งกลางแจ้งของวิลล่าฮันนีมูนริมทะเล',
     '蜜月海滨别墅室内外相连的泳池露台',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-photo-12.webp': L(
     'Guest in the private pool of the Honeymoon Oceanfront Villa',
-    'แขกในสระส่วนตัวของวิลล่าฮันนีมูนโอเชียนฟรอนต์',
+    'แขกในสระส่วนตัวของวิลล่าฮันนีมูนริมทะเล',
     '客人在蜜月海滨别墅私人泳池中',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-photo-13.webp': L(
     'King bed facing the balcony of the Honeymoon Oceanfront Villa',
-    'เตียงคิงไซส์หันสู่ระเบียงของวิลล่าฮันนีมูนโอเชียนฟรอนต์',
+    'เตียงคิงไซส์หันสู่ระเบียงของวิลล่าฮันนีมูนริมทะเล',
     '蜜月海滨别墅特大床面向阳台',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-photo-14.webp': L(
     'Bedroom interior with lattice screen in the Honeymoon Oceanfront Villa',
-    'ภายในห้องนอนพร้อมฉากลายตารางในวิลล่าฮันนีมูนโอเชียนฟรอนต์',
+    'ภายในห้องนอนพร้อมฉากลายตารางในวิลล่าฮันนีมูนริมทะเล',
     '蜜月海滨别墅卧室与格栅屏风',
   ),
   'honeymoon-oceanfront-villa-with-private-pool-photo-15.webp': L(
     'Breakfast tray by the private pool of the Honeymoon Oceanfront Villa',
-    'ถาดอาหารเช้าข้างสระส่วนตัวของวิลล่าฮันนีมูนโอเชียนฟรอนต์',
+    'ถาดอาหารเช้าข้างสระส่วนตัวของวิลล่าฮันนีมูนริมทะเล',
     '蜜月海滨别墅私人泳池旁的早餐托盘',
   ),
 

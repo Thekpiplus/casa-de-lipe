@@ -10,7 +10,7 @@ const GENERATED = generated as Record<string, LocalizedAlt>
 const ROOM_LABEL: Record<string, LocalizedAlt> = {
   'honeymoon-oceanfront-villa-with-private-pool': {
     en: 'Honeymoon Oceanfront Villa With Private Pool',
-    th: 'วิลล่าฮันนีมูนโอเชียนฟรอนต์พร้อมสระส่วนตัว',
+    th: 'วิลล่าฮันนีมูนริมทะเลพร้อมสระส่วนตัว',
     zh: '蜜月海滨私人泳池别墅',
   },
   'honeymoon-ocean-view-villa-with-private-pool': {

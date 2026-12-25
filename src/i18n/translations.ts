@@ -47,6 +47,11 @@ export const translations: Record<string, Entry> = {
   'More guests': { th: 'เพิ่มจำนวนผู้เข้าพัก', zh: '增加人数' },
   Done: { th: 'เสร็จสิ้น', zh: '完成' },
   Close: { th: 'ปิด', zh: '关闭' },
+  'Book Now': { th: 'จองเลย', zh: '立即预订' },
+  'Contact us': { th: 'ติดต่อเรา', zh: '联系我们' },
+  'Close contact options': { th: 'ปิดช่องทางติดต่อ', zh: '关闭联系方式' },
+  'Chat on LINE': { th: 'แชตทาง LINE', zh: '通过 LINE 咨询' },
+  'How can we help?': { th: 'มีอะไรให้เราช่วยไหม', zh: '需要我们帮忙吗？' },
   'The only sunset-side pool villa residence on Koh Lipe.': {
     th: 'พูลวิลล่าแห่งเดียวบนฝั่งพระอาทิตย์ตกของเกาะหลีเป๊ะ',
     zh: '丽贝岛唯一坐落于日落海岸的泳池别墅度假村。',
