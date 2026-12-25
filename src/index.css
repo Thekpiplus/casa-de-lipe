@@ -27,6 +27,68 @@ html:lang(th) {
   --sans: 'Outfit', 'Noto Sans Thai', system-ui, sans-serif;
 }
 
+/* Wide tracking splits Thai vowel and tone marks and spreads out Chinese characters. */
+html:lang(th)
+  :is(
+    .wordmark small,
+    .nav-link,
+    .lang-option,
+    .mobile-nav a,
+    .date-picker-label,
+    .guest-picker-label,
+    .book-check,
+    .intro-title,
+    .eyebrow,
+    .offer-more,
+    .exp-card-kicker,
+    .highlight-card h3,
+    .col-title,
+    .float-cta-book,
+    .villa-detail-btn,
+    .book-now,
+    .section-heading-wave-label,
+    .gallery-tabs button,
+    .ghost,
+    .contact-info-label
+  ),
+html:lang(zh-Hans)
+  :is(
+    .wordmark small,
+    .nav-link,
+    .lang-option,
+    .mobile-nav a,
+    .date-picker-label,
+    .guest-picker-label,
+    .book-check,
+    .intro-title,
+    .eyebrow,
+    .offer-more,
+    .exp-card-kicker,
+    .highlight-card h3,
+    .col-title,
+    .float-cta-book,
+    .villa-detail-btn,
+    .book-now,
+    .section-heading-wave-label,
+    .gallery-tabs button,
+    .ghost,
+    .contact-info-label
+  ) {
+  letter-spacing: 0.04em;
+}
+
+html:lang(th) .wordmark small {
+  font-size: 10px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+html:lang(th) :is(.date-picker-label, .guest-picker-label) {
+  font-size: 11px;
+}
+
 html:lang(zh-Hans) {
   --serif: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
   --sans: 'Outfit', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
@@ -99,6 +161,7 @@ h4 {
   margin: 0;
   letter-spacing: -0.02em;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 p {
@@ -185,6 +248,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
   padding: 10px 11px;
   font-size: 11.5px;
   font-weight: 500;
@@ -2123,8 +2187,13 @@ h1.page-hero-kicker {
     padding: 36px 0;
   }
 
+  .parallax-video.has-overlay::after {
+    background: rgba(20, 16, 12, 0.52);
+  }
+
   .benefits-on-parallax .section-heading {
     white-space: normal;
+    text-wrap: balance;
   }
 
   .benefits-on-parallax .benefit-list-row {
@@ -2593,7 +2662,7 @@ h1.page-hero-kicker {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 35%, rgba(0, 0, 0, 0.72));
+  background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.38) 52%, rgba(0, 0, 0, 0.82));
 }
 
 .exp-card div {
@@ -2776,6 +2845,23 @@ h1.page-hero-kicker {
   color: var(--muted);
   margin: 0 0 22px;
   max-width: 28ch;
+}
+
+html:lang(th) .highlight-card h3,
+html:lang(zh-Hans) .highlight-card h3 {
+  color: var(--ink);
+}
+
+html:lang(th) .quote-text,
+html:lang(zh-Hans) .quote-text {
+  font-style: normal;
+}
+
+html:lang(th) .highlight-card p,
+html:lang(zh-Hans) .highlight-card p {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 14px;
 }
 
 @media (max-width: 1100px) and (min-width: 721px) {
@@ -3804,6 +3890,28 @@ html:lang(zh-Hans) .not-found-actions > * {
   display: none;
 }
 
+@media (min-width: 1101px) and (max-width: 1460px) {
+  .header {
+    gap: 12px;
+    padding: 0 18px 0 20px;
+  }
+
+  .nav {
+    gap: 0;
+  }
+
+  .nav-link {
+    padding: 10px 7px;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1260px) {
+  .wordmark {
+    display: none;
+  }
+}
+
 @media (max-width: 1100px) {
   :root {
     --header: 72px;
@@ -4181,8 +4289,18 @@ html:lang(zh-Hans) .not-found-actions > * {
     margin-right: auto;
   }
 
+  html {
+    scroll-padding-top: calc(var(--header) + 12px);
+  }
+
   .booking-bar {
+    position: relative;
+    top: auto;
     padding: 8px 10px;
+  }
+
+  .tabs {
+    top: var(--header);
   }
 
   .booking-form {
@@ -4250,6 +4368,23 @@ html:lang(zh-Hans) .not-found-actions > * {
     margin-left: 4px;
   }
 
+  @media (max-width: 380px) {
+    .book-dates .book-field .icon-cal,
+    .book-field-guests .icon-guest {
+      display: none;
+    }
+
+    .book-dates .book-field,
+    .book-field-guests {
+      padding: 4px 6px;
+    }
+
+    .date-picker-value,
+    .guest-picker-value {
+      font-size: 11px;
+    }
+  }
+
   .experience-row,
   .experience-row-reverse {
     width: min(1180px, calc(100% - 32px));
@@ -4285,17 +4420,65 @@ html:lang(zh-Hans) .not-found-actions > * {
   }
 
   .footer {
-    padding: 56px 0 24px;
+    padding: 56px 0 100px;
   }
 
   .footer h3 {
     font-size: clamp(22px, 6vw, 28px);
   }
 
+  .footer ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+
+  .footer li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  .footer li a:active {
+    color: var(--coral);
+  }
+
+  .footer-grid p > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .socials {
+    gap: 14px;
+  }
+
+  .socials a {
+    width: 44px;
+    height: 44px;
+  }
+
   .legal {
     flex-direction: column;
     gap: 10px;
     text-align: center;
+  }
+
+  .legal-links {
+    justify-content: center;
+    gap: 0 4px;
+  }
+
+  .legal-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 13px;
   }
 
   .cta-dark {

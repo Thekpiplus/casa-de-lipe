@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import type { Experience } from '../data/site'
 import { useLocalizedNavigate } from '../i18n/LocalLink'
+import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
 import { SiteImage } from './SiteImage'
 
@@ -213,7 +214,7 @@ export function ExperienceCarousel({ items }: Props) {
                 />
                 <div>
                   <p className="exp-card-kicker">{t(item.kicker)}</p>
-                  <h3>{t(displayName(item))}</h3>
+                  <h3>{keepThaiWords(t(displayName(item)))}</h3>
                   <p>{t(item.summary)}</p>
                 </div>
               </article>

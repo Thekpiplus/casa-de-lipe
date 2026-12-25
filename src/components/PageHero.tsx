@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSlideSwipe } from '../hooks/useSlideSwipe'
+import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
 import { SiteImage } from './SiteImage'
 import { WaveLine } from './WaveLine'
@@ -88,13 +89,13 @@ export default function PageHero({
           <>
             <h1 className="eyebrow page-hero-kicker">{title}</h1>
             <p key={activeTitle} className="page-hero-title page-hero-title-swap">
-              {activeTitle}
+              {keepThaiWords(activeTitle)}
             </p>
           </>
         ) : (
           <>
             {kicker ? <p className="eyebrow page-hero-kicker">{kicker}</p> : null}
-            <h1 className="page-hero-title">{title}</h1>
+            <h1 className="page-hero-title">{keepThaiWords(title)}</h1>
           </>
         )}
         {subtitleText ? (

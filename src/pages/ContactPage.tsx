@@ -4,6 +4,7 @@ import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SocialLinks } from '../components/SocialLinks'
 import { experiences, faqs, site, villas, weddings } from '../data/site'
+import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
 import type Lenis from 'lenis'
 
@@ -196,7 +197,7 @@ export default function ContactPage() {
 
             <aside className="contact-map-panel">
               <p className="eyebrow">{t('Location')}</p>
-              <h3>{t('Find us on the sunset shore')}</h3>
+              <h3>{keepThaiWords(t('Find us on the sunset shore'))}</h3>
               <p>{t('Casa De Lipe sits on the north-west coast of Koh Lipe near Sunset Beach.')}</p>
               <div className="contact-google-frame">
                 <iframe

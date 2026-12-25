@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { WaveLine } from './WaveLine'
 
 type Props = {
@@ -23,7 +24,7 @@ export function SectionHeading({
         <WaveLine />
         {waveLabel ? <span className="section-heading-wave-label">{waveLabel}</span> : null}
       </span>
-      {children}
+      {typeof children === 'string' ? <span>{keepThaiWords(children)}</span> : children}
     </Tag>
   )
 }

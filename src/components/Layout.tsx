@@ -13,6 +13,7 @@ import { LangFlag } from '../i18n/flags'
 import { LanguageProvider, languages, type Lang } from '../i18n/LanguageContext'
 import { Link, NavLink } from '../i18n/LocalLink'
 import { LANG_TAG, langFromPath, localizePath } from '../i18n/paths'
+import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
 import { findPageMeta } from '../seo'
 
@@ -290,7 +291,7 @@ function SiteLayout() {
             <Link to="/" className="footer-logo" aria-label={t('Casa De Lipe home')}>
               <SiteImage src={site.logo} />
             </Link>
-            <h3>{t('The only sunset-side pool villa residence on Koh Lipe.')}</h3>
+            <h3>{keepThaiWords(t('The only sunset-side pool villa residence on Koh Lipe.'))}</h3>
             <p>
               {t(
                 'An exclusive ten-villa retreat on the west shore of Lipe Island, where private luxury, a private beach, and the spirit of the Andaman come together.',

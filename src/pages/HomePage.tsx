@@ -8,6 +8,7 @@ import { WaveLine } from '../components/WaveLine'
 import { experiences, homeHighlights, site, testimonials, villas } from '../data/site'
 import { useSlideSwipe } from '../hooks/useSlideSwipe'
 import { Link } from '../i18n/LocalLink'
+import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useImageAlt } from '../i18n/useImageAlt'
 import { useT } from '../i18n/useT'
 
@@ -227,7 +228,7 @@ export default function HomePage() {
                     </span>
                   ))}
                 </div>
-                <p className="quote-text">“{t(item.quote)}”</p>
+                <p className="quote-text">“{keepThaiWords(t(item.quote))}”</p>
                 <cite>
                   {item.name} • {t(item.source)}
                   {item.score ? ` (${item.score})` : ''}
@@ -267,7 +268,7 @@ export function HighlightGrid() {
           <div className="highlight-card-media">
             <SiteImage src={item.image} altHint={t(item.title)} className={item.focus} />
           </div>
-          <h3>{t(item.title)}</h3>
+          <h3>{keepThaiWords(t(item.title))}</h3>
           <p>{t(item.text)}</p>
         </Link>
       ))}
