@@ -1,9 +1,13 @@
 /**
- * Google Analytics 4, loaded only after the visitor accepts analytics cookies (PDPA).
- * Set VITE_GA_MEASUREMENT_ID (e.g. G-XXXXXXX) at build time; without it nothing is loaded.
+ * Google Tag Manager / Google Analytics 4, loaded only after the visitor accepts analytics cookies (PDPA).
+ * Set VITE_GTM_ID (GTM-XXXXXXX) and/or VITE_GA_MEASUREMENT_ID (G-XXXXXXX) at build time; without them nothing is loaded.
+ * With GTM, page views and events are pushed to the dataLayer as `{ event, ...params }` for GTM triggers.
  */
+const GTM_ID: string = import.meta.env.VITE_GTM_ID ?? ''
 export const GA_ID: string = import.meta.env.VITE_GA_MEASUREMENT_ID ?? ''
-export const analyticsAvailable = /^G-[A-Z0-9]+$/.test(GA_ID)
+const hasGtm = /^GTM-[A-Z0-9]+$/.test(GTM_ID)
+const hasGa = /^G-[A-Z0-9]+$/.test(GA_ID)
+export const analyticsAvailable = hasGtm || hasGa
 
 export const COOKIE_CONSENT_KEY = 'casa-cookie-consent'
 export const CONSENT_CHANGED_EVENT = 'casa-consent-changed'
@@ -49,8 +53,22 @@ export function saveConsent(value: Consent) {
 let loaded = false
 let lastPath = ''
 
+const DENIED = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }
+const GRANTED = { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }
+
+function addScript(src: string) {
+  const script = document.createElement('script')
+  script.async = true
+  script.src = src
+  document.head.appendChild(script)
+}
+
 function enableAnalytics() {
-  if (!analyticsAvailable || loaded) return
+  if (!analyticsAvailable) return
+  if (loaded) {
+    window.gtag?.('consent', 'update', GRANTED)
+    return
+  }
   loaded = true
   window.dataLayer = window.dataLayer ?? []
   window.gtag = function gtag() {
@@ -58,12 +76,16 @@ function enableAnalytics() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer!.push(arguments)
   }
+  window.gtag('consent', 'default', GRANTED)
   window.gtag('js', new Date())
-  window.gtag('config', GA_ID, { send_page_view: false })
-  const script = document.createElement('script')
-  script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
-  document.head.appendChild(script)
+  if (hasGa) {
+    window.gtag('config', GA_ID, { send_page_view: false })
+    addScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`)
+  }
+  if (hasGtm) {
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
+    addScript(`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`)
+  }
   lastPath = ''
   trackPageView()
 }
@@ -71,7 +93,8 @@ function enableAnalytics() {
 /** Stops collection and removes the _ga cookies when consent is withdrawn. */
 function disableAnalytics() {
   if (!analyticsAvailable) return
-  ;(window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true
+  window.gtag?.('consent', 'update', DENIED)
+  if (hasGa) (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true
   const domain = location.hostname.replace(/^www\./, '')
   for (const name of document.cookie.split(';').map((c) => c.split('=')[0].trim())) {
     if (!name.startsWith('_ga')) continue
@@ -87,11 +110,11 @@ export function initAnalytics() {
 }
 
 export function trackPageView() {
-  if (!loaded || !window.gtag) return
+  if (!loaded) return
   const path = location.pathname + location.search
   if (path === lastPath) return
   lastPath = path
-  window.gtag('event', 'page_view', {
+  trackEvent('page_view', {
     page_location: location.href,
     page_path: path,
     page_title: document.title,
@@ -101,7 +124,8 @@ export function trackPageView() {
 
 export function trackEvent(name: string, params: Record<string, string | number | undefined> = {}) {
   if (!loaded || !window.gtag) return
-  window.gtag('event', name, params)
+  if (hasGa) window.gtag('event', name, params)
+  if (hasGtm) window.dataLayer!.push({ event: name, ...params })
 }
 
 function trackOutboundClick(e: MouseEvent) {
