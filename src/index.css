@@ -3041,11 +3041,23 @@ html:lang(zh-Hans) .highlight-card p {
   gap: 14px;
 }
 
-.legal-links a {
+.legal-links a,
+.legal-links-button {
   color: inherit;
 }
 
-.legal-links a:hover {
+.legal-links-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.legal-links a:hover,
+.legal-links-button:hover {
   color: var(--ink);
 }
 
@@ -3884,6 +3896,33 @@ html:lang(zh-Hans) .not-found-actions > * {
   color: #215c32;
   padding: 14px 16px;
   font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.notice-error {
+  background: #fbeeec;
+  color: #8a2a1f;
+}
+
+.notice a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.form .book-now:disabled {
+  opacity: 0.7;
+  cursor: progress;
 }
 
 .mobile-nav {
@@ -4473,7 +4512,8 @@ html:lang(zh-Hans) .not-found-actions > * {
     gap: 0 4px;
   }
 
-  .legal-links a {
+  .legal-links a,
+  .legal-links-button {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -4810,8 +4850,9 @@ html:lang(zh-Hans) .float-cta-label {
 
 .cookie-banner-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 22px;
+  gap: 14px 22px;
   margin-top: 18px;
 }
 
@@ -4848,6 +4889,14 @@ html:lang(zh-Hans) .float-cta-label {
   border-bottom: 1px solid var(--coral);
   padding-bottom: 3px;
   transition: color 0.2s ease;
+}
+
+button.cookie-banner-link {
+  background: none;
+  border-width: 0 0 1px;
+  padding: 0 0 3px;
+  font-family: var(--sans);
+  cursor: pointer;
 }
 
 .cookie-banner-link:hover {

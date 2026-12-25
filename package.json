@@ -4,13 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/convert-images.mjs && node scripts/sync-image-alts.mjs && vite",
-    "build": "node scripts/convert-images.mjs && node scripts/sync-image-alts.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/check-links.mjs",
+    "dev": "node scripts/convert-images.mjs && node scripts/build-image-variants.mjs && node scripts/sync-image-alts.mjs && vite",
+    "build": "node scripts/convert-images.mjs && node scripts/build-image-variants.mjs && node scripts/sync-image-alts.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/check-links.mjs",
     "links:check": "node scripts/check-links.mjs --external",
     "lint": "oxlint",
     "preview": "vite preview",
     "alts:sync": "node scripts/sync-image-alts.mjs",
-    "images:webp": "node scripts/convert-images.mjs"
+    "images:webp": "node scripts/convert-images.mjs",
+    "images:variants": "node scripts/build-image-variants.mjs",
+    "icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "lenis": "^1.3.29",

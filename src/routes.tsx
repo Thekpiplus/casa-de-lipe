@@ -1,51 +1,82 @@
+import type { ComponentType } from 'react'
 import { useParams, type RouteObject } from 'react-router-dom'
 import Layout from './components/Layout'
 import { Navigate } from './i18n/LocalLink'
-import AboutPage from './pages/AboutPage'
-import ContactPage from './pages/ContactPage'
-import DiningDetailPage from './pages/DiningDetailPage'
-import DiningPage from './pages/DiningPage'
-import EventsPage from './pages/EventsPage'
-import ExperienceDetailPage from './pages/ExperienceDetailPage'
-import ExperiencesPage from './pages/ExperiencesPage'
-import GalleryPage from './pages/GalleryPage'
-import HomePage from './pages/HomePage'
-import { PrivacyPage, TermsPage } from './pages/LegalPage'
-import LocationPage from './pages/LocationPage'
-import NotFoundPage from './pages/NotFoundPage'
-import OffersPage from './pages/OffersPage'
-import SalesPage from './pages/SalesPage'
-import StayDetailPage from './pages/StayDetailPage'
-import StaysPage from './pages/StaysPage'
-import WeddingDetailPage from './pages/WeddingDetailPage'
 
 function StayToVillaRedirect() {
   const { slug } = useParams()
   return <Navigate to={`/villas/${slug}`} replace />
 }
 
+type PageModule = Record<string, unknown> & { default?: ComponentType }
+
+/** Each page is its own chunk; the router loads it before showing the page. */
+function page(load: () => Promise<PageModule>, name = 'default'): Pick<RouteObject, 'lazy'> {
+  return { lazy: async () => ({ Component: (await load())[name] as ComponentType }) }
+}
+
+export const pageLoaders = [
+  () => import('./pages/HomePage'),
+  () => import('./pages/StaysPage'),
+  () => import('./pages/StayDetailPage'),
+  () => import('./pages/DiningPage'),
+  () => import('./pages/DiningDetailPage'),
+  () => import('./pages/ExperiencesPage'),
+  () => import('./pages/ExperienceDetailPage'),
+  () => import('./pages/EventsPage'),
+  () => import('./pages/WeddingDetailPage'),
+  () => import('./pages/OffersPage'),
+  () => import('./pages/GalleryPage'),
+  () => import('./pages/AboutPage'),
+  () => import('./pages/LocationPage'),
+  () => import('./pages/SalesPage'),
+  () => import('./pages/ContactPage'),
+  () => import('./pages/LegalPage'),
+  () => import('./pages/NotFoundPage'),
+] as const
+
+const [
+  home,
+  stays,
+  stayDetail,
+  dining,
+  diningDetail,
+  experiences,
+  experienceDetail,
+  events,
+  weddingDetail,
+  offers,
+  gallery,
+  about,
+  location,
+  sales,
+  contact,
+  legal,
+  notFound,
+] = pageLoaders
+
 const pageRoutes: RouteObject[] = [
-  { index: true, element: <HomePage /> },
-  { path: 'villas', element: <StaysPage /> },
-  { path: 'villas/:slug', element: <StayDetailPage /> },
+  { index: true, ...page(home) },
+  { path: 'villas', ...page(stays) },
+  { path: 'villas/:slug', ...page(stayDetail) },
   { path: 'stays', element: <Navigate to="/villas" replace /> },
   { path: 'stays/:slug', element: <StayToVillaRedirect /> },
-  { path: 'dining', element: <DiningPage /> },
-  { path: 'dining/:slug', element: <DiningDetailPage /> },
-  { path: 'experiences', element: <ExperiencesPage /> },
-  { path: 'experiences/:slug', element: <ExperienceDetailPage /> },
-  { path: 'events', element: <EventsPage /> },
-  { path: 'events/:slug', element: <WeddingDetailPage /> },
-  { path: 'offers', element: <OffersPage /> },
-  { path: 'gallery', element: <GalleryPage /> },
-  { path: 'about', element: <AboutPage /> },
-  { path: 'location', element: <LocationPage /> },
+  { path: 'dining', ...page(dining) },
+  { path: 'dining/:slug', ...page(diningDetail) },
+  { path: 'experiences', ...page(experiences) },
+  { path: 'experiences/:slug', ...page(experienceDetail) },
+  { path: 'events', ...page(events) },
+  { path: 'events/:slug', ...page(weddingDetail) },
+  { path: 'offers', ...page(offers) },
+  { path: 'gallery', ...page(gallery) },
+  { path: 'about', ...page(about) },
+  { path: 'location', ...page(location) },
   { path: 'faq', element: <Navigate to="/contact#faq" replace /> },
-  { path: 'villas-for-sale', element: <SalesPage /> },
-  { path: 'contact', element: <ContactPage /> },
-  { path: 'terms', element: <TermsPage /> },
-  { path: 'privacy', element: <PrivacyPage /> },
-  { path: '*', element: <NotFoundPage /> },
+  { path: 'villas-for-sale', ...page(sales) },
+  { path: 'contact', ...page(contact) },
+  { path: 'terms', ...page(legal, 'TermsPage') },
+  { path: 'privacy', ...page(legal, 'PrivacyPage') },
+  { path: '*', ...page(notFound) },
 ]
 
 export const routes: RouteObject[] = [

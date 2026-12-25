@@ -67,6 +67,7 @@ export default function HomePage() {
                 key={src}
                 className={`hero-bg hero-still${i === heroIndex ? ' is-active' : ''}${i === 1 ? ' focus-hero-slide-2' : i >= 1 ? ' hero-focus-down' : ''}`}
                 src={src}
+                priority={i === 0}
                 draggable={false}
               />
             ))}
@@ -266,7 +267,7 @@ export function HighlightGrid() {
       {homeHighlights.map((item) => (
         <Link className="highlight-card" to={item.to} key={item.title}>
           <div className="highlight-card-media">
-            <SiteImage src={item.image} altHint={t(item.title)} className={item.focus} />
+            <SiteImage src={item.image} altHint={t(item.title)} className={item.focus} sizes="(max-width: 900px) 50vw, 25vw" />
           </div>
           <h3>{keepThaiWords(t(item.title))}</h3>
           <p>{t(item.text)}</p>

@@ -193,6 +193,7 @@ export function OfferCarousel({ villas }: Props) {
                 <SiteImage
                   src={villa.image}
                   altHint={t(villa.name)}
+                  sizes="(max-width: 640px) 90vw, 45vw"
                   draggable={false}
                   className={
                     (

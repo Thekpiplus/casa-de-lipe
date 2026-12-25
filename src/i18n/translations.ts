@@ -56,6 +56,17 @@ export const translations: Record<string, Entry> = {
   // Cookie notice (client only, so the prerender check cannot see these keys)
   'Cookie notice': { th: 'ประกาศการใช้คุกกี้', zh: 'Cookie 声明' },
   'Close cookie notice': { th: 'ปิดประกาศการใช้คุกกี้', zh: '关闭 Cookie 声明' },
+  'We use essential browser storage to run this website. With your permission we also use Google Analytics cookies to understand which pages guests find useful. We never use advertising cookies.': {
+    th: 'เราใช้พื้นที่จัดเก็บข้อมูลของเบราว์เซอร์ที่จำเป็นเพื่อให้เว็บไซต์ทำงานได้ และหากคุณอนุญาต เราจะใช้คุกกี้ Google Analytics เพื่อดูว่าหน้าใดเป็นประโยชน์ต่อผู้เข้าพัก เราไม่ใช้คุกกี้เพื่อการโฆษณา',
+    zh: '我们使用必要的浏览器存储来运行本网站。在您允许的情况下，我们还会使用 Google Analytics Cookie 来了解哪些页面对客人有帮助。我们从不使用广告 Cookie。',
+  },
+  'Accept analytics': { th: 'ยอมรับ', zh: '接受' },
+  'Essential only': { th: 'เฉพาะที่จำเป็น', zh: '仅必要' },
+  'Cookie settings': { th: 'ตั้งค่าคุกกี้', zh: 'Cookie 设置' },
+  'With your permission, casadelipe.com uses Google Analytics to count visits and see which pages guests find useful. It sets cookies (_ga) holding a random ID for up to two years, and the usage data is processed by Google. You can change your choice at any time with Cookie settings at the bottom of every page. We never use advertising cookies.': {
+    th: 'เมื่อได้รับอนุญาตจากคุณ casadelipe.com จะใช้ Google Analytics เพื่อนับจำนวนการเข้าชมและดูว่าหน้าใดเป็นประโยชน์ต่อผู้เข้าพัก โดยจะตั้งค่าคุกกี้ (_ga) ที่เก็บรหัสแบบสุ่มไว้ไม่เกินสองปี และข้อมูลการใช้งานจะถูกประมวลผลโดย Google คุณเปลี่ยนตัวเลือกได้ทุกเมื่อที่ "ตั้งค่าคุกกี้" ด้านล่างของทุกหน้า เราไม่ใช้คุกกี้เพื่อการโฆษณา',
+    zh: '在您允许的情况下，casadelipe.com 会使用 Google Analytics 统计访问量，了解哪些页面对客人有帮助。它会设置 Cookie（_ga），其中保存一个随机 ID，最长保留两年，使用数据由 Google 处理。您可随时通过每个页面底部的"Cookie 设置"更改选择。我们从不使用广告 Cookie。',
+  },
   Cookies: { th: 'คุกกี้', zh: 'Cookie' },
   'Your privacy at Casa De Lipe': { th: 'ความเป็นส่วนตัวของคุณที่ Casa De Lipe', zh: '您在 Casa De Lipe 的隐私' },
   'We use only essential browser storage to run this website and remember this notice. We do not use advertising or tracking cookies.': {
@@ -520,10 +531,24 @@ export const translations: Record<string, Entry> = {
   Phone: { th: 'โทรศัพท์', zh: '电话' },
   Email: { th: 'อีเมล', zh: '电子邮件' },
   Follow: { th: 'ติดตามเรา', zh: '关注我们' },
-  'Your mail app should open with the enquiry ready to send.': {
-    th: 'แอปอีเมลของคุณจะเปิดขึ้นพร้อมข้อความสอบถามที่พร้อมส่ง',
-    zh: '您的邮件应用将打开，咨询内容已准备好，可直接发送。',
+  'Thank you. Your enquiry has been sent and our hosts will reply to you by email soon.': {
+    th: 'ขอบคุณที่ติดต่อเรา ข้อความสอบถามของคุณถูกส่งเรียบร้อยแล้ว ทีมงานจะตอบกลับทางอีเมลโดยเร็ว',
+    zh: '谢谢！您的咨询已发送，我们的团队将尽快通过电子邮件回复您。',
   },
+  'We could not send your enquiry just now.': {
+    th: 'ขออภัย ระบบไม่สามารถส่งข้อความได้ในขณะนี้',
+    zh: '抱歉，暂时无法发送您的咨询。',
+  },
+  'Send it from your email app instead': {
+    th: 'ส่งผ่านแอปอีเมลของคุณแทน',
+    zh: '改用您的邮件应用发送',
+  },
+  'or call us on {phone}.': {
+    th: 'หรือโทรหาเราที่ {phone}',
+    zh: '或致电 {phone}。',
+  },
+  'Sending…': { th: 'กำลังส่ง…', zh: '发送中…' },
+  'Enquiry type': { th: 'เรื่องที่ต้องการสอบถาม', zh: '咨询类型' },
   'Full name': { th: 'ชื่อ-นามสกุล', zh: '姓名' },
   Telephone: { th: 'เบอร์โทรศัพท์', zh: '电话号码' },
   Villa: { th: 'วิลล่า', zh: '别墅' },
@@ -632,9 +657,9 @@ export const translations: Record<string, Entry> = {
     zh: '本政策说明 Casa De Lipe Pool Villa 通过 casadelipe.com 收集哪些个人信息以及如何使用这些信息。',
   },
   'Information we collect': { th: 'ข้อมูลที่เราเก็บรวบรวม', zh: '我们收集的信息' },
-  'When you send an enquiry, the details you enter (name, email, telephone, dates and message) are passed to your own email app and sent to us by email. We use them only to answer your enquiry and arrange your stay.': {
-    th: 'เมื่อคุณส่งข้อความสอบถาม ข้อมูลที่คุณกรอก (ชื่อ อีเมล โทรศัพท์ วันที่ และข้อความ) จะถูกส่งไปยังแอปอีเมลของคุณและส่งถึงเราทางอีเมล เราใช้ข้อมูลนี้เพื่อตอบคำถามและจัดเตรียมการเข้าพักของคุณเท่านั้น',
-    zh: '当您发送咨询时，您填写的信息（姓名、电子邮件、电话、日期和留言）会转到您自己的邮件应用，并通过电子邮件发送给我们。我们仅将其用于回复您的咨询和安排您的入住。',
+  'When you send an enquiry, the details you enter (name, email, telephone, dates and message) are sent securely from our website to the residence by email. We use them only to answer your enquiry and arrange your stay, and delete them when they are no longer needed.': {
+    th: 'เมื่อคุณส่งข้อความสอบถาม ข้อมูลที่คุณกรอก (ชื่อ อีเมล โทรศัพท์ วันที่ และข้อความ) จะถูกส่งจากเว็บไซต์ถึงรีสอร์ตทางอีเมลอย่างปลอดภัย เราใช้ข้อมูลนี้เพื่อตอบคำถามและจัดเตรียมการเข้าพักของคุณเท่านั้น และจะลบเมื่อไม่จำเป็นต้องใช้อีกต่อไป',
+    zh: '当您发送咨询时，您填写的信息（姓名、电子邮件、电话、日期和留言）会通过我们的网站以电子邮件方式安全发送给度假村。我们仅将其用于回复您的咨询和安排您的入住，并在不再需要时删除。',
   },
   'Reservations are handled by our booking engine provider, Hoteliers.Guru, which processes guest and payment details under its own privacy policy.': {
     th: 'การจองดำเนินการโดย Hoteliers.Guru ผู้ให้บริการระบบจองของเรา ซึ่งประมวลผลข้อมูลผู้เข้าพักและการชำระเงินภายใต้นโยบายความเป็นส่วนตัวของตนเอง',

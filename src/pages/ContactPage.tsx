@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
+import { trackEvent } from '../analytics'
 import PageHero from '../components/PageHero'
 import { SocialLinks } from '../components/SocialLinks'
 import { experiences, faqs, site, villas, weddings } from '../data/site'
@@ -9,10 +10,12 @@ import { useT } from '../i18n/useT'
 import type Lenis from 'lenis'
 
 export default function ContactPage() {
-  const { t } = useT()
+  const { t, lang } = useT()
   const [params] = useSearchParams()
   const location = useLocation()
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [mailtoHref, setMailtoHref] = useState<string>(site.emailHref)
+  const openedAt = useRef(Date.now())
   const defaults = useMemo(
     () => ({
       checkIn: params.get('checkIn') ?? '',
@@ -37,23 +40,41 @@ export default function ContactPage() {
     }, 80)
   }, [location.hash])
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const data = new FormData(e.currentTarget)
+    if (status === 'sending') return
+    const form = e.currentTarget
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>
     const body = [
-      `Name: ${data.get('name')}`,
-      `Email: ${data.get('email')}`,
-      `Phone: ${data.get('phone')}`,
-      `Guests: ${data.get('guests')}`,
-      `Check-in: ${data.get('checkIn')}`,
-      `Check-out: ${data.get('checkOut')}`,
-      `Villa: ${data.get('villa')}`,
-      `Interest: ${data.get('interest')}`,
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Phone: ${data.phone}`,
+      `Guests: ${data.guests}`,
+      `Check-in: ${data.checkIn}`,
+      `Check-out: ${data.checkOut}`,
+      `Villa: ${data.villa}`,
+      `Interest: ${data.interest}`,
       '',
-      String(data.get('message') ?? ''),
+      data.message ?? '',
     ].join('\n')
-    window.location.href = `${site.emailHref}?subject=${encodeURIComponent('Casa De Lipe enquiry')}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    setMailtoHref(
+      `${site.emailHref}?subject=${encodeURIComponent('Casa De Lipe enquiry')}&body=${encodeURIComponent(body)}`,
+    )
+    setStatus('sending')
+    try {
+      const res = await fetch('/api/contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, lang, elapsed: Date.now() - openedAt.current }),
+      })
+      const json = (await res.json().catch(() => null)) as { ok?: boolean } | null
+      if (!res.ok || !json?.ok) throw new Error(String(res.status))
+      setStatus('sent')
+      trackEvent('generate_lead', { form: 'contact', interest: data.interest })
+      form.reset()
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -125,15 +146,35 @@ export default function ContactPage() {
 
           <div className="contact-main-grid">
             <div className="contact-form-panel">
-              {sent ? (
-                <p className="notice">{t('Your mail app should open with the enquiry ready to send.')}</p>
-              ) : null}
+              <div aria-live="polite">
+                {status === 'sent' ? (
+                  <p className="notice">
+                    {t('Thank you. Your enquiry has been sent and our hosts will reply to you by email soon.')}
+                  </p>
+                ) : null}
+                {status === 'error' ? (
+                  <p className="notice notice-error">
+                    {t('We could not send your enquiry just now.')}{' '}
+                    <a href={mailtoHref}>{t('Send it from your email app instead')}</a>
+                    {' '}
+                    {t('or call us on {phone}.', { phone: site.phone })}
+                  </p>
+                ) : null}
+              </div>
               <form
                 className="form"
                 onSubmit={onSubmit}
                 toolname="send_enquiry"
-                tooldescription="Prepare an email enquiry to Casa De Lipe Pool Villa about a reservation, experience, wedding or villa purchase. Opens the guest's mail app with the enquiry filled in."
+                tooldescription="Send an enquiry to Casa De Lipe Pool Villa about a reservation, experience, wedding or villa purchase. The hosts reply to the guest by email."
               >
+                <input
+                  className="form-trap"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+
                 <div className="form-row">
                   <input name="name" required placeholder={t('Full name')} aria-label={t('Full name')} />
                   <input name="email" type="email" required placeholder={t('Email')} aria-label={t('Email')} />
@@ -149,8 +190,8 @@ export default function ContactPage() {
                   </select>
                 </div>
                 <div className="form-row">
-                  <input name="checkIn" type="date" defaultValue={defaults.checkIn} />
-                  <input name="checkOut" type="date" defaultValue={defaults.checkOut} />
+                  <input name="checkIn" type="date" defaultValue={defaults.checkIn} aria-label={t('Check-in')} />
+                  <input name="checkOut" type="date" defaultValue={defaults.checkOut} aria-label={t('Check-out')} />
                 </div>
                 <div className="form-row">
                   <select name="villa" defaultValue={defaults.villa} aria-label={t('Villa')}>
@@ -163,6 +204,7 @@ export default function ContactPage() {
                   </select>
                   <select
                     name="interest"
+                    aria-label={t('Enquiry type')}
                     defaultValue={
                       defaults.experience ||
                       defaults.wedding ||
@@ -189,8 +231,8 @@ export default function ContactPage() {
                   placeholder={t('Tell us about your stay')}
                   aria-label={t('Tell us about your stay')}
                 />
-                <button className="book-now" type="submit">
-                  {t('Send enquiry')}
+                <button className="book-now" type="submit" disabled={status === 'sending'}>
+                  {status === 'sending' ? t('Sending…') : t('Send enquiry')}
                 </button>
               </form>
             </div>

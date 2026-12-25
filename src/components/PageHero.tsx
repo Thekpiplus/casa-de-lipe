@@ -77,12 +77,13 @@ export default function PageHero({
               className={`page-hero-still${imageClassName ? ` ${imageClassName}` : ''}${i === index ? ' is-active' : ''}`}
               src={src}
               altHint={slideTitles?.[i] || title}
+              priority={i === 0}
               draggable={false}
             />
           ))}
         </div>
       ) : (
-        <SiteImage className={imageClassName} src={image} altHint={title} />
+        <SiteImage className={imageClassName} src={image} altHint={title} priority />
       )}
       <div className="page-hero-copy">
         {slideTitles?.length ? (

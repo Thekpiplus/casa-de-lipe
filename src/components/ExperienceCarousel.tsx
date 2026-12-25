@@ -199,6 +199,7 @@ export function ExperienceCarousel({ items }: Props) {
                 <SiteImage
                   src={item.image}
                   altHint={t(item.name)}
+                  sizes="(max-width: 640px) 90vw, 45vw"
                   draggable={false}
                   className={
                     (

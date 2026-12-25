@@ -39,7 +39,7 @@ export default function EventsPage() {
                 key={item.slug}
               >
                 <Link className="experience-row-media" to={`/events/${item.slug}`}>
-                  <SiteImage src={item.image} altHint={t(item.name)} />
+                  <SiteImage src={item.image} altHint={t(item.name)} sizes="(max-width: 900px) 100vw, 60vw" />
                 </Link>
                 <div className="experience-row-copy">
                   <p className="eyebrow">{t('Weddings')}</p>

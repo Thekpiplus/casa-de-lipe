@@ -1,5 +1,5 @@
+import { getDictionary } from './dictionaries'
 import type { Lang } from './paths'
-import { translations } from './translations'
 
 type Vars = Record<string, string | number>
 
@@ -14,9 +14,10 @@ const missing: Record<'th' | 'zh', Set<string>> = { th: new Set(), zh: new Set()
 export function translate(text: string, lang: Lang, vars?: Vars): string {
   let out = text
   if (lang !== 'en' && text) {
-    const entry = translations[text]
-    if (!entry) missing[lang].add(text)
-    else out = entry[lang] ?? text
+    const dictionary = getDictionary(lang)
+    const hit = dictionary?.text[text]
+    if (hit !== undefined) out = hit
+    else if (dictionary) missing[lang].add(text)
   }
   if (vars) out = out.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m))
   return out

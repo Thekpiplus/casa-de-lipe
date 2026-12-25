@@ -1,10 +1,19 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'react-router-dom'
+import thai from 'virtual:casa-i18n/th'
+import chinese from 'virtual:casa-i18n/zh'
 import { diningVenues, experiences, faqs, site, villas, weddings, bookingUrl } from './data/site'
+import { registerDictionary } from './i18n/dictionaries'
 import { routes } from './routes'
+import { allPages } from './seo'
 
-export { absoluteUrl, findPageMeta, markdownPath, notFoundMeta, pageJsonLd, pages, SITE_URL } from './seo'
+registerDictionary('th', thai)
+registerDictionary('zh', chinese)
+
+export const pages = allPages()
+
+export { absoluteUrl, findPageMeta, markdownPath, notFoundMeta, pageJsonLd, SITE_URL } from './seo'
 export { LANG_TAG, OG_LOCALE } from './i18n/paths'
 export { missingTranslations } from './i18n/translate'
 

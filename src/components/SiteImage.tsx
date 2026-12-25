@@ -1,16 +1,48 @@
 import { forwardRef, type ImgHTMLAttributes } from 'react'
+import variants from '../data/image-variants.json'
 import { useImageAlt } from '../i18n/useImageAlt'
 
 type Props = ImgHTMLAttributes<HTMLImageElement> & {
   src: string
   /** Optional hint used only when a new file has no catalog entry yet */
   altHint?: string
+  /** Above-the-fold image: load immediately with high priority instead of lazily */
+  priority?: boolean
+}
+
+const widthsBySrc = variants as Record<string, number[]>
+
+/** `/images/a/b.webp?v=1` -> `480w`, `960w`... candidates from public/_img plus the original. */
+function srcSetFor(src: string): string | undefined {
+  const [file, query] = src.split('?')
+  const widths = widthsBySrc[file]
+  if (!widths?.length) return undefined
+  const original = widths[widths.length - 1]
+  const suffix = query ? `?${query}` : ''
+  return widths
+    .slice(0, -1)
+    .map((w) => `${file.replace(/^\/images\//, '/_img/').replace(/\.webp$/, `-${w}.webp`)}${suffix} ${w}w`)
+    .concat(`${src} ${original}w`)
+    .join(', ')
 }
 
 export const SiteImage = forwardRef<HTMLImageElement, Props>(function SiteImage(
-  { src, altHint, alt: _alt, ...rest },
+  { src, altHint, alt: _alt, priority = false, sizes = '100vw', ...rest },
   ref,
 ) {
   const imageAlt = useImageAlt()
-  return <img ref={ref} src={src} alt={imageAlt(src, altHint)} {...rest} />
+  const srcSet = srcSetFor(src)
+  return (
+    <img
+      ref={ref}
+      src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
+      alt={imageAlt(src, altHint)}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      decoding={priority ? undefined : 'async'}
+      {...rest}
+    />
+  )
 })

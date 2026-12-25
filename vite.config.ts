@@ -1,7 +1,9 @@
 import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { buildImageVariants } from './scripts/build-image-variants.mjs'
 import { convertImages } from './scripts/convert-images.mjs'
+import { i18nSplitPlugin } from './scripts/i18n-split-plugin.mjs'
 import { syncImageAlts } from './scripts/sync-image-alts.mjs'
 
 const CONVERTIBLE_IMAGE = /\.(png|jpe?g|gif|bmp|tiff?|avif)$/i
@@ -16,7 +18,9 @@ function imageAltPlugin(): Plugin {
       syncImageAlts()
       server.watcher.add([path.resolve('public'), path.resolve('src/assets')])
       const refresh = (file: string) => {
-        if (file.replace(/\\/g, '/').includes('/public/images/')) syncImageAlts()
+        if (!file.replace(/\\/g, '/').includes('/public/images/')) return
+        syncImageAlts()
+        void buildImageVariants()
       }
       server.watcher.on('add', (file) => {
         const normalized = file.replace(/\\/g, '/')
@@ -35,7 +39,7 @@ function imageAltPlugin(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), imageAltPlugin()],
+  plugins: [react(), imageAltPlugin(), i18nSplitPlugin()],
   build: {
     copyPublicDir: !isSsrBuild,
   },

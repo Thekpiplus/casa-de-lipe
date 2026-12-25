@@ -41,7 +41,7 @@ export default function ExperiencesPage() {
                 key={item.slug}
               >
                 <Link className="experience-row-media" to={`/experiences/${item.slug}`}>
-                  <SiteImage src={item.image} altHint={t(item.name)} />
+                  <SiteImage src={item.image} altHint={t(item.name)} sizes="(max-width: 900px) 100vw, 60vw" />
                 </Link>
                 <div className="experience-row-copy">
                   <p className="eyebrow">{t(item.kicker)}</p>

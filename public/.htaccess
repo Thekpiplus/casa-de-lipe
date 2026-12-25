@@ -7,6 +7,8 @@ AddType text/markdown .md
 AddType text/plain .txt
 AddType application/json .json
 AddType application/xml .xml
+AddType application/manifest+json .webmanifest
+AddType image/x-icon .ico
 AddCharset utf-8 .md .txt .json .xml .html
 
 RewriteEngine On
@@ -61,4 +63,11 @@ RewriteRule ^(.+)$ $1.html [L]
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  # Vite fingerprints everything in /assets, so it can be cached forever.
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <ElseIf "%{REQUEST_URI} =~ m#^/(images|_img|videos|fonts|icons)/|^/favicon\.(ico|svg)$#">
+    Header set Cache-Control "public, max-age=604800"
+  </ElseIf>
 </IfModule>

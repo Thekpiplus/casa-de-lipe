@@ -1,5 +1,6 @@
 import { bookingUrl, diningVenues, experiences, faqs, site, villas, weddings } from './data/site'
 import { LANG_TAG, LANGS, langFromPath, localizePath, type Lang } from './i18n/paths'
+import { getDictionary } from './i18n/dictionaries'
 import { translate } from './i18n/translate'
 
 export const SITE_URL = 'https://casadelipe.com'
@@ -340,10 +341,21 @@ function buildPages(lang: Lang): PageMeta[] {
   })
 }
 
-export const pagesByLang = Object.fromEntries(LANGS.map((l) => [l, buildPages(l)])) as Record<Lang, PageMeta[]>
+const pagesCache: Partial<Record<Lang, PageMeta[]>> = {}
+
+/** Built on first use: Thai and Chinese strings load after this module, so nothing is translated at import time. */
+export function pagesFor(lang: Lang): PageMeta[] {
+  const cached = pagesCache[lang]
+  if (cached) return cached
+  const built = buildPages(lang)
+  if (getDictionary(lang)) pagesCache[lang] = built
+  return built
+}
 
 /** Every prerendered page in every language. */
-export const pages: PageMeta[] = LANGS.flatMap((l) => pagesByLang[l])
+export function allPages(): PageMeta[] {
+  return LANGS.flatMap(pagesFor)
+}
 
 /** Same page in each language, for hreflang links. */
 export function alternatePaths(basePath: string) {
@@ -364,7 +376,8 @@ export const notFoundMeta = notFoundFor('en')
 
 export function findPageMeta(pathname: string): PageMeta {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
-  return pages.find((p) => p.path === clean) ?? notFoundFor(langFromPath(clean))
+  const lang = langFromPath(clean)
+  return pagesFor(lang).find((p) => p.path === clean) ?? notFoundFor(lang)
 }
 
 const contactPoint = {

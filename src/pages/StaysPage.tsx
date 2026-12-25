@@ -42,7 +42,7 @@ export default function StaysPage() {
                 key={villa.slug}
               >
                 <Link className="experience-row-media" to={`/villas/${villa.slug}`}>
-                  <SiteImage src={villa.image} altHint={t(villa.name)} />
+                  <SiteImage src={villa.image} altHint={t(villa.name)} sizes="(max-width: 900px) 100vw, 60vw" />
                 </Link>
                 <div className="experience-row-copy">
                   <p className="eyebrow">{t(villa.type)}</p>

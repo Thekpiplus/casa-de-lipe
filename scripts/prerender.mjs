@@ -46,6 +46,9 @@ function hreflangTags(meta) {
   ]
 }
 
+/** Google Search Console HTML-tag verification; Google only checks the homepage. */
+const GSC_TOKEN = process.env.VITE_GSC_VERIFICATION?.trim() ?? ''
+
 function headTags(meta, { missing = false } = {}) {
   const url = absoluteUrl(meta.path)
   const ogImage = `${SITE_URL}/images/hero-aerial.webp`
@@ -71,6 +74,7 @@ function headTags(meta, { missing = false } = {}) {
     missing ? '' : `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${ogImage}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    GSC_TOKEN && meta.path === '/' ? `<meta name="google-site-verification" content="${escAttr(GSC_TOKEN)}" />` : '',
     `<script type="application/ld+json">${jsonForScript(pageJsonLd(meta))}</script>`,
   ]
   return tags.filter(Boolean).join('\n    ')

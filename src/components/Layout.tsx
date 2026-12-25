@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Outlet, Link as RouterLink, useLocation } from 'react-router-dom'
-import { CookieBanner } from './CookieBanner'
+import { analyticsAvailable, trackEvent } from '../analytics'
+import { CookieBanner, OPEN_COOKIE_SETTINGS_EVENT } from './CookieBanner'
 import { DatePicker } from './DatePicker'
 import { FloatingCta } from './FloatingCta'
 import { GuestPicker } from './GuestPicker'
@@ -9,6 +10,7 @@ import { SiteImage } from './SiteImage'
 import { SmoothScroll } from './SmoothScroll'
 import { SocialLinks } from './SocialLinks'
 import { bookingUrl, diningVenues, site, villas } from '../data/site'
+import { loadLanguage } from '../i18n/dictionaries'
 import { LangFlag } from '../i18n/flags'
 import { LanguageProvider, languages, type Lang } from '../i18n/LanguageContext'
 import { Link, NavLink } from '../i18n/LocalLink'
@@ -99,6 +101,7 @@ function SiteLayout() {
     e?.preventDefault()
     const adults = Number(guests) || 1
     const rooms = Math.max(1, Math.ceil(adults / 2))
+    trackEvent('booking_click', { source: 'booking_bar', adults })
     window.location.href = bookingUrl({
       checkIn,
       checkOut,
@@ -118,7 +121,7 @@ function SiteLayout() {
       </a>
       <header className="header">
         <Link to="/" className="logo" aria-label={t('Casa De Lipe home')}>
-          <SiteImage src={site.logo} />
+          <SiteImage src={site.logo} priority />
           <span className="wordmark">
             Casa De Lipe
             <small>{t('Koh Lipe')}</small>
@@ -162,6 +165,8 @@ function SiteLayout() {
                 aria-label={item.label}
                 hrefLang={LANG_TAG[item.code]}
                 lang={LANG_TAG[item.code]}
+                onPointerEnter={() => void loadLanguage(item.code)}
+                onFocus={() => void loadLanguage(item.code)}
               >
                 <LangFlag code={item.code} />
                 {item.short}
@@ -205,6 +210,7 @@ function SiteLayout() {
               aria-current={item.code === lang ? 'true' : undefined}
               hrefLang={LANG_TAG[item.code]}
               lang={LANG_TAG[item.code]}
+              onPointerDown={() => void loadLanguage(item.code)}
               onClick={() => setOpen(false)}
             >
               <LangFlag code={item.code} />
@@ -331,6 +337,15 @@ function SiteLayout() {
             <Link to="/contact">{t('Contact')}</Link>
             <Link to="/terms">{t('Terms & Conditions')}</Link>
             <Link to="/privacy">{t('Privacy Policy')}</Link>
+            {analyticsAvailable ? (
+              <button
+                type="button"
+                className="legal-links-button"
+                onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
+              >
+                {t('Cookie settings')}
+              </button>
+            ) : null}
           </nav>
           <span className="legal-credit">
             {t('Hotel Website Design By')}{' '}

@@ -51,6 +51,7 @@ export default function GalleryPage() {
                     className="gallery-thumb-enter"
                     style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}
                     src={item.src}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw"
                     onClick={() => setActive(item.src)}
                   />
                 ))}

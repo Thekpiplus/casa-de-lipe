@@ -36,7 +36,7 @@ export default function DiningPage() {
                 key={item.slug}
               >
                 <Link className="experience-row-media" to={`/dining/${item.slug}`}>
-                  <SiteImage src={item.image} altHint={item.name} />
+                  <SiteImage src={item.image} altHint={item.name} sizes="(max-width: 900px) 100vw, 60vw" />
                 </Link>
                 <div className="experience-row-copy">
                   <SectionHeading as="h3" waveLabel={t(item.kicker)} className="dining-venue-heading">

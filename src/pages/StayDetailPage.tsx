@@ -70,7 +70,7 @@ export default function StayDetailPage() {
                       onClick={() => setActive(src)}
                       aria-label={t('Open photo {n}', { n: i + 1 })}
                     >
-                      <SiteImage src={src} altHint={`${name} ${i + 1}`} />
+                      <SiteImage src={src} altHint={`${name} ${i + 1}`} sizes="(max-width: 640px) 34vw, 15vw" />
                     </button>
                   ))}
                 </div>

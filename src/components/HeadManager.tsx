@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { trackPageView } from '../analytics'
 import { LANG_TAG } from '../i18n/paths'
 import { absoluteUrl, alternatePaths, findPageMeta, markdownPath, pageJsonLd } from '../seo'
 
@@ -60,6 +61,8 @@ export function HeadManager() {
       s.type = 'application/ld+json'
       return s
     }).textContent = JSON.stringify(pageJsonLd(meta))
+
+    trackPageView()
   }, [pathname])
 
   return null

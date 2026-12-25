@@ -1,11 +1,7 @@
-import catalog from './imageAlts.json'
-import generated from './imageAlts.generated.json'
+import { getDictionary } from './dictionaries'
 import type { Lang } from './LanguageContext'
 
 export type LocalizedAlt = { en: string; th: string; zh: string }
-
-const CURATED = catalog as Record<string, LocalizedAlt>
-const GENERATED = generated as Record<string, LocalizedAlt>
 
 const ROOM_LABEL: Record<string, LocalizedAlt> = {
   'honeymoon-oceanfront-villa-with-private-pool': {
@@ -92,8 +88,6 @@ export function autoImageAlt(src: string, lang: Lang, hint?: string): string {
 
 export function getImageAlt(src: string | undefined, lang: Lang, hint?: string) {
   if (!src) return autoImageAlt('casa-de-lipe.webp', lang, hint)
-  const file = imageFileName(src)
-  const entry = CURATED[file] ?? GENERATED[file]
-  if (entry?.[lang]) return entry[lang]
-  return autoImageAlt(src, lang, hint)
+  const alt = getDictionary(lang)?.alts[imageFileName(src)]
+  return alt || autoImageAlt(src, lang, hint)
 }
