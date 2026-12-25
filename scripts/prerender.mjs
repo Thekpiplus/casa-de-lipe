@@ -12,7 +12,19 @@ const dist = path.join(root, 'dist')
 const ssrDir = path.join(root, 'dist-ssr')
 
 const server = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
-const { render, pages, notFoundMeta, pageJsonLd, absoluteUrl, markdownPath, siteData, SITE_URL } = server
+const {
+  render,
+  pages,
+  notFoundMeta,
+  pageJsonLd,
+  absoluteUrl,
+  markdownPath,
+  siteData,
+  SITE_URL,
+  LANG_TAG,
+  OG_LOCALE,
+  missingTranslations,
+} = server
 
 const template = readFileSync(path.join(dist, 'index.html'), 'utf8')
 const today = new Date().toISOString().slice(0, 10)
@@ -21,6 +33,18 @@ const escAttr = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const escText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const jsonForScript = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c')
+
+/** The same page in every language, English first. */
+const alternatesOf = (meta) => pages.filter((p) => p.basePath === meta.basePath)
+
+function hreflangTags(meta) {
+  const alts = alternatesOf(meta)
+  const en = alts.find((p) => p.lang === 'en')
+  return [
+    ...alts.map((p) => `<link rel="alternate" hreflang="${LANG_TAG[p.lang]}" href="${absoluteUrl(p.path)}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${absoluteUrl(en.path)}" />`,
+  ]
+}
 
 function headTags(meta, { missing = false } = {}) {
   const url = absoluteUrl(meta.path)
@@ -31,12 +55,17 @@ function headTags(meta, { missing = false } = {}) {
       ? '<meta name="robots" content="noindex" />'
       : [
           `<link rel="canonical" href="${url}" />`,
+          ...hreflangTags(meta),
           `<link rel="alternate" type="text/markdown" href="${markdownPath(meta.path)}" title="Markdown version" />`,
         ].join('\n    '),
     '<link rel="sitemap" type="application/xml" href="/sitemap.xml" />',
     '<link rel="help" type="text/plain" href="/llms.txt" title="llms.txt" />',
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Casa De Lipe Pool Villa" />`,
+    `<meta property="og:locale" content="${OG_LOCALE[meta.lang]}" />`,
+    ...Object.entries(OG_LOCALE)
+      .filter(([l]) => l !== meta.lang)
+      .map(([, locale]) => `<meta property="og:locale:alternate" content="${locale}" />`),
     `<meta property="og:title" content="${escAttr(meta.title)}" />`,
     `<meta property="og:description" content="${escAttr(meta.description)}" />`,
     missing ? '' : `<meta property="og:url" content="${url}" />`,
@@ -49,6 +78,7 @@ function headTags(meta, { missing = false } = {}) {
 
 function buildHtml(meta, body, opts) {
   return template
+    .replace(/<html lang="[^"]*">/, `<html lang="${LANG_TAG[meta.lang]}">`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escText(meta.title)}</title>`)
     .replace(/\s*<meta\s+name="description"[\s\S]*?\/>/, '')
     .replace('</head>', `    ${headTags(meta, opts)}\n  </head>`)
@@ -89,6 +119,7 @@ function buildMarkdown(meta, body) {
     `title: ${JSON.stringify(meta.title)}`,
     `description: ${JSON.stringify(meta.description)}`,
     `url: ${absoluteUrl(meta.path)}`,
+    `lang: ${LANG_TAG[meta.lang]}`,
     '---',
     '',
     content,
@@ -108,9 +139,37 @@ function outFile(routePath, ext) {
   return file
 }
 
+/** Text in a Thai or Chinese page that still reads as an English sentence (4+ Latin words). */
+const untranslated = new Map()
+const latinAllowed = [
+  /Casa De Lipe/gi,
+  /Pool Villa/g,
+  /The (Deck|Red Bar)/g,
+  /The KPI Plus/g,
+  /\S+@\S+/g,
+  /Hoteliers\.Guru/g,
+  /88 M\.8 Koh Lipe.*Thailand/g,
+]
+function scanUntranslated(meta, body) {
+  const text = body
+    .replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')
+    .replace(/<[^>]+>/g, '\n')
+    .replace(/&[a-z#0-9]+;/gi, ' ')
+  for (const raw of text.split('\n')) {
+    let line = raw.trim()
+    if (!line || /[\u0E00-\u0E7F\u4E00-\u9FFF]/.test(line)) continue
+    for (const re of latinAllowed) line = line.replace(re, '')
+    if (/(?:[A-Za-z][\w’'-]*[\s,.]+){3,}[A-Za-z]/.test(line)) {
+      const key = `${meta.lang}: ${raw.trim()}`
+      if (!untranslated.has(key)) untranslated.set(key, meta.path)
+    }
+  }
+}
+
 for (const meta of pages) {
   const body = await render(meta.path)
   if (!body.includes('<h1')) throw new Error(`No <h1> rendered for ${meta.path}`)
+  if (meta.lang !== 'en') scanUntranslated(meta, body)
   writeFileSync(outFile(meta.path, 'html'), buildHtml(meta, body))
   writeFileSync(outFile(meta.path, 'md'), buildMarkdown(meta, body))
 }
@@ -120,20 +179,30 @@ writeFileSync(path.join(dist, '404.html'), buildHtml(notFoundMeta, notFoundBody,
 
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...pages.map(
-    (p) =>
-      `  <url><loc>${absoluteUrl(p.path)}</loc><lastmod>${today}</lastmod><priority>${(p.priority ?? 0.5).toFixed(1)}</priority></url>`,
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ...pages.map((p) =>
+    [
+      `  <url>`,
+      `    <loc>${absoluteUrl(p.path)}</loc>`,
+      ...alternatesOf(p).map(
+        (a) => `    <xhtml:link rel="alternate" hreflang="${LANG_TAG[a.lang]}" href="${absoluteUrl(a.path)}" />`,
+      ),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${absoluteUrl(p.basePath)}" />`,
+      `    <lastmod>${today}</lastmod>`,
+      `    <priority>${(p.priority ?? 0.5).toFixed(1)}</priority>`,
+      `  </url>`,
+    ].join('\n'),
   ),
   '</urlset>',
   '',
 ].join('\n')
 writeFileSync(path.join(dist, 'sitemap.xml'), sitemap)
 
+const enPages = pages.filter((p) => p.lang === 'en')
 const md = (p) => `${SITE_URL}${markdownPath(p)}`
-const byPrefix = (prefix) => pages.filter((p) => p.path.startsWith(prefix))
+const byPrefix = (prefix) => enPages.filter((p) => p.path.startsWith(prefix))
 const link = (p, label) => `- [${label ?? p.title.split(' | ')[0]}](${md(p.path)}): ${p.description}`
-const page = (p) => pages.find((x) => x.path === p)
+const page = (p) => enPages.find((x) => x.path === p)
 const s = siteData.site
 
 const llms = [
@@ -148,6 +217,7 @@ const llms = [
   `- Social: [Facebook](${s.social.facebook}), [Instagram](${s.social.instagram}), [LINE](${s.social.line})`,
   '',
   'Every page is available as HTML at its normal URL and as Markdown by adding `.md` (or by sending `Accept: text/markdown`).',
+  `Every page is also published in Thai under ${SITE_URL}/th and in Simplified Chinese under ${SITE_URL}/zh (for example ${SITE_URL}/th/villas); the links below are the English versions.`,
   '',
   '## Main pages',
   link(page('/'), 'Home'),
@@ -192,3 +262,15 @@ writeFileSync(path.join(dist, 'site-data.json'), JSON.stringify(siteData, null, 
 
 rmSync(ssrDir, { recursive: true, force: true })
 console.log(`Prerendered ${pages.length} pages + 404, sitemap.xml, llms.txt, site-data.json`)
+
+if (untranslated.size) {
+  console.warn(`\nPossibly untranslated text (${untranslated.size}):`)
+  for (const [line, where] of untranslated) console.warn(`  [${where}] ${line}`)
+}
+const missing = missingTranslations()
+const missingCount = missing.th.length + missing.zh.length
+if (missingCount) {
+  console.error(`\nMissing translations in src/i18n/translations.ts (${missingCount}):`)
+  for (const lang of ['th', 'zh']) for (const key of missing[lang]) console.error(`  ${lang}: ${JSON.stringify(key)}`)
+  process.exitCode = 1
+}

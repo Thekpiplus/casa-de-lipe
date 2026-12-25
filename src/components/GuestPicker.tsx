@@ -1,8 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-
-function guestLabel(n: number) {
-  return `${n} ${n === 1 ? 'Adult' : 'Adults'}`
-}
+import { useT } from '../i18n/useT'
 
 type GuestPickerProps = {
   id: string
@@ -12,9 +9,11 @@ type GuestPickerProps = {
 
 export function GuestPicker({ id, value, onChange }: GuestPickerProps) {
   const panelId = useId()
+  const { t } = useT()
   const rootRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   const count = Number(value) || 1
+  const unit = count === 1 ? t('Adult') : t('Adults')
 
   useEffect(() => {
     if (!open) return
@@ -50,21 +49,21 @@ export function GuestPicker({ id, value, onChange }: GuestPickerProps) {
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="guest-picker-label">Guests</span>
+        <span className="guest-picker-label">{t('Guests')}</span>
         <span className="guest-picker-value">
-          {guestLabel(count)}
+          {count} {unit}
           <span className="guest-picker-caret" aria-hidden="true" />
         </span>
       </button>
 
       {open ? (
-        <div className="guest-picker-panel" id={panelId} role="dialog" aria-label="Guests">
-          <p className="guest-picker-title">Guests</p>
+        <div className="guest-picker-panel" id={panelId} role="dialog" aria-label={t('Guests')}>
+          <p className="guest-picker-title">{t('Guests')}</p>
           <div className="guest-picker-stepper">
             <button
               type="button"
               className="guest-picker-step"
-              aria-label="Fewer guests"
+              aria-label={t('Fewer guests')}
               disabled={count <= 1}
               onClick={() => adjust(-1)}
             >
@@ -72,12 +71,12 @@ export function GuestPicker({ id, value, onChange }: GuestPickerProps) {
             </button>
             <div className="guest-picker-count">
               <strong>{count}</strong>
-              <span>{count === 1 ? 'Adult' : 'Adults'}</span>
+              <span>{unit}</span>
             </div>
             <button
               type="button"
               className="guest-picker-step"
-              aria-label="More guests"
+              aria-label={t('More guests')}
               disabled={count >= 6}
               onClick={() => adjust(1)}
             >
@@ -85,7 +84,7 @@ export function GuestPicker({ id, value, onChange }: GuestPickerProps) {
             </button>
           </div>
           <button type="button" className="guest-picker-done" onClick={() => setOpen(false)}>
-            Done
+            {t('Done')}
           </button>
         </div>
       ) : null}

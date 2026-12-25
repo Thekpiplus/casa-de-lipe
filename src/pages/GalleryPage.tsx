@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
 import { gallery, type GalleryItem } from '../data/site'
+import { useT } from '../i18n/useT'
 
 const tabs = ['Overview', 'Resort', 'Villas', 'Dining'] as const
 
 export default function GalleryPage() {
+  const { t } = useT()
   const [tab, setTab] = useState<(typeof tabs)[number]>('Overview')
   const [active, setActive] = useState<string | null>(null)
 
@@ -13,12 +15,11 @@ export default function GalleryPage() {
     () => gallery.filter((g) => g.category === tab),
     [tab],
   )
-  const heading = tab
 
   return (
     <>
       <PageHero
-        title="The Casa De Lipe Gallery"
+        title={t('The Casa De Lipe Gallery')}
         subtitle="Casa De Lipe Pool Villa"
         image="/images/gallery-hero.webp?v=1"
         fullHeight
@@ -26,14 +27,14 @@ export default function GalleryPage() {
       <section className="section gallery-content-section">
         <div className="wrap">
           <div className="tabs gallery-tabs">
-            {tabs.map((t) => (
+            {tabs.map((name) => (
               <button
-                key={t}
-                className={tab === t ? 'active' : ''}
+                key={name}
+                className={tab === name ? 'active' : ''}
                 type="button"
-                onClick={() => setTab(t)}
+                onClick={() => setTab(name)}
               >
-                {t}
+                {t(name)}
               </button>
             ))}
           </div>
@@ -41,7 +42,7 @@ export default function GalleryPage() {
           <div className="gallery-sections" key={tab}>
             <div className="gallery-category gallery-category-enter" id={`gallery-${tab}`}>
               <div className="gallery-category-head">
-                <h2>{heading}</h2>
+                <h2>{t(tab)}</h2>
               </div>
               <div className="masonry">
                 {items.map((item, i) => (
@@ -60,7 +61,7 @@ export default function GalleryPage() {
       </section>
       {active ? (
         <div className="lightbox" onClick={() => setActive(null)} role="presentation">
-          <button type="button" aria-label="Close" onClick={() => setActive(null)}>
+          <button type="button" aria-label={t('Close')} onClick={() => setActive(null)}>
             ×
           </button>
           <SiteImage src={active} />

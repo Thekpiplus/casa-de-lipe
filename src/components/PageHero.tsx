@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSlideSwipe } from '../hooks/useSlideSwipe'
+import { useT } from '../i18n/useT'
 import { SiteImage } from './SiteImage'
 import { WaveLine } from './WaveLine'
 
@@ -35,10 +36,12 @@ export default function PageHero({
     return [image]
   }, [image, images])
 
+  const { t } = useT()
   const [index, setIndex] = useState(0)
   const [dragging, setDragging] = useState(false)
   const sliding = slides.length > 1
   const activeTitle = slideTitles?.[index]?.trim() || title
+  const subtitleText = subtitle ? t(subtitle) : subtitle
 
   const { bindIndex, swipeHandlers } = useSlideSwipe({
     enabled: sliding,
@@ -85,21 +88,21 @@ export default function PageHero({
         <h1 key={activeTitle} className="page-hero-title-swap">
           {activeTitle}
         </h1>
-        {subtitle ? (
+        {subtitleText ? (
           <p className="page-hero-subtitle">
             <WaveLine className="page-hero-wave" />
-            <span>{subtitle}</span>
+            <span>{subtitleText}</span>
           </p>
         ) : null}
       </div>
       {sliding ? (
-        <div className="page-hero-dots" role="tablist" aria-label="Header slides">
+        <div className="page-hero-dots" role="tablist" aria-label={t('Header slides')}>
           {slides.map((_, i) => (
             <button
               key={i}
               type="button"
               role="tab"
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={t('Go to slide {n}', { n: i + 1 })}
               aria-selected={i === index}
               className={`hero-dot${i === index ? ' is-active' : ''}`}
               onClick={() => setIndex(i)}

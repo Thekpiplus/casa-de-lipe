@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
 import type { Experience } from '../data/site'
+import { useLocalizedNavigate } from '../i18n/LocalLink'
+import { useT } from '../i18n/useT'
 import { SiteImage } from './SiteImage'
 
 const GAP = 16
@@ -25,7 +26,8 @@ function displayName(item: Experience) {
 }
 
 export function ExperienceCarousel({ items }: Props) {
-  const navigate = useNavigate()
+  const navigate = useLocalizedNavigate()
+  const { t } = useT()
   const shellRef = useRef<HTMLDivElement>(null)
   const scrollerRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef({
@@ -178,7 +180,7 @@ export function ExperienceCarousel({ items }: Props) {
                 key={item.slug}
                 role="link"
                 tabIndex={0}
-                aria-label={displayName(item)}
+                aria-label={t(displayName(item))}
                 draggable={false}
                 style={
                   cardW
@@ -195,7 +197,7 @@ export function ExperienceCarousel({ items }: Props) {
               >
                 <SiteImage
                   src={item.image}
-                  altHint={item.name}
+                  altHint={t(item.name)}
                   draggable={false}
                   className={
                     (
@@ -210,9 +212,9 @@ export function ExperienceCarousel({ items }: Props) {
                   }
                 />
                 <div>
-                  <p className="exp-card-kicker">{item.kicker}</p>
-                  <h3>{displayName(item)}</h3>
-                  <p>{item.summary}</p>
+                  <p className="exp-card-kicker">{t(item.kicker)}</p>
+                  <h3>{t(displayName(item))}</h3>
+                  <p>{t(item.summary)}</p>
                 </div>
               </article>
             ))}
@@ -221,13 +223,13 @@ export function ExperienceCarousel({ items }: Props) {
       </div>
 
       <div className="offer-controls">
-        <div className="offer-dots" role="tablist" aria-label="Experience slides">
+        <div className="offer-dots" role="tablist" aria-label={t('Experience slides')}>
           {Array.from({ length: pages }, (_, i) => (
             <button
               key={i}
               type="button"
               role="tab"
-              aria-label={`Show experiences starting at ${i + 1}`}
+              aria-label={t('Show experiences starting at {n}', { n: i + 1 })}
               aria-selected={i === page}
               className={`offer-dot${i === page ? ' active' : ''}`}
               onClick={() => scrollToPage(i)}

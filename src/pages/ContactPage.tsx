@@ -4,9 +4,11 @@ import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SocialLinks } from '../components/SocialLinks'
 import { experiences, faqs, site, villas, weddings } from '../data/site'
+import { useT } from '../i18n/useT'
 import type Lenis from 'lenis'
 
 export default function ContactPage() {
+  const { t } = useT()
   const [params] = useSearchParams()
   const location = useLocation()
   const [sent, setSent] = useState(false)
@@ -56,7 +58,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        title="Contact"
+        title={t('Contact')}
         subtitle="Casa De Lipe Pool Villa"
         image="/images/contact-hero.webp?v=1"
         imageClassName="focus-contact-hero"
@@ -66,11 +68,12 @@ export default function ContactPage() {
       <section className="section contact-section">
         <div className="wrap">
           <div className="offers-head">
-            <p className="eyebrow">Write to the residence</p>
-            <SectionHeading align="center">We will hold your villa and arrange the rest</SectionHeading>
+            <p className="eyebrow">{t('Write to the residence')}</p>
+            <SectionHeading align="center">{t('We will hold your villa and arrange the rest')}</SectionHeading>
             <p className="lead contact-lead">
-              Tell us your dates, preferred villa, and any dinners, tours, or transfers. Our hosts
-              reply directly from Casa De Lipe.
+              {t(
+                'Tell us your dates, preferred villa, and any dinners, tours, or transfers. Our hosts reply directly from Casa De Lipe.',
+              )}
             </p>
           </div>
 
@@ -82,8 +85,8 @@ export default function ContactPage() {
                   <circle cx="12" cy="10" r="2.4" />
                 </svg>
               </span>
-              <span className="contact-info-label">Address</span>
-              <strong>{site.address}</strong>
+              <span className="contact-info-label">{t('Address')}</span>
+              <strong>{t(site.address)}</strong>
             </a>
             <a className="contact-info-card" href={site.phoneHref}>
               <span className="contact-info-icon" aria-hidden="true">
@@ -94,7 +97,7 @@ export default function ContactPage() {
                   />
                 </svg>
               </span>
-              <span className="contact-info-label">Phone</span>
+              <span className="contact-info-label">{t('Phone')}</span>
               <strong>{site.phone}</strong>
             </a>
             <a className="contact-info-card" href={site.emailHref}>
@@ -104,7 +107,7 @@ export default function ContactPage() {
                   <path d="M4 7l8 6 8-6" strokeLinejoin="round" />
                 </svg>
               </span>
-              <span className="contact-info-label">Email</span>
+              <span className="contact-info-label">{t('Email')}</span>
               <strong>{site.email}</strong>
             </a>
             <div className="contact-info-card">
@@ -114,7 +117,7 @@ export default function ContactPage() {
                   <path d="M12 4.5v2.2M12 17.3v2.2M4.5 12h2.2M17.3 12h2.2M6.7 6.7l1.6 1.6M15.7 15.7l1.6 1.6M17.3 6.7l-1.6 1.6M8.3 15.7l-1.6 1.6" strokeLinecap="round" />
                 </svg>
               </span>
-              <span className="contact-info-label">Follow</span>
+              <span className="contact-info-label">{t('Follow')}</span>
               <SocialLinks />
             </div>
           </div>
@@ -122,7 +125,7 @@ export default function ContactPage() {
           <div className="contact-main-grid">
             <div className="contact-form-panel">
               {sent ? (
-                <p className="notice">Your mail app should open with the enquiry ready to send.</p>
+                <p className="notice">{t('Your mail app should open with the enquiry ready to send.')}</p>
               ) : null}
               <form
                 className="form"
@@ -131,15 +134,15 @@ export default function ContactPage() {
                 tooldescription="Prepare an email enquiry to Casa De Lipe Pool Villa about a reservation, experience, wedding or villa purchase. Opens the guest's mail app with the enquiry filled in."
               >
                 <div className="form-row">
-                  <input name="name" required placeholder="Full name" />
-                  <input name="email" type="email" required placeholder="Email" />
+                  <input name="name" required placeholder={t('Full name')} aria-label={t('Full name')} />
+                  <input name="email" type="email" required placeholder={t('Email')} aria-label={t('Email')} />
                 </div>
                 <div className="form-row">
-                  <input name="phone" placeholder="Telephone" />
-                  <select name="guests" defaultValue={defaults.guests}>
+                  <input name="phone" placeholder={t('Telephone')} aria-label={t('Telephone')} />
+                  <select name="guests" defaultValue={defaults.guests} aria-label={t('Guests')}>
                     {[1, 2, 3, 4, 5, 6].map((n) => (
                       <option key={n} value={n}>
-                        {n} {n === 1 ? 'Adult' : 'Adults'}
+                        {n} {n === 1 ? t('Adult') : t('Adults')}
                       </option>
                     ))}
                   </select>
@@ -149,11 +152,11 @@ export default function ContactPage() {
                   <input name="checkOut" type="date" defaultValue={defaults.checkOut} />
                 </div>
                 <div className="form-row">
-                  <select name="villa" defaultValue={defaults.villa}>
-                    <option value="">Any villa</option>
+                  <select name="villa" defaultValue={defaults.villa} aria-label={t('Villa')}>
+                    <option value="">{t('Any villa')}</option>
                     {villas.map((v) => (
                       <option key={v.slug} value={v.slug}>
-                        {v.name}
+                        {t(v.name)}
                       </option>
                     ))}
                   </select>
@@ -165,38 +168,40 @@ export default function ContactPage() {
                       (defaults.intent === 'general' ? 'booking' : defaults.intent)
                     }
                   >
-                    <option value="booking">Villa reservation</option>
+                    <option value="booking">{t('Villa reservation')}</option>
                     {experiences.map((item) => (
                       <option key={item.slug} value={item.slug}>
-                        {item.name}
+                        {t(item.name)}
                       </option>
                     ))}
                     {weddings.map((item) => (
                       <option key={item.slug} value={item.slug}>
-                        {item.name}
+                        {t(item.name)}
                       </option>
                     ))}
-                    <option value="offer">Special offer</option>
-                    <option value="sale">Villa for sale</option>
+                    <option value="offer">{t('Special offer')}</option>
+                    <option value="sale">{t('Villa for sale')}</option>
                   </select>
                 </div>
-                <textarea name="message" placeholder="Tell us about your stay" />
+                <textarea
+                  name="message"
+                  placeholder={t('Tell us about your stay')}
+                  aria-label={t('Tell us about your stay')}
+                />
                 <button className="book-now" type="submit">
-                  Send enquiry
+                  {t('Send enquiry')}
                 </button>
               </form>
             </div>
 
             <aside className="contact-map-panel">
-              <p className="eyebrow">Location</p>
-              <h3>Find us on the sunset shore</h3>
-              <p>
-                Casa De Lipe sits on the north-west coast of Koh Lipe near Sunset Beach.
-              </p>
+              <p className="eyebrow">{t('Location')}</p>
+              <h3>{t('Find us on the sunset shore')}</h3>
+              <p>{t('Casa De Lipe sits on the north-west coast of Koh Lipe near Sunset Beach.')}</p>
               <div className="contact-google-frame">
                 <iframe
                   className="map-embed contact-google-embed"
-                  title="Casa De Lipe Google Map"
+                  title={t('Casa De Lipe Google Map')}
                   src="https://maps.google.com/maps?q=Casa%20De%20Lipe%20Koh%20Lipe&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -204,7 +209,7 @@ export default function ContactPage() {
                 />
               </div>
               <a className="text-link" href={site.maps} target="_blank" rel="noreferrer">
-                Open in Google Maps
+                {t('Open in Google Maps')}
               </a>
             </aside>
           </div>
@@ -214,17 +219,17 @@ export default function ContactPage() {
       <section className="section contact-faq-section" id="faq">
         <div className="wrap contact-faq-wrap">
           <div className="offers-head">
-            <p className="eyebrow">Good to know</p>
-            <SectionHeading align="center">Questions before you arrive</SectionHeading>
+            <p className="eyebrow">{t('Good to know')}</p>
+            <SectionHeading align="center">{t('Questions before you arrive')}</SectionHeading>
           </div>
           <div className="faq">
             {faqs.map((item) => (
               <details key={item.q}>
                 <summary>
-                  {item.q}
+                  {t(item.q)}
                   <span>+</span>
                 </summary>
-                <p>{item.a}</p>
+                <p>{t(item.a)}</p>
               </details>
             ))}
           </div>

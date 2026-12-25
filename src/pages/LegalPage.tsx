@@ -1,37 +1,42 @@
-import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { site } from '../data/site'
+import { Link } from '../i18n/LocalLink'
+import { useT } from '../i18n/useT'
 
 type Section = { title: string; body: string[] }
 
 function LegalLayout({ title, intro, sections }: { title: string; intro: string; sections: Section[] }) {
+  const { t, tn } = useT()
   return (
     <>
       <PageHero
-        title={title}
+        title={t(title)}
         subtitle="Casa De Lipe Pool Villa"
         image="/images/contact-hero.webp?v=1"
         imageClassName="focus-contact-hero"
       />
       <section className="section legal-section">
         <div className="wrap legal-content">
-          <p className="lead">{intro}</p>
+          <p className="lead">{t(intro)}</p>
           {sections.map((section) => (
             <div key={section.title}>
-              <SectionHeading>{section.title}</SectionHeading>
+              <SectionHeading>{t(section.title)}</SectionHeading>
               {section.body.map((line) => (
                 <p className="lead" key={line}>
-                  {line}
+                  {t(line)}
                 </p>
               ))}
             </div>
           ))}
-          <SectionHeading>Contact</SectionHeading>
+          <SectionHeading>{t('Contact')}</SectionHeading>
           <p className="lead">
-            Casa De Lipe Pool Villa, {site.address}. Telephone{' '}
-            <a href={site.phoneHref}>{site.phone}</a>, email <a href={site.emailHref}>{site.email}</a>.
-            See also our <Link to="/contact">contact page</Link>.
+            {tn('Casa De Lipe Pool Villa, {address}. Telephone {phone}, email {email}. See also our {contact}.', {
+              address: t(site.address),
+              phone: <a href={site.phoneHref}>{site.phone}</a>,
+              email: <a href={site.emailHref}>{site.email}</a>,
+              contact: <Link to="/contact">{t('contact page')}</Link>,
+            })}
           </p>
         </div>
       </section>
@@ -68,7 +73,10 @@ export function TermsPage() {
         },
         {
           title: 'Governing law',
-          body: ['These terms are governed by the laws of the Kingdom of Thailand.'],
+          body: [
+            'These terms are governed by the laws of the Kingdom of Thailand.',
+            'The Thai and Chinese versions of this website are translations for convenience. If they differ from the English version, the English version applies.',
+          ],
         },
       ]}
     />
@@ -86,7 +94,7 @@ export function PrivacyPage() {
           body: [
             'When you send an enquiry, the details you enter (name, email, telephone, dates and message) are passed to your own email app and sent to us by email. We use them only to answer your enquiry and arrange your stay.',
             'Reservations are handled by our booking engine provider, Hoteliers.Guru, which processes guest and payment details under its own privacy policy.',
-            'Your language preference is stored in your browser so the site remembers it. We do not sell personal information.',
+            'The language you choose is part of the page address (for example /th for Thai), so no cookie or browser storage is needed to remember it. We do not sell personal information.',
           ],
         },
         {

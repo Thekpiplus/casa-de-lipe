@@ -1,6 +1,14 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import type { Lang } from '../i18n/paths'
+import { useT } from '../i18n/useT'
 
-const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
+const WEEKDAYS: Record<Lang, string[]> = {
+  en: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+  th: ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'],
+  zh: ['日', '一', '二', '三', '四', '五', '六'],
+}
+
+const LOCALE: Record<Lang, string> = { en: 'en-GB', th: 'th-TH', zh: 'zh-CN' }
 
 function parseISO(iso: string) {
   const [y, m, d] = iso.split('-').map(Number)
@@ -18,17 +26,16 @@ function startOfDay(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate())
 }
 
-function formatDisplay(iso: string) {
-  if (!iso) return 'Select date'
-  return parseISO(iso).toLocaleDateString('en-GB', {
+function formatDisplay(iso: string, lang: Lang) {
+  return parseISO(iso).toLocaleDateString(LOCALE[lang], {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
   })
 }
 
-function monthLabel(date: Date) {
-  return date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
+function monthLabel(date: Date, lang: Lang) {
+  return date.toLocaleDateString(LOCALE[lang], { month: 'long', year: 'numeric' })
 }
 
 type DatePickerProps = {
@@ -41,6 +48,7 @@ type DatePickerProps = {
 
 export function DatePicker({ id, label, value, min, onChange }: DatePickerProps) {
   const panelId = useId()
+  const { t, lang } = useT()
   const rootRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   const selected = value ? parseISO(value) : null
@@ -125,7 +133,7 @@ export function DatePicker({ id, label, value, min, onChange }: DatePickerProps)
         onClick={() => setOpen((v) => !v)}
       >
         <span className="date-picker-label">{label}</span>
-        <span className="date-picker-value">{formatDisplay(value)}</span>
+        <span className="date-picker-value">{value ? formatDisplay(value, lang) : t('Select date')}</span>
       </button>
 
       {open ? (
@@ -134,7 +142,7 @@ export function DatePicker({ id, label, value, min, onChange }: DatePickerProps)
             <button
               type="button"
               className="date-picker-nav"
-              aria-label="Previous month"
+              aria-label={t('Previous month')}
               onPointerDown={(e) => e.stopPropagation()}
               onClick={(e) => {
                 e.preventDefault()
@@ -144,11 +152,11 @@ export function DatePicker({ id, label, value, min, onChange }: DatePickerProps)
             >
               ‹
             </button>
-            <p className="date-picker-month">{monthLabel(view)}</p>
+            <p className="date-picker-month">{monthLabel(view, lang)}</p>
             <button
               type="button"
               className="date-picker-nav"
-              aria-label="Next month"
+              aria-label={t('Next month')}
               onPointerDown={(e) => e.stopPropagation()}
               onClick={(e) => {
                 e.preventDefault()
@@ -161,7 +169,7 @@ export function DatePicker({ id, label, value, min, onChange }: DatePickerProps)
           </div>
 
           <div className="date-picker-weekdays">
-            {WEEKDAYS.map((day) => (
+            {WEEKDAYS[lang].map((day) => (
               <span key={day}>{day}</span>
             ))}
           </div>

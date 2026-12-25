@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Outlet, Link as RouterLink, useLocation } from 'react-router-dom'
 import { DatePicker } from './DatePicker'
 import { GuestPicker } from './GuestPicker'
 import { HeadManager } from './HeadManager'
@@ -8,7 +8,10 @@ import { SmoothScroll } from './SmoothScroll'
 import { SocialLinks } from './SocialLinks'
 import { bookingUrl, diningVenues, site, villas } from '../data/site'
 import { LangFlag } from '../i18n/flags'
-import { languages, useLanguage, type Lang } from '../i18n/LanguageContext'
+import { LanguageProvider, languages, type Lang } from '../i18n/LanguageContext'
+import { Link, NavLink } from '../i18n/LocalLink'
+import { LANG_TAG, langFromPath, localizePath } from '../i18n/paths'
+import { useT } from '../i18n/useT'
 
 const bookingLang: Record<Lang, string> = {
   en: 'en',
@@ -44,6 +47,20 @@ const nav = [
   { to: '/contact', label: 'Contact' },
 ]
 
+const footerLinks: [string, string][] = [
+  ['/villas', 'Villas'],
+  ['/dining', 'Dining'],
+  ['/experiences', 'Experiences'],
+  ['/events', 'Weddings'],
+  ['/offers', 'Special Offers'],
+  ['/gallery', 'Gallery'],
+  ['/about', 'Our Story'],
+  ['/location', 'Location'],
+  ['/contact', 'Contact'],
+  ['/contact#faq', 'FAQ'],
+  ['/villas-for-sale', 'Villas For Sale'],
+]
+
 function todayISO(offset = 0) {
   const d = new Date()
   d.setDate(d.getDate() + offset)
@@ -51,9 +68,19 @@ function todayISO(offset = 0) {
 }
 
 export default function Layout() {
+  const { pathname } = useLocation()
+  return (
+    <LanguageProvider lang={langFromPath(pathname)}>
+      <SiteLayout />
+    </LanguageProvider>
+  )
+}
+
+function SiteLayout() {
   const location = useLocation()
-  const { lang, setLang } = useLanguage()
+  const { t, lang } = useT()
   const [open, setOpen] = useState(false)
+  const switchTo = (code: Lang) => localizePath(location.pathname, code) + location.search + location.hash
   const [checkIn, setCheckIn] = useState(todayISO(0))
   const [checkOut, setCheckOut] = useState(todayISO(1))
   const [guests, setGuests] = useState('1')
@@ -81,17 +108,17 @@ export default function Layout() {
       <SmoothScroll />
       <HeadManager />
       <a className="skip" href="#main">
-        Skip to content
+        {t('Skip to content')}
       </a>
       <header className="header">
-        <Link to="/" className="logo" aria-label="Casa De Lipe home">
+        <Link to="/" className="logo" aria-label={t('Casa De Lipe home')}>
           <SiteImage src={site.logo} />
           <span className="wordmark">
             Casa De Lipe
-            <small>Koh Lipe</small>
+            <small>{t('Koh Lipe')}</small>
           </span>
         </Link>
-        <nav className="nav" aria-label="Main Menu">
+        <nav className="nav" aria-label={t('Main Menu')}>
           {nav.map((item) => (
             <div className="nav-item" key={item.label}>
               <NavLink
@@ -99,14 +126,14 @@ export default function Layout() {
                 className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
                 end={item.to === '/'}
               >
-                {item.label}
+                {t(item.label)}
                 {item.children ? <span className="caret" /> : null}
               </NavLink>
               {item.children ? (
                 <div className="dropdown">
                   {item.children.map((child) => (
                     <Link key={child.to + child.label} to={child.to}>
-                      {child.label}
+                      {t(child.label)}
                     </Link>
                   ))}
                 </div>
@@ -114,7 +141,7 @@ export default function Layout() {
             </div>
           ))}
         </nav>
-        <div className="lang-switch" role="group" aria-label="Language">
+        <div className="lang-switch" role="group" aria-label={t('Language')}>
           {languages.map((item, index) => (
             <span className="lang-item" key={item.code}>
               {index > 0 ? (
@@ -122,21 +149,23 @@ export default function Layout() {
                   |
                 </span>
               ) : null}
-              <button
-                type="button"
+              <RouterLink
+                to={switchTo(item.code)}
                 className={`lang-option${item.code === lang ? ' active' : ''}`}
-                aria-pressed={item.code === lang}
-                onClick={() => setLang(item.code)}
+                aria-current={item.code === lang ? 'true' : undefined}
+                aria-label={item.label}
+                hrefLang={LANG_TAG[item.code]}
+                lang={LANG_TAG[item.code]}
               >
                 <LangFlag code={item.code} />
                 {item.short}
-              </button>
+              </RouterLink>
             </span>
           ))}
         </div>
         <button
           className="menu-toggle"
-          aria-label="Open menu"
+          aria-label={t('Open menu')}
           onClick={() => setOpen((v) => !v)}
         >
           <span />
@@ -147,7 +176,7 @@ export default function Layout() {
         {nav.map((item) => (
           <div key={item.label}>
             <Link to={item.to} onClick={() => setOpen(false)}>
-              {item.label}
+              {t(item.label)}
             </Link>
             {item.children?.map((child) => (
               <Link
@@ -156,25 +185,25 @@ export default function Layout() {
                 to={child.to}
                 onClick={() => setOpen(false)}
               >
-                {child.label}
+                {t(child.label)}
               </Link>
             ))}
           </div>
         ))}
         <div className="mobile-lang">
           {languages.map((item) => (
-            <button
+            <RouterLink
               key={item.code}
-              type="button"
+              to={switchTo(item.code)}
               className={item.code === lang ? 'active' : undefined}
-              onClick={() => {
-                setLang(item.code)
-                setOpen(false)
-              }}
+              aria-current={item.code === lang ? 'true' : undefined}
+              hrefLang={LANG_TAG[item.code]}
+              lang={LANG_TAG[item.code]}
+              onClick={() => setOpen(false)}
             >
               <LangFlag code={item.code} />
               {item.label}
-            </button>
+            </RouterLink>
           ))}
         </div>
       </nav>
@@ -190,7 +219,7 @@ export default function Layout() {
               <div className="book-field-text">
                 <DatePicker
                   id="checkin"
-                  label="Check-in"
+                  label={t('Check-in')}
                   value={checkIn}
                   min={todayISO(0)}
                   onChange={(next) => {
@@ -218,7 +247,7 @@ export default function Layout() {
               <div className="book-field-text">
                 <DatePicker
                   id="checkout"
-                  label="Check-out"
+                  label={t('Check-out')}
                   value={checkOut}
                   min={checkIn || todayISO(1)}
                   onChange={setCheckOut}
@@ -241,7 +270,7 @@ export default function Layout() {
               <path d="M3 10h18M8 3v4M16 3v4" strokeLinecap="round" />
               <path d="M9.5 15.5l1.8 1.8 3.7-3.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Check Availability
+            {t('Check Availability')}
           </button>
         </form>
       </div>
@@ -253,58 +282,31 @@ export default function Layout() {
       <footer className="footer">
         <div className="wrap footer-grid">
           <div>
-            <Link to="/" className="footer-logo" aria-label="Casa De Lipe home">
+            <Link to="/" className="footer-logo" aria-label={t('Casa De Lipe home')}>
               <SiteImage src={site.logo} />
             </Link>
-            <h3>The only sunset-side pool villa residence on Koh Lipe.</h3>
+            <h3>{t('The only sunset-side pool villa residence on Koh Lipe.')}</h3>
             <p>
-              An exclusive ten-villa retreat on the west shore of Lipe Island, where private luxury,
-              a private beach, and the spirit of the Andaman come together.
+              {t(
+                'An exclusive ten-villa retreat on the west shore of Lipe Island, where private luxury, a private beach, and the spirit of the Andaman come together.',
+              )}
             </p>
           </div>
           <div>
-            <p className="col-title">Explore</p>
+            <p className="col-title">{t('Explore')}</p>
             <ul>
-              <li>
-                <Link to="/villas">Villas</Link>
-              </li>
-              <li>
-                <Link to="/dining">Dining</Link>
-              </li>
-              <li>
-                <Link to="/experiences">Experiences</Link>
-              </li>
-              <li>
-                <Link to="/events">Weddings</Link>
-              </li>
-              <li>
-                <Link to="/offers">Special Offers</Link>
-              </li>
-              <li>
-                <Link to="/gallery">Gallery</Link>
-              </li>
-              <li>
-                <Link to="/about">Our Story</Link>
-              </li>
-              <li>
-                <Link to="/location">Location</Link>
-              </li>
-              <li>
-                <Link to="/contact">Contact</Link>
-              </li>
-              <li>
-                <Link to="/contact#faq">FAQ</Link>
-              </li>
-              <li>
-                <Link to="/villas-for-sale">Villas For Sale</Link>
-              </li>
+              {footerLinks.map(([to, label]) => (
+                <li key={to}>
+                  <Link to={to}>{t(label)}</Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>
-            <p className="col-title">Contact</p>
+            <p className="col-title">{t('Contact')}</p>
             <p>
               <a href={site.maps} target="_blank" rel="noreferrer">
-                {site.address}
+                {t(site.address)}
               </a>
             </p>
             <p>
@@ -317,15 +319,15 @@ export default function Layout() {
           </div>
         </div>
         <div className="wrap legal">
-          <span>© {new Date().getFullYear()} Casa De Lipe Pool Villa. All Rights Reserved.</span>
-          <nav className="legal-links" aria-label="Legal">
-            <Link to="/about">About Us</Link>
-            <Link to="/contact">Contact</Link>
-            <Link to="/terms">Terms &amp; Conditions</Link>
-            <Link to="/privacy">Privacy Policy</Link>
+          <span>{t('© {year} Casa De Lipe Pool Villa. All Rights Reserved.', { year: new Date().getFullYear() })}</span>
+          <nav className="legal-links" aria-label={t('Legal')}>
+            <Link to="/about">{t('About Us')}</Link>
+            <Link to="/contact">{t('Contact')}</Link>
+            <Link to="/terms">{t('Terms & Conditions')}</Link>
+            <Link to="/privacy">{t('Privacy Policy')}</Link>
           </nav>
           <span className="legal-credit">
-            Hotel Website Design By{' '}
+            {t('Hotel Website Design By')}{' '}
             <a
               className="legal-credit-logo"
               href="https://thekpiplus.com"
@@ -336,7 +338,7 @@ export default function Layout() {
               <SiteImage src="/images/the-kpi-plus-logo.png" width={148} height={36} />
             </a>
           </span>
-          <span>Koh Lipe, Satun, Thailand</span>
+          <span>{t('Koh Lipe, Satun, Thailand')}</span>
         </div>
       </footer>
     </>

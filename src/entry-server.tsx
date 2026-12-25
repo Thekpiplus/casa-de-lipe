@@ -2,10 +2,11 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'react-router-dom'
 import { diningVenues, experiences, faqs, site, villas, weddings, bookingUrl } from './data/site'
-import { LanguageProvider } from './i18n/LanguageContext'
 import { routes } from './routes'
 
 export { absoluteUrl, findPageMeta, markdownPath, notFoundMeta, pageJsonLd, pages, SITE_URL } from './seo'
+export { LANG_TAG, OG_LOCALE } from './i18n/paths'
+export { missingTranslations } from './i18n/translate'
 
 const handler = createStaticHandler(routes)
 
@@ -15,9 +16,7 @@ export async function render(pathname: string) {
   const router = createStaticRouter(handler.dataRoutes, context)
   return renderToString(
     <StrictMode>
-      <LanguageProvider>
-        <StaticRouterProvider router={router} context={context} hydrate={false} />
-      </LanguageProvider>
+      <StaticRouterProvider router={router} context={context} hydrate={false} />
     </StrictMode>,
   )
 }

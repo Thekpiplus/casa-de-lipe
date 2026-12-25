@@ -1,12 +1,15 @@
 import { useState } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
 import { diningVenues } from '../data/site'
+import { Navigate } from '../i18n/LocalLink'
+import { useT } from '../i18n/useT'
 
 export default function DiningDetailPage() {
   const { slug } = useParams()
+  const { t } = useT()
   const item = diningVenues.find((d) => d.slug === slug)
   const [active, setActive] = useState<string | null>(null)
 
@@ -28,20 +31,20 @@ export default function DiningDetailPage() {
       <section className="section dining-page-section">
         <div className="wrap detail-grid">
           <div>
-            <SectionHeading waveLabel={item.kicker}>{item.name}</SectionHeading>
-            <p className="lead">{item.summary}</p>
-            <p className="lead">{item.description}</p>
+            <SectionHeading waveLabel={t(item.kicker)}>{item.name}</SectionHeading>
+            <p className="lead">{t(item.summary)}</p>
+            <p className="lead">{t(item.description)}</p>
             {item.sections?.map((section) => (
               <div className="dining-copy-block" key={section.title}>
-                <h3>{section.title}</h3>
-                <p className="lead">{section.body}</p>
+                <h3>{t(section.title)}</h3>
+                <p className="lead">{t(section.body)}</p>
               </div>
             ))}
             {item.details ? (
               <ul className="lead" style={{ paddingLeft: 18 }}>
                 {item.details.map((line) => (
                   <li key={line} style={{ marginBottom: 8 }}>
-                    {line}
+                    {t(line)}
                   </li>
                 ))}
               </ul>
@@ -64,28 +67,28 @@ export default function DiningDetailPage() {
                   <path d="M8 4h9a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2V6a2 2 0 0 1 2-2z" />
                   <path d="M11 9h5M11 13h5M11 17h3" />
                 </svg>
-                View Menu
+                {t('View Menu')}
               </a>
             </p>
           </div>
           <aside className="side-card">
             {item.hours ? (
               <>
-                <h3>Opening Hours</h3>
+                <h3>{t('Opening Hours')}</h3>
                 <div className="hours">
                   {item.hours.map((h) => (
                     <div key={h.label}>
-                      <span>{h.label}</span>
-                      <strong>{h.time}</strong>
+                      <span>{t(h.label)}</span>
+                      <strong>{t(h.time)}</strong>
                     </div>
                   ))}
                 </div>
               </>
             ) : (
               <>
-                <h3>Good to know</h3>
+                <h3>{t('Good to know')}</h3>
                 <p className="lead" style={{ marginTop: 0 }}>
-                  Our hosts can reserve a table or arrange drinks to your lounger during your stay.
+                  {t('Our hosts can reserve a table or arrange drinks to your lounger during your stay.')}
                 </p>
               </>
             )}
@@ -101,7 +104,7 @@ export default function DiningDetailPage() {
                   type="button"
                   className="dining-photo-item"
                   onClick={() => setActive(src)}
-                  aria-label={`Open photo ${i + 1}`}
+                  aria-label={t('Open photo {n}', { n: i + 1 })}
                 >
                   <SiteImage src={src} altHint={`${item.name} ${i + 1}`} />
                 </button>
@@ -113,7 +116,7 @@ export default function DiningDetailPage() {
 
       {active ? (
         <div className="lightbox" onClick={() => setActive(null)} role="presentation">
-          <button type="button" aria-label="Close" onClick={() => setActive(null)}>
+          <button type="button" aria-label={t('Close')} onClick={() => setActive(null)}>
             ×
           </button>
           <SiteImage src={active} />

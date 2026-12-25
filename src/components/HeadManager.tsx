@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { absoluteUrl, findPageMeta, markdownPath, pageJsonLd } from '../seo'
+import { LANG_TAG } from '../i18n/paths'
+import { absoluteUrl, alternatePaths, findPageMeta, markdownPath, pageJsonLd } from '../seo'
 
 function upsert(selector: string, create: () => HTMLElement) {
   let el = document.head.querySelector<HTMLElement>(selector)
@@ -11,7 +12,7 @@ function upsert(selector: string, create: () => HTMLElement) {
   return el
 }
 
-/** Keeps title, description, canonical and JSON-LD in sync during client-side navigation. */
+/** Keeps title, description, canonical, hreflang and JSON-LD in sync during client-side navigation. */
 export function HeadManager() {
   const { pathname } = useLocation()
 
@@ -28,6 +29,7 @@ export function HeadManager() {
 
     const canonical = document.head.querySelector('link[rel="canonical"]')
     const alternate = document.head.querySelector('link[rel="alternate"][type="text/markdown"]')
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((l) => l.remove())
     if (isMissing) {
       canonical?.remove()
       alternate?.remove()
@@ -43,6 +45,14 @@ export function HeadManager() {
         l.type = 'text/markdown'
         return l
       }).setAttribute('href', markdownPath(meta.path))
+      const alts = alternatePaths(meta.basePath)
+      for (const { lang, path } of [...alts, { lang: 'x-default' as const, path: alts[0].path }]) {
+        const l = document.createElement('link')
+        l.rel = 'alternate'
+        l.hreflang = lang === 'x-default' ? lang : LANG_TAG[lang]
+        l.href = absoluteUrl(path)
+        document.head.appendChild(l)
+      }
     }
 
     upsert('script[type="application/ld+json"]', () => {

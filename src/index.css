@@ -21,6 +21,17 @@
   --bar-h: 68px;
 }
 
+/* Cormorant and Outfit have no Thai or CJK glyphs; keep Latin text in the brand fonts. */
+html:lang(th) {
+  --serif: 'Cormorant Garamond', 'Noto Serif Thai', Georgia, serif;
+  --sans: 'Outfit', 'Noto Sans Thai', system-ui, sans-serif;
+}
+
+html:lang(zh-Hans) {
+  --serif: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --sans: 'Outfit', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -363,6 +374,7 @@ p {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-decoration: none;
   transition: color 0.15s ease;
 }
 
@@ -400,7 +412,7 @@ p {
   margin-bottom: 8px;
 }
 
-.mobile-lang button {
+.mobile-nav .mobile-lang a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -410,9 +422,11 @@ p {
   padding: 8px 12px;
   font-size: 12px;
   letter-spacing: 0.06em;
+  text-transform: none;
+  text-decoration: none;
 }
 
-.mobile-lang button.active {
+.mobile-nav .mobile-lang a.active {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--white);

@@ -1,14 +1,16 @@
-import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
 import { weddings } from '../data/site'
+import { Link } from '../i18n/LocalLink'
+import { useT } from '../i18n/useT'
 
 export default function EventsPage() {
+  const { t } = useT()
   return (
     <>
       <PageHero
-        title="Special Events"
+        title={t('Special Events')}
         subtitle="Casa De Lipe Pool Villa"
         image="/images/events-header.webp?v=1"
         imageClassName="focus-events-hero"
@@ -17,15 +19,12 @@ export default function EventsPage() {
       <section className="section events-content-section">
         <div className="wrap split">
           <div>
-            <p className="eyebrow">Special Events</p>
-            <SectionHeading className="events-heading">
-              Tailored Events And Ceremony
-            </SectionHeading>
+            <p className="eyebrow">{t('Special Events')}</p>
+            <SectionHeading className="events-heading">{t('Tailored Events And Ceremony')}</SectionHeading>
             <p className="lead">
-              Celebrate your union at paradise on the white sand shore emphasize the ideal wedding
-              scene. Enhance the day to remember with unforgettable indulge dining experience
-              tailored by our team of experienced chefs as our event team takes care of every last
-              detail to ensure perfection.
+              {t(
+                'Celebrate your union at paradise on the white sand shore emphasize the ideal wedding scene. Enhance the day to remember with unforgettable indulge dining experience tailored by our team of experienced chefs as our event team takes care of every last detail to ensure perfection.',
+              )}
             </p>
           </div>
           <SiteImage className="events-content-image" src="/images/events-content.webp?v=1" />
@@ -40,17 +39,17 @@ export default function EventsPage() {
                 key={item.slug}
               >
                 <Link className="experience-row-media" to={`/events/${item.slug}`}>
-                  <SiteImage src={item.image} altHint={item.name} />
+                  <SiteImage src={item.image} altHint={t(item.name)} />
                 </Link>
                 <div className="experience-row-copy">
-                  <p className="eyebrow">Weddings</p>
+                  <p className="eyebrow">{t('Weddings')}</p>
                   <h3>
-                    <Link to={`/events/${item.slug}`}>{item.name}</Link>
+                    <Link to={`/events/${item.slug}`}>{t(item.name)}</Link>
                   </h3>
-                  <p>{item.summary}</p>
+                  <p>{t(item.summary)}</p>
                   <p style={{ marginTop: 20 }}>
                     <Link className="villa-detail-btn" to={`/events/${item.slug}`}>
-                      More Detail
+                      {t('More Detail')}
                     </Link>
                   </p>
                 </div>

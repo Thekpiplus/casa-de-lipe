@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
 import type { Villa } from '../data/site'
+import { Link, useLocalizedNavigate } from '../i18n/LocalLink'
+import { useT } from '../i18n/useT'
 import { SiteImage } from './SiteImage'
 
 const GAP = 16
@@ -19,7 +20,8 @@ function cardsPerView() {
 }
 
 export function OfferCarousel({ villas }: Props) {
-  const navigate = useNavigate()
+  const navigate = useLocalizedNavigate()
+  const { t } = useT()
   const shellRef = useRef<HTMLDivElement>(null)
   const scrollerRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef({
@@ -172,7 +174,7 @@ export function OfferCarousel({ villas }: Props) {
                 key={villa.slug}
                 role="link"
                 tabIndex={0}
-                aria-label={villa.name}
+                aria-label={t(villa.name)}
                 draggable={false}
                 style={
                   cardW
@@ -189,7 +191,7 @@ export function OfferCarousel({ villas }: Props) {
               >
                 <SiteImage
                   src={villa.image}
-                  altHint={villa.name}
+                  altHint={t(villa.name)}
                   draggable={false}
                   className={
                     (
@@ -203,11 +205,11 @@ export function OfferCarousel({ villas }: Props) {
                   }
                 />
                 <div className="offer-card-body">
-                  <h3>{villa.name}</h3>
+                  <h3>{t(villa.name)}</h3>
                   <p className="offer-card-meta">
-                    {villa.size} • {villa.type}
+                    {t(villa.size)} • {t(villa.type)}
                   </p>
-                  <p>{villa.summary}</p>
+                  <p>{t(villa.summary)}</p>
                   <span className="offer-arrow" aria-hidden="true">
                     <svg viewBox="0 0 32 12" fill="none" stroke="currentColor" strokeWidth="1.4">
                       <path d="M0 6h30M24 1l6 5-6 5" />
@@ -221,13 +223,13 @@ export function OfferCarousel({ villas }: Props) {
       </div>
 
       <div className="offer-controls">
-        <div className="offer-dots" role="tablist" aria-label="Accommodation slides">
+        <div className="offer-dots" role="tablist" aria-label={t('Accommodation slides')}>
           {Array.from({ length: pages }, (_, i) => (
             <button
               key={i}
               type="button"
               role="tab"
-              aria-label={`Show villas starting at ${i + 1}`}
+              aria-label={t('Show villas starting at {n}', { n: i + 1 })}
               aria-selected={i === page}
               className={`offer-dot${i === page ? ' active' : ''}`}
               onClick={() => scrollToPage(i)}
@@ -235,7 +237,7 @@ export function OfferCarousel({ villas }: Props) {
           ))}
         </div>
         <Link className="offer-more" to="/villas">
-          Explore More
+          {t('Explore More')}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

@@ -1,71 +1,57 @@
-import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
-import { SiteImage } from '../components/SiteImage'
-import { homeHighlights, site } from '../data/site'
+import { site } from '../data/site'
+import { Link } from '../i18n/LocalLink'
+import { useT } from '../i18n/useT'
+import { HighlightGrid } from './HomePage'
 
 export default function LocationPage() {
+  const { t } = useT()
   return (
     <>
-      <PageHero title="Location" subtitle="Casa De Lipe Pool Villa" image={site.hero} fullHeight />
+      <PageHero title={t('Location')} subtitle="Casa De Lipe Pool Villa" image={site.hero} fullHeight />
       <section className="section location-content-section">
         <div className="wrap split">
           <div>
-            <p className="eyebrow">Koh Lipe, Satun</p>
-            <SectionHeading>On the sunset side of the island</SectionHeading>
-            <p className="lead">{site.address}</p>
+            <p className="eyebrow">{t('Koh Lipe, Satun')}</p>
+            <SectionHeading>{t('On the sunset side of the island')}</SectionHeading>
+            <p className="lead">{t(site.address)}</p>
             <p className="lead">
-              Perched on the west shore of Lipe Island — queen of the Andaman Sea, north of the Malay
-              Peninsula — Casa De Lipe is known for a unique, warm, homey beachfront living and an
-              unparalleled escape. All villas sit on a lush hillside fronting the private beach,
-              where tranquillity is abundant.
+              {t(
+                'Perched on the west shore of Lipe Island — queen of the Andaman Sea, north of the Malay Peninsula — Casa De Lipe is known for a unique, warm, homey beachfront living and an unparalleled escape. All villas sit on a lush hillside fronting the private beach, where tranquillity is abundant.',
+              )}
             </p>
             <p className="lead">
-              Fly to Hat Yai or Trang, continue by resort limousine to Pakbara Pier, then take the
-              ferry across Tarutao National Park to Koh Lipe.
+              {t(
+                'Fly to Hat Yai or Trang, continue by resort limousine to Pakbara Pier, then take the ferry across Tarutao National Park to Koh Lipe.',
+              )}
             </p>
             <p style={{ marginTop: 20 }}>
               <a className="text-link" href={site.maps} target="_blank" rel="noreferrer">
-                Open in Google Maps
+                {t('Open in Google Maps')}
               </a>
             </p>
           </div>
           <iframe
             className="map-embed"
-            title="Casa De Lipe map"
+            title={t('Casa De Lipe map')}
             src="https://maps.google.com/maps?q=Casa%20De%20Lipe%20Koh%20Lipe&t=&z=14&ie=UTF8&iwloc=&output=embed"
             loading="lazy"
           />
         </div>
         <div className="wrap" style={{ marginTop: 56 }}>
           <div className="offers-head">
-            <p className="eyebrow">At the Edge of Everything</p>
-            <SectionHeading align="center">
-              Experience the best of Koh Lipe from the sunset shore.
-            </SectionHeading>
+            <p className="eyebrow">{t('At the Edge of Everything')}</p>
+            <SectionHeading align="center">{t('Experience the best of Koh Lipe from the sunset shore.')}</SectionHeading>
           </div>
-          <div className="highlight-grid">
-            {homeHighlights.map((item) => (
-              <Link className="highlight-card" to={item.to} key={item.title}>
-                <div className="highlight-card-media">
-                  <SiteImage
-                    src={item.image}
-                    altHint={item.title}
-                    className={'focus' in item ? item.focus : undefined}
-                  />
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </Link>
-            ))}
-          </div>
+          <HighlightGrid />
         </div>
       </section>
       <section className="cta-dark">
-        <SectionHeading>Let us arrange your transfer</SectionHeading>
-        <p>Limousine, ferry, and villa arrival can be planned in one message.</p>
+        <SectionHeading>{t('Let us arrange your transfer')}</SectionHeading>
+        <p>{t('Limousine, ferry, and villa arrival can be planned in one message.')}</p>
         <Link className="ghost" to="/contact">
-          Contact the team
+          {t('Contact the team')}
         </Link>
       </section>
     </>
