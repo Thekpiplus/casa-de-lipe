@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { DatePicker } from './DatePicker'
 import { GuestPicker } from './GuestPicker'
+import { HeadManager } from './HeadManager'
 import { SiteImage } from './SiteImage'
 import { SmoothScroll } from './SmoothScroll'
 import { SocialLinks } from './SocialLinks'
@@ -78,6 +79,7 @@ export default function Layout() {
   return (
     <>
       <SmoothScroll />
+      <HeadManager />
       <a className="skip" href="#main">
         Skip to content
       </a>
@@ -316,6 +318,12 @@ export default function Layout() {
         </div>
         <div className="wrap legal">
           <span>© {new Date().getFullYear()} Casa De Lipe Pool Villa. All Rights Reserved.</span>
+          <nav className="legal-links" aria-label="Legal">
+            <Link to="/about">About Us</Link>
+            <Link to="/contact">Contact</Link>
+            <Link to="/terms">Terms &amp; Conditions</Link>
+            <Link to="/privacy">Privacy Policy</Link>
+          </nav>
           <span className="legal-credit">
             Hotel Website Design By{' '}
             <a

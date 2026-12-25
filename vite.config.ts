@@ -23,10 +23,13 @@ function imageAltPlugin(): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), imageAltPlugin()],
+  build: {
+    copyPublicDir: !isSsrBuild,
+  },
   server: {
     port: 5173,
     host: true,
   },
-})
+}))

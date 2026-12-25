@@ -124,7 +124,12 @@ export default function ContactPage() {
               {sent ? (
                 <p className="notice">Your mail app should open with the enquiry ready to send.</p>
               ) : null}
-              <form className="form" onSubmit={onSubmit}>
+              <form
+                className="form"
+                onSubmit={onSubmit}
+                toolname="send_enquiry"
+                tooldescription="Prepare an email enquiry to Casa De Lipe Pool Villa about a reservation, experience, wedding or villa purchase. Opens the guest's mail app with the enquiry filled in."
+              >
                 <div className="form-row">
                   <input name="name" required placeholder="Full name" />
                   <input name="email" type="email" required placeholder="Email" />

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "casadelipe",
+    "title": "Casa De Lipe Pool Villa",
+    "version": "1.0.0"
+  },
+  "name": "casadelipe",
+  "description": "Read-only information about Casa De Lipe Pool Villa, a ten-villa resort on Koh Lipe, Thailand: villas, dining, experiences, weddings, FAQs, contact details and booking links.",
+  "websiteUrl": "https://casadelipe.com/",
+  "documentationUrl": "https://casadelipe.com/llms.txt",
+  "iconUrl": "https://casadelipe.com/images/logo-casa.webp",
+  "endpoint": "https://casadelipe.com/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://casadelipe.com/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://casadelipe.com/mcp"
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "instructions": "Use get_resort_info for contact details, list_villas and get_villa for accommodation, list_dining, list_experiences and list_weddings for amenities, get_faqs for practical questions, and build_booking_link to send a guest to the booking engine with their dates. All tools are read-only.",
+  "tools": [
+    { "name": "get_resort_info", "description": "Contact details, address, social profiles and booking engine URL." },
+    { "name": "list_villas", "description": "All villa types with size, occupancy, bed and amenities." },
+    { "name": "get_villa", "description": "Full details of one villa by slug." },
+    { "name": "list_dining", "description": "Restaurants and bars with opening hours." },
+    { "name": "list_experiences", "description": "Tours, kayaking, catamaran and spa experiences." },
+    { "name": "list_weddings", "description": "Wedding packages and inclusions." },
+    { "name": "get_faqs", "description": "Frequently asked questions and answers." },
+    { "name": "build_booking_link", "description": "Booking engine URL for given dates and guests." }
+  ]
+}
