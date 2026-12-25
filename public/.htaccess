@@ -12,6 +12,9 @@ AddCharset utf-8 .md .txt .json .xml .html
 RewriteEngine On
 RewriteBase /
 
+# Git auto-deploy clones into the document root
+RewriteRule (^|/)\.git(/|$) - [F,L]
+
 # Legacy URLs
 RewriteRule ^stays/?$ /villas [R=301,L]
 RewriteRule ^stays/([^/]+)/?$ /villas/$1 [R=301,L]
