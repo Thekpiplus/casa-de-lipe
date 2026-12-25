@@ -1,0 +1,73 @@
+Options -MultiViews -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+AddType text/markdown .md
+AddType text/plain .txt
+AddType application/json .json
+AddType application/xml .xml
+AddType application/manifest+json .webmanifest
+AddType image/x-icon .ico
+AddCharset utf-8 .md .txt .json .xml .html
+
+RewriteEngine On
+RewriteBase /
+
+# Git auto-deploy clones into the document root
+RewriteRule (^|/)\.git(/|$) - [F,L]
+
+# Legacy URLs
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/oceanfront-pool-villa/?$ /$1villas/honeymoon-oceanfront-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/deluxe-ocean-pool-villa/?$ /$1villas/honeymoon-ocean-view-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/superior-ocean-pool-villa/?$ /$1villas/deluxe-ocean-view-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/(?:superior|deluxe)-family-ocean-pool-villa/?$ /$1villas/family-ocean-view-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?stays/?$ /$1villas [R=301,L]
+RewriteRule ^((?:th|zh)/)?stays/([^/]+)/?$ /$1villas/$2 [R=301,L]
+RewriteRule ^((?:th|zh)/)?faq/?$ /$1contact#faq [R=301,NE,L]
+
+# MCP endpoint
+RewriteRule ^mcp/?$ mcp.php [L]
+
+# Drop trailing slashes (except the root)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Markdown for agents that send Accept: text/markdown
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^$ index.md [L]
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{REQUEST_FILENAME}.md -f
+RewriteRule ^(.+)$ $1.md [L]
+
+# Clean URLs: /villas -> villas.html. Anything else that is not a file gets the 404 page.
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|md)$">
+    Header append Vary Accept
+    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header add Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+  </FilesMatch>
+  <Files "index.html">
+    Header add Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header add Link "</.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+  </Files>
+  <Files "index.md">
+    Header add Link "</>; rel=\"canonical\""
+  </Files>
+  <FilesMatch "^(llms\.txt|sitemap\.xml|robots\.txt|server-card\.json|site-data\.json)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Vite fingerprints everything in /assets, so it can be cached forever.
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <ElseIf "%{REQUEST_URI} =~ m#^/(images|_img|videos|fonts|icons)/|^/favicon\.(ico|svg)$#">
+    Header set Cache-Control "public, max-age=604800"
+  </ElseIf>
+</IfModule>
