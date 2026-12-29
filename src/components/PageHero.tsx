@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSlideSwipe } from '../hooks/useSlideSwipe'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
-import { SiteImage } from './SiteImage'
+import { HERO_IMAGE_SIZES, PAGE_HERO_IMAGE_SIZES, SiteImage } from './SiteImage'
 import { WaveLine } from './WaveLine'
 
 const SLIDE_INTERVAL_MS = 7800
@@ -41,6 +41,7 @@ export default function PageHero({
   const [index, setIndex] = useState(0)
   const [dragging, setDragging] = useState(false)
   const sliding = slides.length > 1
+  const imageSizes = fullHeight ? HERO_IMAGE_SIZES : PAGE_HERO_IMAGE_SIZES
   const activeTitle = slideTitles?.[index]?.trim() || title
   const subtitleText = subtitle ? t(subtitle) : subtitle
 
@@ -78,12 +79,13 @@ export default function PageHero({
               src={src}
               altHint={slideTitles?.[i] || title}
               priority={i === 0}
+              sizes={imageSizes}
               draggable={false}
             />
           ))}
         </div>
       ) : (
-        <SiteImage className={imageClassName} src={image} altHint={title} priority />
+        <SiteImage className={imageClassName} src={image} altHint={title} priority sizes={imageSizes} />
       )}
       <div className="page-hero-copy">
         {slideTitles?.length ? (

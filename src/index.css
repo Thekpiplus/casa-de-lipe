@@ -19,6 +19,8 @@
   --sans: 'Outfit', system-ui, sans-serif;
   --header: 84px;
   --bar-h: 68px;
+  /* Visible area under the sticky header and booking bar. */
+  --hero-fit: calc(100svh - var(--header) - var(--bar-h));
 }
 
 /* Cormorant and Outfit have no Thai or CJK glyphs; keep Latin text in the brand fonts. */
@@ -1077,7 +1079,9 @@ p {
 /* Hero */
 .hero {
   position: relative;
-  min-height: calc(100svh - var(--header) - var(--bar-h));
+  width: 100%;
+  height: auto;
+  min-height: var(--hero-fit);
   color: var(--white);
   overflow: hidden;
   display: flex;
@@ -1093,6 +1097,7 @@ p {
   inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
   object-position: center 28%;
 }
@@ -1284,9 +1289,11 @@ p {
 
 .page-hero {
   position: relative;
-  height: 42vw;
-  min-height: 320px;
-  max-height: 520px;
+  width: 100%;
+  /* Shorter banners still follow both screen edges: width sets the landscape size, height caps tall phones. */
+  height: clamp(220px, min(42vw, 56svh), 520px);
+  min-height: 0;
+  max-height: none;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
@@ -1375,7 +1382,7 @@ h1.page-hero-kicker {
 
 .page-hero-full {
   height: auto;
-  min-height: min(82vh, 760px);
+  min-height: var(--hero-fit);
   max-height: none;
   align-items: flex-end;
   justify-content: flex-start;
@@ -1414,7 +1421,9 @@ h1.page-hero-kicker {
   inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
+  object-position: center;
 }
 
 .page-hero-slides-layer {
@@ -4261,7 +4270,8 @@ html:lang(zh-Hans) .not-found-actions > * {
   }
 
   .hero {
-    min-height: min(72svh, 620px);
+    height: auto;
+    min-height: var(--hero-fit);
   }
 
   .hero-copy {
@@ -4280,12 +4290,12 @@ html:lang(zh-Hans) .not-found-actions > * {
   }
 
   .page-hero {
-    height: 260px;
+    height: clamp(200px, min(38svh, 72vw), 340px);
   }
 
   .page-hero-full {
     height: auto;
-    min-height: min(62vh, 520px);
+    min-height: var(--hero-fit);
   }
 
   .page-hero-full .page-hero-copy {

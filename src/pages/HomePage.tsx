@@ -3,7 +3,7 @@ import { ExperienceCarousel } from '../components/ExperienceCarousel'
 import { OfferCarousel } from '../components/OfferCarousel'
 import { ParallaxVideo } from '../components/ParallaxVideo'
 import { SectionHeading } from '../components/SectionHeading'
-import { SiteImage } from '../components/SiteImage'
+import { HERO_IMAGE_SIZES, SiteImage } from '../components/SiteImage'
 import { WaveLine } from '../components/WaveLine'
 import { experiences, homeHighlights, site, testimonials, villas } from '../data/site'
 import { useSlideSwipe } from '../hooks/useSlideSwipe'
@@ -68,6 +68,7 @@ export default function HomePage() {
                 className={`hero-bg hero-still${i === heroIndex ? ' is-active' : ''}${i === 1 ? ' focus-hero-slide-2' : i >= 1 ? ' hero-focus-down' : ''}`}
                 src={src}
                 priority={i === 0}
+                sizes={HERO_IMAGE_SIZES}
                 draggable={false}
               />
             ))}
