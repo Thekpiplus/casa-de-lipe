@@ -19,8 +19,10 @@
   --sans: 'Outfit', system-ui, sans-serif;
   --header: 84px;
   --bar-h: 68px;
-  /* Visible area under the sticky header and booking bar. */
+  /* Visible area under the sticky header and booking bar. Heroes stay shorter than this. */
   --hero-fit: calc(100svh - var(--header) - var(--bar-h));
+  --hero-home: min(68svh, 720px, var(--hero-fit));
+  --hero-page: min(58svh, 600px, var(--hero-fit));
 }
 
 /* Cormorant and Outfit have no Thai or CJK glyphs; keep Latin text in the brand fonts. */
@@ -1081,7 +1083,7 @@ p {
   position: relative;
   width: 100%;
   height: auto;
-  min-height: var(--hero-fit);
+  min-height: var(--hero-home);
   color: var(--white);
   overflow: hidden;
   display: flex;
@@ -1291,7 +1293,7 @@ p {
   position: relative;
   width: 100%;
   /* Shorter banners still follow both screen edges: width sets the landscape size, height caps tall phones. */
-  height: clamp(220px, min(42vw, 56svh), 520px);
+  height: clamp(200px, min(36vw, 42svh), 420px);
   min-height: 0;
   max-height: none;
   overflow: hidden;
@@ -1382,7 +1384,7 @@ h1.page-hero-kicker {
 
 .page-hero-full {
   height: auto;
-  min-height: var(--hero-fit);
+  min-height: var(--hero-page);
   max-height: none;
   align-items: flex-end;
   justify-content: flex-start;
@@ -4271,7 +4273,7 @@ html:lang(zh-Hans) .not-found-actions > * {
 
   .hero {
     height: auto;
-    min-height: var(--hero-fit);
+    min-height: min(62svh, 540px, var(--hero-fit));
   }
 
   .hero-copy {
@@ -4290,12 +4292,12 @@ html:lang(zh-Hans) .not-found-actions > * {
   }
 
   .page-hero {
-    height: clamp(200px, min(38svh, 72vw), 340px);
+    height: clamp(190px, min(32svh, 64vw), 280px);
   }
 
   .page-hero-full {
     height: auto;
-    min-height: var(--hero-fit);
+    min-height: min(52svh, 460px, var(--hero-fit));
   }
 
   .page-hero-full .page-hero-copy {

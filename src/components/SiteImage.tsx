@@ -16,9 +16,9 @@ const widthsBySrc = variants as Record<string, number[]>
  * Hero photos are 3:2 and use object-fit: cover. On a tall screen the crop is driven by
  * height, so the file must be wider than 100vw. 150vh covers a 3:2 photo filling the viewport.
  */
-export const HERO_IMAGE_SIZES = 'max(100vw, 150vh)'
-/** Shorter page banners: height is at most ~56svh, so the cover width stays near the viewport. */
-export const PAGE_HERO_IMAGE_SIZES = 'max(100vw, 84vh)'
+export const HERO_IMAGE_SIZES = 'max(100vw, 110vh)'
+/** Shorter page banners: height is at most ~42svh, so the cover width stays near the viewport. */
+export const PAGE_HERO_IMAGE_SIZES = 'max(100vw, 64vh)'
 
 /** `/images/a/b.webp?v=1` -> `480w`, `960w`... candidates from public/_img plus the original. */
 function srcSetFor(src: string): string | undefined {
