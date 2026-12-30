@@ -9,6 +9,7 @@ header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Authorization');
 header('Access-Control-Expose-Headers: Mcp-Session-Id, Mcp-Protocol-Version');
 header('X-Robots-Tag: noindex');
+header('Cache-Control: no-store');
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method === 'OPTIONS') {

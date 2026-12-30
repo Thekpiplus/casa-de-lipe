@@ -95,21 +95,72 @@ turndown.addRule('tourChapters', {
   filter: (node) => node.nodeName === 'BUTTON' && Boolean(node.closest('.tour-chapters')),
   replacement: (_content, node) => Array.from(node.children, (child) => child.textContent.trim()).join(' '),
 })
+const hasClass = (node, name) => (node.getAttribute?.('class') || '').split(/\s+/).includes(name)
+const absoluteHref = (node) => {
+  const href = node.getAttribute('href')
+  return href.startsWith('/') ? `${SITE_URL}${href}` : href
+}
+
 turndown.addRule('absoluteLinks', {
   filter: (node) => node.nodeName === 'A' && node.getAttribute('href'),
   replacement: (content, node) => {
-    const href = node.getAttribute('href')
-    const text = content.trim()
+    const abs = absoluteHref(node)
+    const text = content.trim() || node.getAttribute('aria-label') || ''
     if (!text) return ''
-    const abs = href.startsWith('/') ? `${SITE_URL}${href}` : href
-    return `[${text}](${abs})`
+    // A whole card wrapped in one link: keep its blocks and move the link onto the heading.
+    if (node.querySelector('h2, h3, h4')) {
+      return `\n\n${text.replace(/^(#{2,4}) (.+)$/m, (_, hashes, title) => `${hashes} [${title}](${abs})`)}\n\n`
+    }
+    if (hasClass(node, 'contact-info-card')) {
+      const label = node.querySelector('.contact-info-label').textContent.trim()
+      return `- ${label}: [${node.querySelector('strong').textContent.trim()}](${abs})\n`
+    }
+    const next = node.nextSibling
+    const gap = next?.nodeName === 'A' ? (next.getAttribute('aria-label') ? ' · ' : '\n\n') : ''
+    return `[${text}](${abs})${gap}`
   },
+})
+turndown.addRule('contactSocials', {
+  filter: (node) => node.nodeName === 'DIV' && hasClass(node, 'contact-info-card'),
+  replacement: (content, node) => {
+    const label = node.querySelector('.contact-info-label').textContent.trim()
+    return `- ${label}: ${content.trim().slice(label.length).trim()}\n\n`
+  },
+})
+turndown.addRule('faqQuestion', {
+  filter: 'summary',
+  replacement: (_content, node) => `\n\n### ${turndown.escape(node.firstChild.textContent.trim())}\n\n`,
+})
+turndown.addRule('headingLabel', {
+  filter: (node) => hasClass(node, 'section-heading-wave-label'),
+  replacement: (content) => `${content.trim()}: `,
+})
+turndown.addRule('heroName', {
+  filter: (node) => hasClass(node, 'hero-name'),
+  replacement: (content) => `${content.trim()}:`,
+})
+turndown.addRule('photoGrid', {
+  filter: (node) => node.nodeName === 'BUTTON' && hasClass(node, 'dining-photo-item'),
+  replacement: (content) => content,
+})
+turndown.addRule('tourVideo', {
+  filter: 'video',
+  replacement: (_content, node) => {
+    const src = (node.getAttribute('src') || '').split('?')[0]
+    return src ? `\n\n[${node.getAttribute('aria-label') || 'Video'}](${SITE_URL}${src})\n\n` : ''
+  },
+})
+turndown.addRule('slideCaption', {
+  filter: (node) => hasClass(node, 'page-hero-title-swap'),
+  replacement: () => '',
 })
 turndown.addRule('absoluteImages', {
   filter: 'img',
   replacement: (_content, node) => {
     const src = (node.getAttribute('src') || '').split('?')[0]
-    if (!src) return ''
+    // Skip icons and keep only the first photo of a hero slideshow.
+    const laterSlide = /hero-slides/.test(node.parentNode.getAttribute('class') || '') && node.parentNode.firstElementChild !== node
+    if (!src || hasClass(node, 'point-icon') || laterSlide) return ''
     const alt = (node.getAttribute('alt') || '').replace(/[[\]]/g, '')
     return `\n\n![${alt}](${src.startsWith('/') ? SITE_URL + src : src})\n\n`
   },
@@ -121,6 +172,8 @@ function buildMarkdown(meta, body) {
     .turndown(main)
     .replace(/\n{3,}/g, '\n\n')
     .trim()
+    // Start with the page title; the hero photo and kicker follow it.
+    .replace(/^([\s\S]+?)\n\n(# [^\n]+)/, '$2\n\n$1')
   const s = siteData.site
   return [
     '---',
@@ -184,7 +237,8 @@ function scanUntranslated(meta, body) {
 
 for (const meta of pages) {
   const body = await render(meta.path)
-  if (!body.includes('<h1')) throw new Error(`No <h1> rendered for ${meta.path}`)
+  const h1Count = body.match(/<h1[\s>]/g)?.length ?? 0
+  if (h1Count !== 1) throw new Error(`Expected one <h1> for ${meta.path}, found ${h1Count}`)
   checkImageAlts(meta.path, body)
   if (meta.lang !== 'en') scanUntranslated(meta, body)
   writeFileSync(outFile(meta.path, 'html'), buildHtml(meta, body))
@@ -270,7 +324,7 @@ const llms = [
   `- [Lunch & dinner menu (PDF)](${SITE_URL}/CasaDeLipe-Lunch-Dinner-Menu.pdf)`,
   `- [Residences brochure (PDF)](${SITE_URL}/CasaDeLipe-Residences-Brochure.pdf)`,
   `- [Structured site data (JSON)](${SITE_URL}/site-data.json): villas, dining, experiences, weddings and FAQs`,
-  `- [MCP server card](${SITE_URL}/.well-known/mcp/server-card.json): read-only MCP server at ${SITE_URL}/mcp`,
+  `- [MCP server card](${SITE_URL}/.well-known/mcp/server-card.json): read-only MCP server at ${SITE_URL}/mcp.php`,
   `- [Sitemap](${SITE_URL}/sitemap.xml)`,
   '',
 ].join('\n')

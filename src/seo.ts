@@ -208,6 +208,28 @@ function buildPages(lang: Lang): PageMeta[] {
       description:
         'Casa De Lipe is an exclusive 10-villa pool resort on the sunset side of Koh Lipe, Thailand. Private beach, oceanfront villas, and Andaman views of Adang Island.',
       priority: 1,
+      entities: [
+        {
+          '@type': 'ItemList',
+          '@id': `${url('/')}#villas`,
+          name: tr('Ocean Pool Villas'),
+          itemListElement: villas.map((v, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': 'HotelRoom',
+              '@id': `${url(`/villas/${v.slug}`)}#room`,
+              name: tr(v.name),
+              description: tr(v.summary),
+              url: url(`/villas/${v.slug}`),
+              image: absoluteImage(v.image),
+              floorSize: { '@type': 'QuantitativeValue', value: parseInt(v.size, 10), unitCode: 'MTK' },
+              occupancy: { '@type': 'QuantitativeValue', maxValue: parseInt(v.guests, 10) },
+              containedInPlace: { '@id': HOTEL_ID },
+            },
+          })),
+        },
+      ],
     },
     {
       path: '/villas',
@@ -400,14 +422,20 @@ const address = {
 }
 
 function siteGraph(lang: Lang): Record<string, unknown>[] {
+  const description = translate(
+    'An exclusive ten-villa pool resort on the sunset (west) side of Koh Lipe inside Tarutao National Park, Thailand, with a private beach and ocean-view pool villas facing Adang Island.',
+    lang,
+  )
   return [
     {
       '@type': 'Organization',
       '@id': ORG_ID,
       name: brand,
       alternateName: site.name,
+      description,
       url: `${SITE_URL}/`,
       logo: { '@type': 'ImageObject', url: absoluteImage(site.logo) },
+      image: absoluteImage(site.hero),
       email: site.email,
       telephone: '+66636495942',
       address,
@@ -419,10 +447,7 @@ function siteGraph(lang: Lang): Record<string, unknown>[] {
       '@id': HOTEL_ID,
       name: brand,
       alternateName: site.name,
-      description: translate(
-        'An exclusive ten-villa pool resort on the sunset (west) side of Koh Lipe inside Tarutao National Park, Thailand, with a private beach and ocean-view pool villas facing Adang Island.',
-        lang,
-      ),
+      description,
       slogan: translate(site.tagline, lang),
       url: `${SITE_URL}/`,
       logo: absoluteImage(site.logo),
@@ -472,7 +497,11 @@ export function pageJsonLd(meta: PageMeta) {
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': HOTEL_ID },
     ...(meta.breadcrumb ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
-    ...(meta.entities?.[0]?.['@id'] ? { mainEntity: { '@id': meta.entities[0]['@id'] } } : {}),
+    ...(meta.basePath === '/'
+      ? { mainEntity: { '@id': HOTEL_ID } }
+      : meta.entities?.[0]?.['@id']
+        ? { mainEntity: { '@id': meta.entities[0]['@id'] } }
+        : {}),
   })
   if (meta.breadcrumb) {
     graph.push({

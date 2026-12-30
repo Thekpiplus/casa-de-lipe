@@ -16,6 +16,7 @@ export default function ContactPage() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [mailtoHref, setMailtoHref] = useState<string>(site.emailHref)
   const openedAt = useRef(Date.now())
+  const trapRef = useRef<HTMLInputElement>(null)
   const defaults = useMemo(
     () => ({
       checkIn: params.get('checkIn') ?? '',
@@ -45,6 +46,7 @@ export default function ContactPage() {
     if (status === 'sending') return
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>
+    data.website = trapRef.current?.value ?? ''
     const body = [
       `Name: ${data.name}`,
       `Email: ${data.email}`,
@@ -167,9 +169,10 @@ export default function ContactPage() {
                 toolname="send_enquiry"
                 tooldescription="Send an enquiry to Casa De Lipe Pool Villa about a reservation, experience, wedding or villa purchase. The hosts reply to the guest by email."
               >
+                {/* Unnamed, so the WebMCP tool does not offer this spam trap to agents. */}
                 <input
+                  ref={trapRef}
                   className="form-trap"
-                  name="website"
                   tabIndex={-1}
                   autoComplete="off"
                   aria-hidden="true"

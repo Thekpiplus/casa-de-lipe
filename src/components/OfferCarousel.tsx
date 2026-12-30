@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import type { Villa } from '../data/site'
-import { Link, useLocalizedNavigate } from '../i18n/LocalLink'
+import { CardLink, Link, useLocalizedNavigate } from '../i18n/LocalLink'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
 import { SiteImage } from './SiteImage'
@@ -207,7 +207,9 @@ export function OfferCarousel({ villas }: Props) {
                   }
                 />
                 <div className="offer-card-body">
-                  <h3>{keepThaiWords(t(villa.name))}</h3>
+                  <h3>
+                    <CardLink to={`/villas/${villa.slug}`}>{keepThaiWords(t(villa.name))}</CardLink>
+                  </h3>
                   <p className="offer-card-meta">
                     {t(villa.size)} • {t(villa.type)}
                   </p>

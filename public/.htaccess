@@ -27,7 +27,7 @@ RewriteRule ^((?:th|zh)/)?stays/?$ /$1villas [R=301,L]
 RewriteRule ^((?:th|zh)/)?stays/([^/]+)/?$ /$1villas/$2 [R=301,L]
 RewriteRule ^((?:th|zh)/)?faq/?$ /$1contact#faq [R=301,NE,L]
 
-# MCP endpoint
+# MCP endpoint. Clients are given /mcp.php: Hostinger's CDN corrupts POST responses sent through this rewrite.
 RewriteRule ^mcp/?$ mcp.php [L]
 
 # Drop trailing slashes (except the root)
@@ -45,21 +45,26 @@ RewriteRule ^(.+)$ $1.md [L]
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)$ $1.html [L]
 
+# Bare rel tokens: LiteSpeed keeps the backslashes of escaped quotes. `set` avoids duplicates on rewritten URLs.
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|md)$">
     Header append Vary Accept
-    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
-    Header add Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap"
   </FilesMatch>
   <Files "index.html">
-    Header add Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\""
-    Header add Link "</.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap, </index.md>; rel=alternate, </.well-known/mcp/server-card.json>; rel=service-desc"
   </Files>
   <Files "index.md">
-    Header add Link "</>; rel=\"canonical\""
+    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap, </>; rel=canonical"
   </Files>
-  <FilesMatch "^(llms\.txt|sitemap\.xml|robots\.txt|server-card\.json|site-data\.json)$">
+  <FilesMatch "^(llms\.txt|sitemap\.xml|robots\.txt|server-card\.json|ai-catalog\.json|site-data\.json)$">
     Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+  <FilesMatch "^(server-card|ai-catalog)\.json$">
+    Header set Access-Control-Allow-Methods "GET"
+    Header set Access-Control-Allow-Headers "Content-Type, If-None-Match"
+    Header set Access-Control-Expose-Headers "ETag"
+    Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"

@@ -1,28 +1,33 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
-  "version": "1.0",
-  "protocolVersion": "2025-06-18",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.casadelipe/resort-info",
+  "title": "Casa De Lipe Pool Villa",
+  "version": "1.0.0",
+  "description": "Villas, dining, experiences, weddings, FAQs, contact details and booking links for Casa De Lipe.",
+  "websiteUrl": "https://casadelipe.com/",
+  "icons": [
+    { "src": "https://casadelipe.com/icons/icon-192.png", "mimeType": "image/png", "sizes": ["192x192"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://casadelipe.com/mcp.php",
+      "supportedProtocolVersions": ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
+    }
+  ],
+  "protocolVersion": "2025-11-25",
   "serverInfo": {
     "name": "casadelipe",
     "title": "Casa De Lipe Pool Villa",
     "version": "1.0.0"
   },
-  "name": "casadelipe",
-  "description": "Read-only information about Casa De Lipe Pool Villa, a ten-villa resort on Koh Lipe, Thailand: villas, dining, experiences, weddings, FAQs, contact details and booking links.",
-  "websiteUrl": "https://casadelipe.com/",
   "documentationUrl": "https://casadelipe.com/llms.txt",
-  "iconUrl": "https://casadelipe.com/images/logo-casa.webp",
-  "endpoint": "https://casadelipe.com/mcp",
+  "iconUrl": "https://casadelipe.com/icons/icon-192.png",
+  "endpoint": "https://casadelipe.com/mcp.php",
   "transport": {
     "type": "streamable-http",
-    "endpoint": "https://casadelipe.com/mcp"
+    "endpoint": "https://casadelipe.com/mcp.php"
   },
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://casadelipe.com/mcp"
-    }
-  ],
   "capabilities": {
     "tools": {
       "listChanged": false
