@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { trackPageView } from '../analytics'
 import { LANG_TAG } from '../i18n/paths'
-import { absoluteUrl, alternatePaths, findPageMeta, markdownPath, pageJsonLd } from '../seo'
+import { absoluteUrl, alternatePaths, findPageMeta, markdownPath, pageJsonLd, shareImagePath } from '../seo'
 
 function upsert(selector: string, create: () => HTMLElement) {
   let el = document.head.querySelector<HTMLElement>(selector)
@@ -27,6 +27,15 @@ export function HeadManager() {
       m.setAttribute('name', 'description')
       return m
     }).setAttribute('content', meta.description)
+
+    const shared: Record<string, string> = {
+      'og:title': meta.title,
+      'og:description': meta.description,
+      'og:image': absoluteUrl(shareImagePath(meta)),
+    }
+    for (const [property, content] of Object.entries(shared)) {
+      document.head.querySelector(`meta[property="${property}"]`)?.setAttribute('content', content)
+    }
 
     const canonical = document.head.querySelector('link[rel="canonical"]')
     const alternate = document.head.querySelector('link[rel="alternate"][type="text/markdown"]')

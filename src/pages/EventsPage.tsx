@@ -20,10 +20,10 @@ export default function EventsPage() {
         <div className="wrap split">
           <div>
             <p className="eyebrow">{t('Special Events')}</p>
-            <SectionHeading className="events-heading">{t('Tailored Events And Ceremony')}</SectionHeading>
+            <SectionHeading className="events-heading">{t('Tailored Events and Ceremonies')}</SectionHeading>
             <p className="lead">
               {t(
-                'Celebrate your union at paradise on the white sand shore emphasize the ideal wedding scene. Enhance the day to remember with unforgettable indulge dining experience tailored by our team of experienced chefs as our event team takes care of every last detail to ensure perfection.',
+                'Celebrate your union in paradise, where the white sand shore sets the scene for an ideal wedding. Make the day even more memorable with an indulgent dining experience tailored by our experienced chefs, while our events team takes care of every last detail.',
               )}
             </p>
           </div>
@@ -49,7 +49,7 @@ export default function EventsPage() {
                   <p>{t(item.summary)}</p>
                   <p style={{ marginTop: 20 }}>
                     <Link className="villa-detail-btn" to={`/events/${item.slug}`}>
-                      {t('More Detail')}
+                      {t('More Details')}
                     </Link>
                   </p>
                 </div>

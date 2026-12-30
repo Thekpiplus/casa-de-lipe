@@ -18,7 +18,7 @@ export default function LocationPage() {
             <p className="lead">{t(site.address)}</p>
             <p className="lead">
               {t(
-                'Perched on the west shore of Lipe Island — queen of the Andaman Sea, north of the Malay Peninsula — Casa De Lipe is known for a unique, warm, homey beachfront living and an unparalleled escape. All villas sit on a lush hillside fronting the private beach, where tranquillity is abundant.',
+                'Perched on the west shore of Lipe Island — queen of the Andaman Sea, north of the Malay Peninsula — Casa De Lipe is known for its unique, warm and homely beachfront living and for offering an unparalleled escape. All villas sit on a lush hillside facing the private beach, surrounded by tranquillity.',
               )}
             </p>
             <p className="lead">

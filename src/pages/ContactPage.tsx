@@ -5,9 +5,33 @@ import { trackEvent } from '../analytics'
 import PageHero from '../components/PageHero'
 import { SocialLinks } from '../components/SocialLinks'
 import { experiences, faqs, site, villas, weddings } from '../data/site'
+import { addDays, isISODate, resortToday } from '../dates'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
 import type Lenis from 'lenis'
+
+const interests = [
+  { value: 'booking', label: 'Villa reservation' },
+  ...[...experiences, ...weddings].map((item) => ({ value: item.slug, label: item.name })),
+  { value: 'offer', label: 'Special offer' },
+  { value: 'sale', label: 'Villa for sale' },
+]
+
+/** Both wedding packages host up to 30 guests. */
+const weddingGroups = ['2', '3–5', '6–10', '11–20', '21–30']
+const isWedding = (interest: string) => weddings.some((w) => w.slug === interest)
+
+/** Bottom edge of the header and booking bar while they stick to the top of the screen. */
+function stickyOffset() {
+  let bottom = 0
+  for (const el of document.querySelectorAll<HTMLElement>('.header, .booking-bar')) {
+    const style = getComputedStyle(el)
+    if (style.position === 'sticky' || style.position === 'fixed') {
+      bottom = Math.max(bottom, (parseFloat(style.top) || 0) + el.offsetHeight)
+    }
+  }
+  return bottom
+}
 
 export default function ContactPage() {
   const { t, lang } = useT()
@@ -17,29 +41,70 @@ export default function ContactPage() {
   const [mailtoHref, setMailtoHref] = useState<string>(site.emailHref)
   const openedAt = useRef(Date.now())
   const trapRef = useRef<HTMLInputElement>(null)
-  const defaults = useMemo(
-    () => ({
-      checkIn: params.get('checkIn') ?? '',
-      checkOut: params.get('checkOut') ?? '',
-      guests: params.get('guests') ?? '1',
-      villa: params.get('villa') ?? '',
-      experience: params.get('experience') ?? '',
-      wedding: params.get('wedding') ?? '',
-      intent: params.get('intent') ?? 'general',
-    }),
-    [params],
-  )
+  const formRef = useRef<HTMLDivElement>(null)
+  const today = resortToday()
+  const defaults = useMemo(() => {
+    const date = (key: string) => {
+      const value = params.get(key) ?? ''
+      return isISODate(value) && value >= resortToday() ? value : ''
+    }
+    const checkIn = date('checkIn')
+    const checkOut = date('checkOut')
+    const interest =
+      [params.get('experience'), params.get('wedding'), params.get('intent')].find((value) =>
+        interests.some((item) => item.value === value),
+      ) ?? 'booking'
+    const guests = params.get('guests') ?? ''
+    const villa = params.get('villa') ?? ''
+    return {
+      checkIn,
+      checkOut: checkOut > (checkIn || resortToday()) ? checkOut : '',
+      guests: isWedding(interest)
+        ? weddingGroups.includes(guests) ? guests : weddingGroups[0]
+        : /^[1-6]$/.test(guests) ? guests : '1',
+      villa: villas.some((v) => v.slug === villa) ? villa : '',
+      interest,
+      linked: ['intent', 'experience', 'wedding', 'villa', 'checkIn'].some((key) => params.has(key)),
+    }
+  }, [params])
+  const [checkIn, setCheckIn] = useState(defaults.checkIn)
+  const [checkOut, setCheckOut] = useState(defaults.checkOut)
+  const [interest, setInterest] = useState(defaults.interest)
+  const [guests, setGuests] = useState(defaults.guests)
 
   useEffect(() => {
-    if (location.hash !== '#faq') return
-    const el = document.getElementById('faq')
-    if (!el) return
-    const lenis = (window as Window & { __lenis?: Lenis }).__lenis
-    window.setTimeout(() => {
-      if (lenis) lenis.scrollTo(el, { offset: -24 })
-      else el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (location.hash === '#faq') {
+      const el = document.getElementById('faq')
+      if (!el) return
+      const lenis = (window as Window & { __lenis?: Lenis }).__lenis
+      const id = window.setTimeout(() => {
+        if (lenis) lenis.scrollTo(el, { offset: -24 })
+        else el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 80)
+      return () => window.clearTimeout(id)
+    }
+    // Enquiry buttons elsewhere on the site lead straight to the form.
+    if (!defaults.linked) return
+    const id = window.setTimeout(() => {
+      const el = formRef.current
+      if (!el) return
+      const top = el.getBoundingClientRect().top + window.scrollY - stickyOffset() - 16
+      const lenis = (window as Window & { __lenis?: Lenis }).__lenis
+      if (lenis) lenis.scrollTo(top, { immediate: true })
+      else window.scrollTo(0, top)
     }, 80)
-  }, [location.hash])
+    return () => window.clearTimeout(id)
+  }, [location.hash, defaults.linked])
+
+  function changeCheckIn(next: string) {
+    setCheckIn(next)
+    if (checkOut && isISODate(next) && checkOut <= next) setCheckOut(addDays(next, 1))
+  }
+
+  function changeInterest(next: string) {
+    if (isWedding(next) !== isWedding(interest)) setGuests(isWedding(next) ? weddingGroups[0] : '1')
+    setInterest(next)
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -47,6 +112,10 @@ export default function ContactPage() {
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>
     data.website = trapRef.current?.value ?? ''
+    const interestId = data.interest
+    // Staff read the enquiry in English; analytics keeps the stable id.
+    data.villa = villas.find((v) => v.slug === data.villa)?.name ?? ''
+    data.interest = interests.find((item) => item.value === interestId)?.label ?? interestId
     const body = [
       `Name: ${data.name}`,
       `Email: ${data.email}`,
@@ -72,8 +141,12 @@ export default function ContactPage() {
       const json = (await res.json().catch(() => null)) as { ok?: boolean } | null
       if (!res.ok || !json?.ok) throw new Error(String(res.status))
       setStatus('sent')
-      trackEvent('generate_lead', { form: 'contact', interest: data.interest })
+      trackEvent('generate_lead', { form: 'contact', interest: interestId })
       form.reset()
+      setCheckIn(defaults.checkIn)
+      setCheckOut(defaults.checkOut)
+      setInterest(defaults.interest)
+      setGuests(defaults.guests)
     } catch {
       setStatus('error')
     }
@@ -147,7 +220,7 @@ export default function ContactPage() {
           </div>
 
           <div className="contact-main-grid">
-            <div className="contact-form-panel">
+            <div className="contact-form-panel" id="enquiry" ref={formRef}>
               <div aria-live="polite">
                 {status === 'sent' ? (
                   <p className="notice">
@@ -179,22 +252,70 @@ export default function ContactPage() {
                 />
 
                 <div className="form-row">
-                  <input name="name" required placeholder={t('Full name')} aria-label={t('Full name')} />
-                  <input name="email" type="email" required placeholder={t('Email')} aria-label={t('Email')} />
+                  <input
+                    name="name"
+                    required
+                    autoComplete="name"
+                    placeholder={t('Full name')}
+                    aria-label={t('Full name')}
+                  />
+                  <input
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder={t('Email')}
+                    aria-label={t('Email')}
+                  />
                 </div>
                 <div className="form-row">
-                  <input name="phone" placeholder={t('Telephone')} aria-label={t('Telephone')} />
-                  <select name="guests" defaultValue={defaults.guests} aria-label={t('Guests')}>
-                    {[1, 2, 3, 4, 5, 6].map((n) => (
-                      <option key={n} value={n}>
-                        {n} {n === 1 ? t('Adult') : t('Adults')}
-                      </option>
-                    ))}
+                  <input
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder={t('Telephone')}
+                    aria-label={t('Telephone')}
+                  />
+                  <select
+                    name="guests"
+                    value={guests}
+                    onChange={(e) => setGuests(e.target.value)}
+                    aria-label={t('Guests')}
+                  >
+                    {isWedding(interest)
+                      ? weddingGroups.map((group) => (
+                          <option key={group} value={group}>
+                            {t('{n} guests', { n: group })}
+                          </option>
+                        ))
+                      : [1, 2, 3, 4, 5, 6, '7+'].map((n) => (
+                          <option key={n} value={n}>
+                            {n} {n === 1 ? t('Adult') : t('Adults')}
+                          </option>
+                        ))}
                   </select>
                 </div>
                 <div className="form-row">
-                  <input name="checkIn" type="date" defaultValue={defaults.checkIn} aria-label={t('Check-in')} />
-                  <input name="checkOut" type="date" defaultValue={defaults.checkOut} aria-label={t('Check-out')} />
+                  <label className="form-field">
+                    <span>{t('Check-in')}</span>
+                    <input
+                      name="checkIn"
+                      type="date"
+                      min={today}
+                      value={checkIn}
+                      onChange={(e) => changeCheckIn(e.target.value)}
+                    />
+                  </label>
+                  <label className="form-field">
+                    <span>{t('Check-out')}</span>
+                    <input
+                      name="checkOut"
+                      type="date"
+                      min={addDays(isISODate(checkIn) && checkIn > today ? checkIn : today, 1)}
+                      value={checkOut}
+                      onChange={(e) => setCheckOut(e.target.value)}
+                    />
+                  </label>
                 </div>
                 <div className="form-row">
                   <select name="villa" defaultValue={defaults.villa} aria-label={t('Villa')}>
@@ -208,25 +329,14 @@ export default function ContactPage() {
                   <select
                     name="interest"
                     aria-label={t('Enquiry type')}
-                    defaultValue={
-                      defaults.experience ||
-                      defaults.wedding ||
-                      (defaults.intent === 'general' ? 'booking' : defaults.intent)
-                    }
+                    value={interest}
+                    onChange={(e) => changeInterest(e.target.value)}
                   >
-                    <option value="booking">{t('Villa reservation')}</option>
-                    {experiences.map((item) => (
-                      <option key={item.slug} value={item.slug}>
-                        {t(item.name)}
+                    {interests.map((item) => (
+                      <option key={item.value} value={item.value}>
+                        {t(item.label)}
                       </option>
                     ))}
-                    {weddings.map((item) => (
-                      <option key={item.slug} value={item.slug}>
-                        {t(item.name)}
-                      </option>
-                    ))}
-                    <option value="offer">{t('Special offer')}</option>
-                    <option value="sale">{t('Villa for sale')}</option>
                   </select>
                 </div>
                 <textarea

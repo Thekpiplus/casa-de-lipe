@@ -23,12 +23,12 @@ export default function SalesPage() {
             <SectionHeading>{t('Villas For Sale')}</SectionHeading>
             <p className="lead">
               {t(
-                'Perched on the sunset side of Lipe Island- queen of the Andaman Sea, north of the Malay Peninsula. Casa de Lipe is known for offering a unique, warmth and homey beachfront living and unparallel experience escape.',
+                'Perched on the sunset side of Lipe Island, the queen of the Andaman Sea north of the Malay Peninsula, Casa De Lipe is known for its unique, warm and homely beachfront living and for offering an unparalleled escape.',
               )}
             </p>
             <p className="lead">
               {t(
-                'Only 10 villa property situates on the west side of Lipe island where the picturesque sunset keeps you dreaming. All the villas are set on the lush landscape fronting the private beachwhere the tranquillity is abundantly identified.',
+                'This ten-villa property sits on the west side of Lipe Island, where picturesque sunsets keep you dreaming. All the villas are set in lush surroundings facing the private beach, where tranquillity abounds.',
               )}
             </p>
             <p className="lead">

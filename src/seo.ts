@@ -18,6 +18,8 @@ export type PageMeta = {
   lang: Lang
   title: string
   description: string
+  /** Photo shown when the page is shared; defaults to the homepage hero. */
+  image?: string
   pageType?: PageType
   breadcrumb?: { name: string; path: string }[]
   /** Extra JSON-LD nodes describing the main entity of the page */
@@ -32,6 +34,28 @@ const sameAs = [site.social.facebook, site.social.instagram, site.social.line]
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : path}`
 const absoluteImage = (src: string) => `${SITE_URL}${src.split('?')[0]}`
+
+/** Hero photos of the overview pages. Pages not listed share the homepage hero. */
+const overviewImages: Record<string, string> = {
+  '/villas': site.villasHeaderSlides[0],
+  '/dining': '/images/the-deck-2.webp',
+  '/experiences': '/images/experiences-header.webp',
+  '/events': '/images/events-header.webp',
+  '/offers': '/images/offers-header.webp',
+  '/gallery': '/images/gallery-hero.webp',
+  '/contact': '/images/contact-hero.webp',
+}
+
+export const SHARE_IMAGE = { width: 1200, height: 630 }
+
+/** Source photo for a page's link preview. */
+export const shareSource = (meta: Pick<PageMeta, 'image'>) => (meta.image ?? site.hero).split('?')[0]
+
+/** 1200x630 JPEG built by scripts/prerender.mjs, since some chat apps ignore WebP previews. */
+export function shareImagePath(meta: Pick<PageMeta, 'image'>) {
+  const name = shareSource(meta).split('/').pop()!.replace(/\.\w+$/, '')
+  return `/og/${name}.jpg`
+}
 
 function crumbs(...items: [string, string][]) {
   return [{ name: 'Home', path: '/' }, ...items.map(([name, path]) => ({ name, path }))]
@@ -112,6 +136,7 @@ function buildPages(lang: Lang): PageMeta[] {
 
   const villaPages: BasePage[] = villas.map((v) => ({
     path: `/villas/${v.slug}`,
+    image: v.image,
     title: `${v.name} | ${brand}, Koh Lipe`,
     description: v.summary,
     breadcrumb: crumbs(['Villas', '/villas'], [v.name, `/villas/${v.slug}`]),
@@ -140,6 +165,7 @@ function buildPages(lang: Lang): PageMeta[] {
 
   const diningPages: BasePage[] = diningVenues.map((d) => ({
     path: `/dining/${d.slug}`,
+    image: d.image,
     title: `${d.name} – ${d.kicker} | ${brand}`,
     description: d.summary,
     breadcrumb: crumbs(['Dining', '/dining'], [d.name, `/dining/${d.slug}`]),
@@ -163,6 +189,7 @@ function buildPages(lang: Lang): PageMeta[] {
 
   const experiencePages: BasePage[] = experiences.map((e) => ({
     path: `/experiences/${e.slug}`,
+    image: e.image,
     title: `${e.name} | Koh Lipe Experiences at ${brand}`,
     description: e.summary,
     breadcrumb: crumbs(['Experiences', '/experiences'], [e.name, `/experiences/${e.slug}`]),
@@ -182,6 +209,7 @@ function buildPages(lang: Lang): PageMeta[] {
 
   const weddingPages: BasePage[] = weddings.map((w) => ({
     path: `/events/${w.slug}`,
+    image: w.image,
     title: `${w.name} | Koh Lipe Beach Weddings at ${brand}`,
     description: w.summary,
     breadcrumb: crumbs(['Special Events', '/events'], [w.name, `/events/${w.slug}`]),
@@ -383,6 +411,7 @@ function buildPages(lang: Lang): PageMeta[] {
     return {
       ...merged,
       path: localizePath(p.path, lang),
+      image: merged.image ?? overviewImages[p.path],
       basePath: p.path,
       lang,
       title: tr(merged.title),

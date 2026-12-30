@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { resortToday } from '../dates'
 import type { Lang } from '../i18n/paths'
 import { useT } from '../i18n/useT'
 
@@ -94,7 +95,7 @@ export function DatePicker({ id, label, value, min, onChange }: DatePickerProps)
       items.push({ key: `e-${i}`, date: null, iso: '', disabled: true, selected: false, today: false })
     }
 
-    const today = startOfDay(new Date())
+    const today = resortToday()
     for (let day = 1; day <= daysInMonth; day++) {
       const date = new Date(year, month, day)
       const iso = toISO(date)
@@ -105,7 +106,7 @@ export function DatePicker({ id, label, value, min, onChange }: DatePickerProps)
         iso,
         disabled,
         selected: Boolean(selected && toISO(selected) === iso),
-        today: toISO(today) === iso,
+        today: today === iso,
       })
     }
 

@@ -10,6 +10,7 @@ import { SiteImage } from './SiteImage'
 import { SmoothScroll } from './SmoothScroll'
 import { SocialLinks } from './SocialLinks'
 import { bookingUrl, diningVenues, site, villas } from '../data/site'
+import { addDays, resortToday } from '../dates'
 import { loadLanguage } from '../i18n/dictionaries'
 import { LangFlag } from '../i18n/flags'
 import { LanguageProvider, languages, type Lang } from '../i18n/LanguageContext'
@@ -67,12 +68,6 @@ const footerLinks: [string, string][] = [
   ['/villas-for-sale', 'Villas For Sale'],
 ]
 
-function todayISO(offset = 0) {
-  const d = new Date()
-  d.setDate(d.getDate() + offset)
-  return d.toISOString().slice(0, 10)
-}
-
 export default function Layout() {
   const { pathname } = useLocation()
   return (
@@ -89,8 +84,9 @@ function SiteLayout() {
   const isMissing = findPageMeta(location.pathname).path === '/404'
   const switchTo = (code: Lang) =>
     isMissing ? localizePath('/', code) : localizePath(location.pathname, code) + location.search + location.hash
-  const [checkIn, setCheckIn] = useState(todayISO(0))
-  const [checkOut, setCheckOut] = useState(todayISO(1))
+  const today = resortToday()
+  const [checkIn, setCheckIn] = useState(today)
+  const [checkOut, setCheckOut] = useState(() => addDays(today, 1))
   const [guests, setGuests] = useState('1')
 
   useEffect(() => {
@@ -102,9 +98,11 @@ function SiteLayout() {
     const adults = Number(guests) || 1
     const rooms = Math.max(1, Math.ceil(adults / 2))
     trackEvent('booking_click', { source: 'booking_bar', adults })
+    // A tab left open overnight can hold a date that has passed.
+    const arrival = checkIn < resortToday() ? resortToday() : checkIn
     window.location.href = bookingUrl({
-      checkIn,
-      checkOut,
+      checkIn: arrival,
+      checkOut: checkOut > arrival ? checkOut : addDays(arrival, 1),
       rooms,
       adults,
       children: 0,
@@ -233,17 +231,10 @@ function SiteLayout() {
                   id="checkin"
                   label={t('Check-in')}
                   value={checkIn}
-                  min={todayISO(0)}
+                  min={today}
                   onChange={(next) => {
                     setCheckIn(next)
-                    if (checkOut <= next) {
-                      const d = new Date(`${next}T12:00:00`)
-                      d.setDate(d.getDate() + 1)
-                      const y = d.getFullYear()
-                      const m = String(d.getMonth() + 1).padStart(2, '0')
-                      const day = String(d.getDate()).padStart(2, '0')
-                      setCheckOut(`${y}-${m}-${day}`)
-                    }
+                    if (checkOut <= next) setCheckOut(addDays(next, 1))
                   }}
                 />
               </div>
@@ -261,7 +252,7 @@ function SiteLayout() {
                   id="checkout"
                   label={t('Check-out')}
                   value={checkOut}
-                  min={checkIn || todayISO(1)}
+                  min={addDays(checkIn || today, 1)}
                   onChange={setCheckOut}
                 />
               </div>

@@ -22,7 +22,7 @@ export default function ExperiencesPage() {
           <SectionHeading>{t('Wellness and the Andaman')}</SectionHeading>
           <p className="lead">
             {t(
-              'It is our absolute pleasure to introduce you to our resort wide range of carefully selected activities that allow you to immerse yourself into Lipe’s fascinating surrounding. Regardless of your interests, our selection of activities will ignite your ever-lasting memories.',
+              'It is our great pleasure to introduce our wide range of carefully selected activities, designed to immerse you in Lipe’s fascinating surroundings. Whatever your interests, you will find something here to create lasting memories.',
             )}
           </p>
           <p className="lead">

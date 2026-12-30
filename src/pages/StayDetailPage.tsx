@@ -6,7 +6,8 @@ import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
 import { bookingUrl, villas } from '../data/site'
-import { Navigate } from '../i18n/LocalLink'
+import { Link, Navigate } from '../i18n/LocalLink'
+import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
 import NotFoundPage from './NotFoundPage'
 
@@ -44,6 +45,7 @@ export default function StayDetailPage() {
   return (
     <>
       <PageHero
+        key={villa.slug}
         title={name}
         subtitle="Casa De Lipe Pool Villa"
         image={villa.image}
@@ -107,6 +109,42 @@ export default function StayDetailPage() {
               ))}
             </ul>
           </aside>
+        </div>
+      </section>
+
+      <section className="section tight related-villas">
+        <div className="wrap">
+          <div className="offers-head">
+            <p className="eyebrow">{t('Accommodation')}</p>
+            <SectionHeading align="center">{t('Other villas you may like')}</SectionHeading>
+          </div>
+          <div className="related-villas-grid">
+            {villas
+              .filter((other) => other.slug !== villa.slug)
+              .map((other) => (
+                <Link className="related-villa" to={`/villas/${other.slug}`} key={other.slug}>
+                  <div className="related-villa-media">
+                    <SiteImage src={other.image} altHint={t(other.name)} sizes="(max-width: 900px) 100vw, 380px" />
+                  </div>
+                  <div className="related-villa-copy">
+                    <h3>{keepThaiWords(t(other.name))}</h3>
+                    <ul className="villa-meta">
+                      <li>{t(other.size)}</li>
+                      <li>{t(other.guests)}</li>
+                      <li>{t(other.bed)}</li>
+                    </ul>
+                    <span className="villa-detail-btn" aria-hidden="true">
+                      {t('More Details')}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+          </div>
+          <p className="related-villas-all">
+            <Link className="text-link" to="/villas">
+              {t('View all villas')}
+            </Link>
+          </p>
         </div>
       </section>
 

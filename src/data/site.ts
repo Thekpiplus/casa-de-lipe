@@ -123,10 +123,10 @@ export const villas: Villa[] = [
       '/images/honeymoon-oceanfront-villa-with-private-pool-photo-15.webp?v=1',
     ],
     summary:
-      'Situated on the private corner of Casa De Lipe, these rooms promise the most secluded corner of the property.',
+      'Set apart in its own corner of Casa De Lipe, this villa offers the most secluded stay on the property.',
     description:
-      'Watch mesmerising sunset from the private balcony as you immerse yourself in the villa’s plunge pool. Spend a romantic evening in the private indoor dining area where our butler and chef tailor your memorable experience.',
-    amenities: ['42 SQ.M.', '2 Persons', 'Private Pool', 'Balcony', 'Sea View', 'King Bed'],
+      'Watch a mesmerising sunset from your private balcony as you relax in the villa’s plunge pool. Spend a romantic evening in the private indoor dining area, where our butler and chef create a memorable experience just for you.',
+    amenities: ['42 sqm', '2 Persons', 'Private Pool', 'Balcony', 'Sea View', 'King Bed'],
     features: [
       'Smart TV',
       'Mini Bar',
@@ -158,10 +158,10 @@ export const villas: Villa[] = [
       '/images/honeymoon-ocean-view-villa-with-private-pool-photo-3.webp?v=1',
     ],
     summary:
-      'Located near resort’s swimming pool where everyone can unwind their peaceful time.',
+      'Located near the resort’s swimming pool, a peaceful spot for everyone to unwind.',
     description:
-      'These rooms offer fantastic view across Adang Island. Enjoy the vista from your private balcony as you soak in the pool. Well appointed slide doors let you enjoy the view from your bed.',
-    amenities: ['44 sq.m.', '2 Persons', 'Private Pool', 'Balcony', 'Sea View', 'King Bed'],
+      'These villas offer fantastic views across to Adang Island. Enjoy the vista as you soak in the pool on your private balcony, or admire it from bed through the well-appointed sliding doors.',
+    amenities: ['44 sqm', '2 Persons', 'Private Pool', 'Balcony', 'Sea View', 'King Bed'],
     features: [
       'Smart TV',
       'Mini Bar',
@@ -194,10 +194,10 @@ export const villas: Villa[] = [
       '/images/villas-header-2.webp?v=2',
     ],
     summary:
-      'Deluxe Ocean View Villas With Private Pool offer vistas of private pool from spacious private balcony surrounding with the tropical lush, as well as the view of the ocean from top of the hill.',
+      'The Deluxe Ocean View Villa With Private Pool has a spacious private balcony overlooking its own pool, surrounded by lush tropical greenery, with ocean views from the top of the hill.',
     description: '',
     amenities: [
-      '42 sq.m.',
+      '42 sqm',
       '2 Persons',
       'Private Pool',
       'Balcony',
@@ -247,10 +247,10 @@ export const villas: Villa[] = [
       '/images/family-ocean-view-villa-with-private-pool-b-photo-7.webp?v=1',
     ],
     summary:
-      'Admire unhindered view from the verdant landscape and shoreline where the scene is one of absolute tranquillity from your private terrace where you submerse into your private pool.',
+      'Take a dip in the private pool on your terrace and admire unobstructed views of the lush landscape and shoreline, a scene of absolute tranquillity.',
     description: '',
     amenities: [
-      '50 sq.m.',
+      '50 sqm',
       '4 Persons',
       'Private Pool',
       'Balcony',
@@ -326,7 +326,7 @@ export const diningVenues: DiningVenue[] = [
       },
       {
         title: 'Special Romantic Dinner',
-        body: 'Indulge your culinary fantasies with the ultimate private dining experience by the Casa De Lipe team. Arrange the dinner of your dreams at the location of your choice. A romantic dinner for two can be set on the beach, on your balcony or exclusively on the deck.',
+        body: 'Indulge your culinary fantasies with the ultimate private dining experience, created by the Casa De Lipe team. Arrange the dinner of your dreams at the location of your choice: a romantic dinner for two can be set on the beach, on your balcony or privately on the deck.',
       },
     ],
   },
@@ -354,7 +354,7 @@ export const diningVenues: DiningVenue[] = [
     summary:
       'Beachfront alfresco bar for fresh juices, classic cocktails, and snacks as the sun drops into the Andaman.',
     description:
-      'Sip fresh juices and classic cocktails at this beachfront bliss of an alfresco venue. Curb the afternoon hunger with delicious snacks served right to your lounger. Relax with the sunset as a beaming backdrop, and bask in romance with a cocktail in hand while the sun dips beneath the ocean.',
+      'Sip fresh juices and classic cocktails at this blissful beachfront alfresco bar. Curb afternoon hunger with delicious snacks served right to your lounger. Relax against the glowing backdrop of the sunset and savour a romantic moment, cocktail in hand, as the sun dips below the horizon.',
     hours: [
       { label: 'Lunch', time: '11.00 AM – 2.00 PM' },
       { label: 'Dinner', time: '5.00 PM – 8.00 PM' },
@@ -383,9 +383,9 @@ export const experiences: Experience[] = [
     kicker: '60 mins',
     image: '/images/exp-kayaking.webp?v=1',
     summary:
-      'Make your own adventures! Explore the rich marine nature of Koh Lipe with our clear kayak. It is an amazing experience for you to see the corals and fishes under the ocean from the kayak!',
+      'Create your own adventure! Explore the rich marine life of Koh Lipe in one of our clear kayaks and enjoy the amazing sight of coral and fish in the water beneath you.',
     description:
-      'Make your own adventures! Explore the rich marine nature of Koh Lipe with our clear kayak. It is an amazing experience for you to see the corals and fishes under the ocean from the kayak!',
+      'Create your own adventure! Explore the rich marine life of Koh Lipe in one of our clear kayaks and enjoy the amazing sight of coral and fish in the water beneath you.',
     details: ['Duration: 60 minutes', 'Clear kayak over coral gardens', 'Best enjoyed in calm morning water'],
   },
   {
@@ -395,13 +395,13 @@ export const experiences: Experience[] = [
     kicker: 'Spa Treatment',
     image: '/images/exp-massage.webp?v=2',
     summary:
-      'Indulge in rejuvenating spa treatment at your balcony or at our spa.',
+      'Indulge in a rejuvenating spa treatment on your balcony or at our spa.',
     description:
-      'Indulge in rejuvenating spa treatment at your balcony or at our spa.',
+      'Indulge in a rejuvenating spa treatment on your balcony or at our spa.',
     details: [
       'Foot Massage: 60 mins',
       'Traditional Thai Massage: 60 mins',
-      'Traditional Thai Massage Oil: 60 mins',
+      'Traditional Thai Oil Massage: 60 mins',
       'Tension Reliever: 60 mins',
     ],
   },
@@ -418,12 +418,12 @@ export const experiences: Experience[] = [
     details: [
       'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
       'Programme Outline:',
-      '9.30 am Depart from Casa de Lipe Private Beach',
-      '3.00 pm Arrive back at Casa de Lipe',
-      'Include: Transportation, guide, water, snorkelling equipment, life jacket',
-      'Include: Lunch box',
-      '*Reservation is required at least 1 day in advance.',
-      'Trip depends on weather conditions.',
+      '9.30 am Depart from Casa De Lipe’s private beach',
+      '3.00 pm Arrive back at Casa De Lipe',
+      'Included: Transportation, guide, water, snorkelling equipment and life jacket',
+      'Included: Lunch box',
+      '*Please reserve at least 1 day in advance.',
+      'Trips depend on weather conditions.',
     ],
   },
   {
@@ -439,12 +439,12 @@ export const experiences: Experience[] = [
     details: [
       'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
       'Programme Outline:',
-      '9.30 am Depart from Casa de Lipe Private Beach',
-      '3.00 pm Arrive back at Casa de Lipe',
-      'Include: Transportation, guide, water, snorkelling equipment, life jacket',
-      'Include: Lunch box',
-      '*Reservation is required at least 1 day in advance.',
-      'Trip depends on weather conditions.',
+      '9.30 am Depart from Casa De Lipe’s private beach',
+      '3.00 pm Arrive back at Casa De Lipe',
+      'Included: Transportation, guide, water, snorkelling equipment and life jacket',
+      'Included: Lunch box',
+      '*Please reserve at least 1 day in advance.',
+      'Trips depend on weather conditions.',
     ],
   },
   {
@@ -454,14 +454,14 @@ export const experiences: Experience[] = [
     kicker: '2 hours',
     image: '/images/exp-sunset-catamaran.webp?v=1',
     summary:
-      'Enjoy an exciting and relaxing day out at sea on a luxury catamaran. Discover the beautiful sunset in the middle of the Andaman ocean.',
+      'Enjoy an exciting yet relaxing outing at sea aboard a luxury catamaran, and watch a beautiful sunset in the middle of the Andaman Sea.',
     description:
-      'Enjoy an exciting and relaxing day out at sea on a luxury catamaran. Discover the beautiful sunset in the middle of the Andaman ocean.',
+      'Enjoy an exciting yet relaxing outing at sea aboard a luxury catamaran, and watch a beautiful sunset in the middle of the Andaman Sea.',
     details: [
       'Duration: Approximately 2 hours, depending on the tides and weather conditions',
-      'Include: Snack and transfer from the resort',
-      '*Reservation is required at least 1 day in advance.',
-      'Trip depends on weather conditions.',
+      'Included: Snacks and transfer from the resort',
+      '*Please reserve at least 1 day in advance.',
+      'Trips depend on weather conditions.',
     ],
   },
 ]
@@ -482,7 +482,7 @@ export const weddings: Wedding[] = [
     slug: 'romantic-western-wedding',
     name: 'Romantic Western Wedding Package',
     image: '/images/wedding-western.webp?v=1',
-    capacity: 'Maximum of 30 guests (inclusive of service charge and applicable tax)',
+    capacity: 'Up to 30 guests · Package price includes service charge and applicable tax',
     summary:
       'Say “I do” on the white sand of Koh Lipe, with a beachfront canopy, floral aisle, and a celebrant by the Andaman.',
     description:
@@ -507,11 +507,11 @@ export const weddings: Wedding[] = [
     slug: 'thai-serenity-wedding',
     name: 'Thai Serenity Wedding Experience',
     image: '/images/wedding-thai.webp?v=1',
-    capacity: 'Maximum of 30 guests (inclusive of service charge and applicable tax)',
+    capacity: 'Up to 30 guests · Package price includes service charge and applicable tax',
     summary:
       'A traditional Thai ceremony on Koh Lipe — monk blessing, Khan Mak procession, and Rod-Nam-Sang water blessing.',
     description:
-      'Discover the essence of Thai wedding traditions in Koh Lipe. A traditional Thai wedding comprises two distinct but equally important parts: the legal and ceremonial aspects. While legal formalities are handled separately, the heart of the ceremony lies in the sacred union witnessed by loved ones.',
+      'Discover the essence of Thai wedding traditions on Koh Lipe. A traditional Thai wedding comprises two distinct but equally important parts: the legal and ceremonial aspects. While legal formalities are handled separately, the heart of the ceremony lies in the sacred union witnessed by loved ones.',
     highlights: [
       'Seating for up to 30 guests',
       'Dedicated wedding planner',
@@ -522,7 +522,7 @@ export const weddings: Wedding[] = [
       'Monk Blessing Ceremony',
       'Khan Mak (engagement tray) procession',
       'Rod-Nam-Sang water blessing with a conch shell',
-      'Buddhist altar with amenities',
+      'Buddhist altar with offerings',
       'Elegant fabric and floral designs at the ceremony station',
       'Water blessing altar adorned with flowers',
       'Wedding garlands for the bride and groom',
@@ -542,7 +542,7 @@ export const faqs = [
   },
   {
     q: 'How many villas are there?',
-    a: 'The property offers an exclusive 10-villa experience only — honeymoon oceanfront, honeymoon ocean view, deluxe ocean view, and family ocean view villas, each with a private pool, balcony, and sea view.',
+    a: 'There are just 10 villas: Honeymoon Oceanfront, Honeymoon Ocean View, Deluxe Ocean View and Family Ocean View, each with a private pool, balcony and sea view.',
   },
   {
     q: 'Is there a private beach?',
@@ -672,14 +672,14 @@ export const homeHighlights = [
   },
   {
     title: 'Walking Street',
-    text: '10 mins walk. Island centre.',
+    text: 'A 10-minute walk to the island centre.',
     image: '/images/highlight-walking-street.webp?v=1',
     to: '/gallery?category=walking-street',
     focus: 'focus-highlight-walking',
   },
   {
     title: 'North Point Beach',
-    text: '35 mins walk. From Hotel.',
+    text: 'A 35-minute walk from the hotel.',
     image: '/images/highlight-private-beach.webp?v=1',
     to: '/gallery?category=around-koh-lipe',
     focus: 'focus-highlight-beach',

@@ -47,6 +47,13 @@ RewriteRule ^(.+)$ $1.html [L]
 
 # Bare rel tokens: LiteSpeed keeps the backslashes of escaped quotes. `set` avoids duplicates on rewritten URLs.
 <IfModule mod_headers.c>
+  # HSTS leaves out includeSubDomains so subdomains without HTTPS keep working.
+  Header set Strict-Transport-Security "max-age=31536000"
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
   <FilesMatch "\.(html|md)$">
     Header append Vary Accept
     Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap"
@@ -73,7 +80,7 @@ RewriteRule ^(.+)$ $1.html [L]
   <If "%{REQUEST_URI} =~ m#^/assets/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
-  <ElseIf "%{REQUEST_URI} =~ m#^/(images|_img|videos|fonts|icons)/|^/favicon\.(ico|svg)$#">
+  <ElseIf "%{REQUEST_URI} =~ m#^/(images|_img|og|videos|fonts|icons)/|^/favicon\.(ico|svg)$#">
     Header set Cache-Control "public, max-age=604800"
   </ElseIf>
 </IfModule>

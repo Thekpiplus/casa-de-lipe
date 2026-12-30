@@ -28,7 +28,7 @@ export default function StaysPage() {
           <SectionHeading>{t('Private Pool Villas for Couples & Families')}</SectionHeading>
           <p className="lead">
             {t(
-              'Soak up the picturesque view of Adang Island from a stylish modern pool villa. Unwind in comfort with the most beautiful sunset spot of Koh Lipe at the end of a day spent exploring local sites. Casa De Lipe offers an exclusive ten-villa experience only.',
+              'Soak up the picturesque view of Adang Island from a stylish, modern pool villa. After a day of exploring local sights, unwind in comfort at the most beautiful sunset spot on Koh Lipe. With only ten villas, Casa De Lipe offers a truly exclusive stay.',
             )}
           </p>
         </div>
@@ -80,7 +80,7 @@ export default function StaysPage() {
                     </li>
                   </ul>
                   <Link className="villa-detail-btn" to={`/villas/${villa.slug}`}>
-                    {t('More Detail')}
+                    {t('More Details')}
                     <svg
                       className="book-now-icon"
                       viewBox="0 0 24 24"

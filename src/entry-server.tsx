@@ -13,7 +13,17 @@ registerDictionary('zh', chinese)
 
 export const pages = allPages()
 
-export { absoluteUrl, findPageMeta, markdownPath, notFoundMeta, pageJsonLd, SITE_URL } from './seo'
+export {
+  absoluteUrl,
+  findPageMeta,
+  markdownPath,
+  notFoundMeta,
+  pageJsonLd,
+  SHARE_IMAGE,
+  shareImagePath,
+  shareSource,
+  SITE_URL,
+} from './seo'
 export { LANG_TAG, OG_LOCALE } from './i18n/paths'
 export { missingTranslations } from './i18n/translate'
 

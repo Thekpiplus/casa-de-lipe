@@ -715,6 +715,11 @@ diningGal.forEach((t, i) => {
 })
 
 const out = path.resolve('src/i18n/imageAlts.json')
+// The catalog has since been corrected by hand; rerunning this would undo those fixes.
+if (fs.existsSync(out)) {
+  console.error(`${out} already exists. Edit that file directly.`)
+  process.exit(1)
+}
 fs.mkdirSync(path.dirname(out), { recursive: true })
 fs.writeFileSync(out, JSON.stringify(catalog, null, 2) + '\n')
 console.log('wrote', Object.keys(catalog).length, 'alts to', out)

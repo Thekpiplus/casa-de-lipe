@@ -23,12 +23,12 @@ export default function AboutPage() {
             <SectionHeading>{t('A tropical beach paradise with contemporary, cosy architecture')}</SectionHeading>
             <p className="lead">
               {t(
-                'Casa De Lipe edges on the sunset side of Lipe Island, 80 kilometres west of Satun Province. The island is known as the Maldives of Thailand for its crystal-clear Andaman waters. Lipe sits under the provision of Tarutao National Park — Thailand’s first national marine park.',
+                'Casa De Lipe sits on the sunset side of Lipe Island, 80 kilometres west of Satun Province. The island is known as the Maldives of Thailand for its crystal-clear Andaman waters and lies within Tarutao National Park, Thailand’s first national marine park.',
               )}
             </p>
             <p className="lead">
               {t(
-                'The property offers an exclusive ten-villa experience only. Breathe in the fresh air and dive into tranquil Lipe water — one of the most beautiful coastlines of Thailand. Traverse the private beach of Casa De Lipe and take a plunge in the unending ocean, greeted by the sea life of Tarutao.',
+                'With only ten villas, the resort offers a truly exclusive stay. Breathe in the fresh air and dive into the tranquil waters of Lipe, home to one of Thailand’s most beautiful coastlines. Stroll along Casa De Lipe’s private beach and take a plunge in the open sea, greeted by the marine life of Tarutao.',
               )}
             </p>
           </div>

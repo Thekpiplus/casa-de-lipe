@@ -5,6 +5,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import sharp from 'sharp'
 import TurndownService from 'turndown'
 
 const root = process.cwd()
@@ -24,6 +25,9 @@ const {
   LANG_TAG,
   OG_LOCALE,
   missingTranslations,
+  SHARE_IMAGE,
+  shareImagePath,
+  shareSource,
 } = server
 
 const template = readFileSync(path.join(dist, 'index.html'), 'utf8')
@@ -51,7 +55,7 @@ const GSC_TOKEN = process.env.VITE_GSC_VERIFICATION?.trim() ?? ''
 
 function headTags(meta, { missing = false } = {}) {
   const url = absoluteUrl(meta.path)
-  const ogImage = `${SITE_URL}/images/hero-aerial.webp`
+  const ogImage = absoluteUrl(shareImagePath(meta))
   const tags = [
     `<meta name="description" content="${escAttr(meta.description)}" />`,
     missing
@@ -73,6 +77,9 @@ function headTags(meta, { missing = false } = {}) {
     `<meta property="og:description" content="${escAttr(meta.description)}" />`,
     missing ? '' : `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${ogImage}" />`,
+    '<meta property="og:image:type" content="image/jpeg" />',
+    `<meta property="og:image:width" content="${SHARE_IMAGE.width}" />`,
+    `<meta property="og:image:height" content="${SHARE_IMAGE.height}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     GSC_TOKEN && meta.path === '/' ? `<meta name="google-site-verification" content="${escAttr(GSC_TOKEN)}" />` : '',
     `<script type="application/ld+json">${jsonForScript(pageJsonLd(meta))}</script>`,
@@ -153,6 +160,10 @@ turndown.addRule('tourVideo', {
     const src = (node.getAttribute('src') || '').split('?')[0]
     return src ? `\n\n[${node.getAttribute('aria-label') || 'Video'}](${SITE_URL}${src})\n\n` : ''
   },
+})
+turndown.addRule('relatedVillaButton', {
+  filter: (node) => hasClass(node, 'villa-detail-btn') && Boolean(node.closest('.related-villa')),
+  replacement: () => '',
 })
 turndown.addRule('slideCaption', {
   filter: (node) => hasClass(node, 'page-hero-title-swap'),
@@ -237,6 +248,21 @@ function scanUntranslated(meta, body) {
       if (!untranslated.has(key)) untranslated.set(key, meta.path)
     }
   }
+}
+
+mkdirSync(path.join(dist, 'og'), { recursive: true })
+const shareImages = new Map([...pages, notFoundMeta].map((meta) => [shareImagePath(meta), shareSource(meta)]))
+/** Keep the subject in frame where the automatic crop cuts it off. */
+const shareCrop = { '/og/exp-island-tour-join.jpg': 'top', '/og/the-red-bar.jpg': 'top' }
+for (const [target, source] of shareImages) {
+  await sharp(path.join(dist, source))
+    .resize(SHARE_IMAGE.width, SHARE_IMAGE.height, {
+      fit: 'cover',
+      position: shareCrop[target] ?? sharp.strategy.attention,
+    })
+    .flatten({ background: '#ffffff' })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(path.join(dist, target))
 }
 
 for (const meta of pages) {

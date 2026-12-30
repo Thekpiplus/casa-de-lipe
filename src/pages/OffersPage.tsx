@@ -22,7 +22,7 @@ export default function OffersPage() {
             <SectionHeading>{t('Book direct for seasonal offers')}</SectionHeading>
             <p className="lead">
               {t(
-                'Website-only packages are released throughout the year from long-stay villa rates to romantic dinners on the Oceanfront Deck. Contact our hosts for the latest availability and to tailor a stay around island tours, spa hours, and sunset catamarans.',
+                'Website-only packages are released throughout the year, from long-stay villa rates to romantic dinners on the Oceanfront Deck. Contact our hosts for the latest availability and to tailor your stay around island tours, spa treatments and sunset catamaran cruises.',
               )}
             </p>
             <p className="lead">
