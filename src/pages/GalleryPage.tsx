@@ -4,7 +4,7 @@ import { SiteImage } from '../components/SiteImage'
 import { gallery, type GalleryItem } from '../data/site'
 import { useT } from '../i18n/useT'
 
-const tabs = ['Overview', 'Resort', 'Villas', 'Dining'] as const
+const tabs = ['Overview', 'Resort', 'Villas', 'Dining', 'Walking Street', 'Around Koh Lipe'] as const
 
 export default function GalleryPage() {
   const { t } = useT()

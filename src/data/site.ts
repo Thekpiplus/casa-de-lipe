@@ -587,25 +587,39 @@ export const gallery: GalleryItem[] = [
     src: `/images/gallery-overview-${file}?v=1`,
     category: 'Overview',
   })),
-  ...Array.from({ length: 45 }, (_, i) => {
+  ...Array.from({ length: 50 }, (_, i) => {
     const n = String(i + 1).padStart(2, '0')
     return {
       src: `/images/gallery-resort-${n}.webp?v=1`,
       category: 'Resort',
     }
   }),
-  ...Array.from({ length: 29 }, (_, i) => {
+  ...Array.from({ length: 30 }, (_, i) => {
     const n = String(i + 1).padStart(2, '0')
     return {
       src: `/images/gallery-villas-${n}.webp?v=1`,
       category: 'Villas',
     }
   }),
-  ...Array.from({ length: 25 }, (_, i) => {
+  ...Array.from({ length: 26 }, (_, i) => {
     const n = String(i + 1).padStart(2, '0')
     return {
       src: `/images/gallery-dining-${n}.webp?v=1`,
       category: 'Dining',
+    }
+  }),
+  ...Array.from({ length: 6 }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0')
+    return {
+      src: `/images/gallery-walking-street-${n}.webp?v=1`,
+      category: 'Walking Street',
+    }
+  }),
+  ...Array.from({ length: 12 }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0')
+    return {
+      src: `/images/gallery-island-${n}.webp?v=1`,
+      category: 'Around Koh Lipe',
     }
   }),
 ]

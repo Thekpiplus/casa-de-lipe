@@ -487,6 +487,7 @@ export const translations: Record<string, Entry> = {
   'The Casa De Lipe Gallery': { th: 'แกลเลอรี Casa De Lipe', zh: 'Casa De Lipe 图库' },
   Overview: { th: 'ภาพรวม', zh: '全景' },
   Resort: { th: 'รีสอร์ต', zh: '度假村' },
+  'Around Koh Lipe': { th: 'รอบเกาะหลีเป๊ะ', zh: '丽贝岛周边' },
   'Welcome to our Casa': { th: 'ยินดีต้อนรับสู่ Casa ของเรา', zh: '欢迎来到我们的 Casa' },
   'A tropical beach paradise with contemporary, cosy architecture': {
     th: 'สวรรค์ริมหาดเขตร้อนกับสถาปัตยกรรมร่วมสมัยที่อบอุ่น',

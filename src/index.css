@@ -3597,6 +3597,20 @@ html:lang(zh-Hans) .not-found-actions > * {
   border-color: var(--ink);
 }
 
+/* Keep the sticky tab bar to two rows on phones. */
+@media (max-width: 640px) {
+  .gallery-tabs {
+    gap: 8px 6px;
+    padding: 10px 0 12px;
+  }
+
+  .gallery-tabs button {
+    padding: 8px 11px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+}
+
 .gallery-sections {
   display: grid;
   gap: 72px;
