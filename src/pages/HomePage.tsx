@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ExperienceCarousel } from '../components/ExperienceCarousel'
 import { OfferCarousel } from '../components/OfferCarousel'
 import { ParallaxVideo } from '../components/ParallaxVideo'
+import { ResortTour } from '../components/ResortTour'
 import { SectionHeading } from '../components/SectionHeading'
 import { HERO_IMAGE_SIZES, SiteImage } from '../components/SiteImage'
 import { WaveLine } from '../components/WaveLine'
@@ -147,6 +148,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ResortTour />
 
       <section className="section offers-section">
         <div className="wrap">

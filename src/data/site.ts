@@ -32,6 +32,14 @@ export const site = {
   ],
   /** Drop an MP4 at public/videos/casa-de-lipe-hero.mp4 (or set a remote URL). */
   heroVideo: '',
+  /** Portrait (9:16) resort tour shown on the homepage; loads only when a visitor presses play. */
+  tourVideo: '/videos/casa-de-lipe-tour.mp4?v=1',
+  tourPoster: '/images/resort-tour-poster.webp?v=1',
+  /** The narration is in Thai, so only the other languages carry subtitles. */
+  tourSubtitles: {
+    en: '/videos/casa-de-lipe-tour.en.vtt?v=1',
+    zh: '/videos/casa-de-lipe-tour.zh.vtt?v=1',
+  } as Record<string, string | undefined>,
   story: '/images/story.webp?v=1',
   staff: '/images/staff.webp?v=1',
   booking: {

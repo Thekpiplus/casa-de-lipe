@@ -4,12 +4,13 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
 AddType text/markdown .md
+AddType text/vtt .vtt
 AddType text/plain .txt
 AddType application/json .json
 AddType application/xml .xml
 AddType application/manifest+json .webmanifest
 AddType image/x-icon .ico
-AddCharset utf-8 .md .txt .json .xml .html
+AddCharset utf-8 .md .vtt .txt .json .xml .html
 
 RewriteEngine On
 RewriteBase /

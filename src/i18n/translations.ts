@@ -168,6 +168,28 @@ export const translations: Record<string, Entry> = {
     zh: '十栋别墅、私人泳池，以及恰到好处、随叫随到的服务。下个季节我们还会再来。',
   },
   'Direct Guest': { th: 'ผู้เข้าพักที่จองตรง', zh: '直订住客' },
+  'Resort Tour': { th: 'วิดีโอแนะนำรีสอร์ต', zh: '度假村导览' },
+  'A Day at Casa De Lipe': { th: 'หนึ่งวันที่ Casa De Lipe', zh: 'Casa De Lipe 的一天' },
+  'Take a short walk through our resort, from the private beach and pool villas to dinner by the sea as the sun goes down.':
+    {
+      th: 'ชวนคุณเดินชมรีสอร์ตของเรา ตั้งแต่หาดส่วนตัวและพูลวิลล่า ไปจนถึงมื้อค่ำริมทะเลยามพระอาทิตย์ตก',
+      zh: '跟随镜头漫步度假村，从私人海滩、泳池别墅，一路到日落时分的海边晚餐。',
+    },
+  'Casa De Lipe resort tour video': { th: 'วิดีโอแนะนำรีสอร์ต Casa De Lipe', zh: 'Casa De Lipe 度假村导览视频' },
+  'Play the Casa De Lipe resort tour video': {
+    th: 'เล่นวิดีโอแนะนำรีสอร์ต Casa De Lipe',
+    zh: '播放 Casa De Lipe 度假村导览视频',
+  },
+  'The video could not load. Tap to try again.': {
+    th: 'โหลดวิดีโอไม่สำเร็จ แตะเพื่อลองอีกครั้ง',
+    zh: '视频加载失败，请点击重试。',
+  },
+  'Video chapters': { th: 'ช่วงต่างๆ ในวิดีโอ', zh: '视频章节' },
+  'The resort and private beach': { th: 'รีสอร์ตและหาดส่วนตัว', zh: '度假村与私人海滩' },
+  'Pool villas and sea views': { th: 'พูลวิลล่าและวิวทะเล', zh: '泳池别墅与海景' },
+  'Seaside dining and sunset': { th: 'มื้ออาหารริมทะเลและพระอาทิตย์ตก', zh: '海边美食与日落' },
+  'Snorkelling and clear kayaks': { th: 'ดำน้ำตื้นและคายัคใส', zh: '浮潜与透明皮划艇' },
+  'View all villas': { th: 'ดูวิลล่าทั้งหมด', zh: '查看所有别墅' },
   'Accommodation slides': { th: 'สไลด์ห้องพัก', zh: '住宿轮播' },
   'Show villas starting at {n}': { th: 'แสดงวิลล่าเริ่มจากหลังที่ {n}', zh: '从第 {n} 栋别墅开始显示' },
   'Explore More': { th: 'ดูเพิ่มเติม', zh: '了解更多' },

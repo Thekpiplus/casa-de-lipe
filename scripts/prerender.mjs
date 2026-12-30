@@ -91,6 +91,10 @@ function buildHtml(meta, body, opts) {
 
 const turndown = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced' })
 turndown.remove(['script', 'style', 'svg', 'button', 'iframe', 'form', 'video', 'noscript'])
+turndown.addRule('tourChapters', {
+  filter: (node) => node.nodeName === 'BUTTON' && Boolean(node.closest('.tour-chapters')),
+  replacement: (_content, node) => Array.from(node.children, (child) => child.textContent.trim()).join(' '),
+})
 turndown.addRule('absoluteLinks', {
   filter: (node) => node.nodeName === 'A' && node.getAttribute('href'),
   replacement: (content, node) => {

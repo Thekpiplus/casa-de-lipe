@@ -1723,6 +1723,221 @@ h1.page-hero-kicker {
   margin-bottom: 12px;
 }
 
+/* Resort tour video (portrait 9:16) */
+.tour-section {
+  background: var(--sand);
+}
+
+.tour-layout {
+  --tour-w: clamp(280px, calc((100svh - var(--header) - var(--bar-h) - 64px) * 9 / 16), 360px);
+  display: grid;
+  grid-template-columns: var(--tour-w) minmax(0, 460px);
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    'player .'
+    'player head'
+    'player body'
+    'player .';
+  justify-content: center;
+  column-gap: clamp(40px, 7vw, 96px);
+}
+
+.tour-head {
+  grid-area: head;
+}
+
+.tour-body {
+  grid-area: body;
+}
+
+.tour-player {
+  grid-area: player;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: var(--dark);
+  box-shadow: 0 24px 60px rgba(37, 37, 37, 0.18);
+}
+
+.tour-player video,
+.tour-cover,
+.tour-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tour-player video {
+  object-fit: contain;
+}
+
+.tour-cover {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--white);
+}
+
+.tour-cover img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.tour-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(17, 17, 17, 0.45));
+}
+
+.tour-cover:hover img {
+  transform: scale(1.03);
+}
+
+.tour-play {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--coral);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.tour-play svg {
+  width: 30px;
+  height: 30px;
+  margin-left: 3px;
+}
+
+.tour-cover:hover .tour-play,
+.tour-cover:focus-visible .tour-play {
+  background: var(--coral);
+  color: var(--white);
+  transform: scale(1.06);
+}
+
+.tour-cover:focus-visible {
+  outline: 3px solid var(--ocean);
+  outline-offset: -3px;
+}
+
+.tour-duration {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 1;
+  max-width: calc(100% - 32px);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.tour-chapters {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(37, 37, 37, 0.14);
+}
+
+.tour-chapters li {
+  border-bottom: 1px solid rgba(37, 37, 37, 0.14);
+}
+
+.tour-chapters button {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  width: 100%;
+  padding: 13px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.tour-chapters button:hover,
+.tour-chapters button.is-active {
+  color: var(--ocean);
+}
+
+.tour-chapters button.is-active {
+  font-weight: 600;
+}
+
+.tour-time {
+  flex: 0 0 36px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tour-chapters button.is-active .tour-time {
+  color: var(--coral);
+}
+
+.tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 32px;
+}
+
+@media (max-width: 760px) {
+  .tour-layout {
+    grid-template-columns: minmax(0, 460px);
+    grid-template-rows: auto;
+    grid-template-areas: 'head' 'player' 'body';
+  }
+
+  .tour-head {
+    text-align: center;
+  }
+
+  .tour-head .section-heading,
+  .tour-head .section-heading-wave-row {
+    align-items: center;
+  }
+
+  .tour-head .lead {
+    margin-inline: auto;
+  }
+
+  .tour-player {
+    width: min(100%, max(260px, calc((100svh - var(--header) - 80px) * 9 / 16)), 360px);
+    margin: 32px auto 0;
+  }
+
+  .tour-actions {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-cover img,
+  .tour-play {
+    transition: none;
+  }
+
+  .tour-cover:hover img,
+  .tour-cover:hover .tour-play {
+    transform: none;
+  }
+}
+
 /* Rooms / offer-style listing */
 .text-link {
   font-size: 13px;
