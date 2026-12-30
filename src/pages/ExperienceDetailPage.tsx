@@ -20,7 +20,9 @@ export default function ExperienceDetailPage() {
           <div>
             <SectionHeading>{t(item.name)}</SectionHeading>
             <p className="lead">{t(item.summary)}</p>
-            <p className="lead">{t(item.description)}</p>
+            {item.description && item.description !== item.summary ? (
+              <p className="lead">{t(item.description)}</p>
+            ) : null}
             {item.details ? (
               <ul className="lead" style={{ paddingLeft: 18 }}>
                 {item.details.map((line) => (

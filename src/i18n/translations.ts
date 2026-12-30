@@ -101,6 +101,9 @@ export const translations: Record<string, Entry> = {
   'Header slides': { th: 'ภาพสไลด์ส่วนหัว', zh: '页眉轮播图' },
   'Go to slide {n}': { th: 'ไปที่ภาพที่ {n}', zh: '切换到第 {n} 张' },
   'Open photo {n}': { th: 'เปิดภาพที่ {n}', zh: '打开第 {n} 张照片' },
+  'Previous photo': { th: 'ภาพก่อนหน้า', zh: '上一张照片' },
+  'Next photo': { th: 'ภาพถัดไป', zh: '下一张照片' },
+  'Photo viewer': { th: 'หน้าต่างดูภาพ', zh: '照片查看器' },
 
   // Home
   'The Ultimate Sunset Pool Villa Residence on Koh Lipe': {
@@ -117,9 +120,9 @@ export const translations: Record<string, Entry> = {
     zh: '从住所步出即是 Casa De Lipe 西海岸的私人海滩。无需穿越马路，门外便是细沙、大海与岛上最负盛名的日落。',
   },
   'Ten Pool Villas Only': { th: 'เพียง 10 พูลวิลล่าเท่านั้น', zh: '仅十栋泳池别墅' },
-  'Choose from a collection of oceanfront, deluxe, superior, and family pool villas designed for couples and families seeking comfort, privacy, and style.': {
-    th: 'เลือกพักได้ทั้งวิลล่าริมทะเล ดีลักซ์ ซูพีเรียร์ และวิลล่าครอบครัวพร้อมสระส่วนตัว ออกแบบมาสำหรับคู่รักและครอบครัวที่มองหาความสะดวกสบาย ความเป็นส่วนตัว และความมีสไตล์',
-    zh: '海滨、豪华、高级及家庭泳池别墅任您选择，专为追求舒适、私密与格调的情侣和家庭而设计。',
+  'Choose from a collection of honeymoon, deluxe, and family pool villas designed for couples and families seeking comfort, privacy, and style.': {
+    th: 'เลือกพักได้ทั้งวิลล่าฮันนีมูน ดีลักซ์ และวิลล่าครอบครัวพร้อมสระส่วนตัว ออกแบบมาสำหรับคู่รักและครอบครัวที่มองหาความสะดวกสบาย ความเป็นส่วนตัว และความมีสไตล์',
+    zh: '蜜月、豪华及家庭泳池别墅任您选择，专为追求舒适、私密与格调的情侣和家庭而设计。',
   },
   'Heart of Tarutao': { th: 'หัวใจของตะรุเตา', zh: '塔鲁陶的中心' },
   'Koh Lipe, the Maldives of Thailand, sits inside Tarutao National Park. Crystal Andaman water, island tours, and Walking Street are all within easy reach.': {
@@ -244,10 +247,6 @@ export const translations: Record<string, Entry> = {
     th: 'วิลล่าประเภทนี้มองเห็นวิวเกาะอาดังได้อย่างสวยงาม ชมทิวทัศน์จากระเบียงส่วนตัวขณะแช่ตัวในสระ ประตูบานเลื่อนที่ออกแบบมาอย่างดีทำให้คุณชมวิวได้แม้นอนอยู่บนเตียง',
     zh: '这类别墅可远眺阿当岛的绝美景色。在泳池中浸泡的同时，从私人阳台尽览美景；精心设计的推拉门让您躺在床上也能欣赏风景。',
   },
-  'These rooms offer fantastic view across Adang Island. Enjoy the vista from your private balcony as you soak in the pool. Well appointed slide doors let you enjoy the view from your bed. These spacious rooms are perfect for 2 adults.': {
-    th: 'มองเห็นวิวเกาะอาดังได้อย่างสวยงาม ชมทิวทัศน์จากระเบียงส่วนตัวขณะแช่ตัวในสระ ประตูบานเลื่อนที่ออกแบบมาอย่างดีทำให้คุณชมวิวได้แม้นอนอยู่บนเตียง ห้องกว้างขวางเหมาะสำหรับผู้ใหญ่ 2 ท่าน',
-    zh: '可远眺阿当岛的绝美景色。在泳池中浸泡的同时，从私人阳台尽览美景；精心设计的推拉门让您躺在床上也能欣赏风景。宽敞的空间非常适合两位成人。',
-  },
   'Deluxe Ocean View Villas With Private Pool offer vistas of private pool from spacious private balcony surrounding with the tropical lush, as well as the view of the ocean from top of the hill.': {
     th: 'วิลล่าดีลักซ์วิวทะเลพร้อมสระส่วนตัว มองเห็นสระส่วนตัวจากระเบียงกว้างที่รายล้อมด้วยพรรณไม้เขตร้อนอันเขียวขจี พร้อมวิวทะเลจากบนเนินเขา',
     zh: '豪华海景私人泳池别墅拥有宽敞的私人阳台，四周热带植物葱郁，可俯瞰私人泳池，并从山顶远眺大海。',
@@ -279,7 +278,7 @@ export const translations: Record<string, Entry> = {
   'Individually Controlled A/C': { th: 'เครื่องปรับอากาศปรับได้ในห้อง', zh: '独立控制空调' },
   'Pool Villa': { th: 'พูลวิลล่า', zh: '泳池别墅' },
   'Family Villa': { th: 'วิลล่าครอบครัว', zh: '家庭别墅' },
-  'Rooms, Suites & Private Pool Villas': { th: 'ห้องพัก สวีท และพูลวิลล่าส่วนตัว', zh: '客房、套房与私人泳池别墅' },
+  'Private Pool Villas for Couples & Families': { th: 'พูลวิลล่าส่วนตัวสำหรับคู่รักและครอบครัว', zh: '为情侣与家庭打造的私人泳池别墅' },
   'Soak up the picturesque view of Adang Island from a stylish modern pool villa. Unwind in comfort with the most beautiful sunset spot of Koh Lipe at the end of a day spent exploring local sites. Casa De Lipe offers an exclusive ten-villa experience only.': {
     th: 'ดื่มด่ำกับวิวเกาะอาดังอันงดงามจากพูลวิลล่าสไตล์โมเดิร์น พักผ่อนอย่างสบายในจุดชมพระอาทิตย์ตกที่สวยที่สุดของเกาะหลีเป๊ะหลังจากออกไปเที่ยวมาทั้งวัน Casa De Lipe มีเพียง 10 วิลล่าเท่านั้น',
     zh: '在时尚现代的泳池别墅中，尽享阿当岛如画美景。白天探索岛上风光之后，在丽贝岛最美的日落观景点舒适放松。Casa De Lipe 仅有十栋别墅，尊享私密体验。',
@@ -304,15 +303,22 @@ export const translations: Record<string, Entry> = {
   Dinner: { th: 'อาหารค่ำ', zh: '晚餐' },
   '7.00 AM – 10.30 AM': { th: '07.00 – 10.30 น.', zh: '上午 7:00 – 10:30' },
   '11.00 AM – 2.00 PM': { th: '11.00 – 14.00 น.', zh: '上午 11:00 – 下午 2:00' },
-  '5.00 PM – 8 PM': { th: '17.00 – 20.00 น.', zh: '下午 5:00 – 晚上 8:00' },
   '5.00 PM – 8.00 PM': { th: '17.00 – 20.00 น.', zh: '下午 5:00 – 晚上 8:00' },
+  'Open-air dining beside the pool, serving breakfast, lunch and dinner with views of the west shore of Koh Lipe.': {
+    th: 'ห้องอาหารกลางแจ้งริมสระว่ายน้ำ เสิร์ฟอาหารเช้า กลางวัน และค่ำ พร้อมวิวชายฝั่งตะวันตกของเกาะหลีเป๊ะ',
+    zh: '泳池畔的露天餐厅，供应早餐、午餐和晚餐，可眺望丽贝岛西岸。',
+  },
+  'Start the day with breakfast on the terrace, then come back for Thai favourites and international dishes at lunch or dinner. Take a table by the pool and enjoy an unhurried meal in the sea breeze.': {
+    th: 'เริ่มต้นวันใหม่ด้วยอาหารเช้าบนระเบียง แล้วกลับมาลิ้มรสอาหารไทยจานโปรดและอาหารนานาชาติในมื้อกลางวันหรือมื้อค่ำ เลือกโต๊ะริมสระและเพลิดเพลินกับมื้ออาหารแบบสบายๆ ท่ามกลางสายลมทะเล',
+    zh: '在露台上用一顿早餐开启新的一天，午餐或晚餐再回来品尝经典泰式菜肴和国际美食。选一张池畔餐桌，迎着海风悠闲用餐。',
+  },
   'Honeymoon Oceanfront Villa Deck': { th: 'ดาดฟ้าวิลล่าฮันนีมูนริมทะเล', zh: '蜜月海滨别墅观景台' },
-  'Reserved exclusively for Honeymoon Oceanfront Villa With Private Pool guests, this spot offers a 180 degree panoramic scene of the overlooking the Adang Island. Perfect setting for romantic dinner.': {
+  'Reserved exclusively for Honeymoon Oceanfront Villa With Private Pool guests, this spot offers a 180-degree panoramic view of Adang Island, the perfect setting for a romantic dinner.': {
     th: 'สงวนไว้สำหรับผู้เข้าพักวิลล่าฮันนีมูนริมทะเลพร้อมสระส่วนตัวเท่านั้น จุดนี้มองเห็นวิวพาโนรามา 180 องศาของเกาะอาดัง เหมาะอย่างยิ่งสำหรับดินเนอร์โรแมนติก',
     zh: '专为蜜月海滨私人泳池别墅的住客保留，可 180 度全景俯瞰阿当岛，是浪漫晚餐的完美场所。',
   },
   'Special Romantic Dinner': { th: 'ดินเนอร์โรแมนติกพิเศษ', zh: '特别浪漫晚餐' },
-  'Indulge your culinary fantasies with the ultimate private fining experience by Casa de Lipe team. Orchestrate the dinning of your dream at the location of your choice. Romantic Dinner for two can be arranged by the beach, at your balcony or exclusively on the deck.': {
+  'Indulge your culinary fantasies with the ultimate private dining experience by the Casa De Lipe team. Arrange the dinner of your dreams at the location of your choice. A romantic dinner for two can be set on the beach, on your balcony or exclusively on the deck.': {
     th: 'เติมเต็มจินตนาการด้านอาหารด้วยประสบการณ์รับประทานอาหารส่วนตัวสุดพิเศษจากทีม Casa De Lipe สร้างสรรค์มื้ออาหารในฝันในสถานที่ที่คุณเลือก ดินเนอร์โรแมนติกสำหรับสองท่านจัดได้ทั้งริมชายหาด บนระเบียงวิลล่า หรือบนดาดฟ้าแบบส่วนตัว',
     zh: '由 Casa De Lipe 团队为您打造极致的私人用餐体验，满足您对美食的一切想象。在您选择的地点安排梦想中的晚餐：双人浪漫晚餐可设于海滩、您的阳台或专属观景台。',
   },
@@ -357,6 +363,22 @@ export const translations: Record<string, Entry> = {
   'Traditional Thai Massage: 60 mins': { th: 'นวดแผนไทย: 60 นาที', zh: '传统泰式按摩：60 分钟' },
   'Traditional Thai Massage Oil: 60 mins': { th: 'นวดน้ำมันแผนไทย: 60 นาที', zh: '传统泰式精油按摩：60 分钟' },
   'Tension Reliever: 60 mins': { th: 'นวดคลายเส้น: 60 นาที', zh: '舒压按摩：60 分钟' },
+  'Join fellow travellers on a shared boat trip to snorkel around the islands near Koh Lipe, with a guide, snorkelling gear and lunch included.': {
+    th: 'ร่วมเดินทางไปกับนักท่องเที่ยวท่านอื่นในทริปล่องเรือแบบกรุ๊ป ไปดำน้ำตื้นรอบหมู่เกาะใกล้เกาะหลีเป๊ะ พร้อมไกด์ อุปกรณ์ดำน้ำตื้น และอาหารกลางวัน',
+    zh: '与其他游客同乘一船，前往丽贝岛周边岛屿浮潜，费用包含导游、浮潜装备和午餐。',
+  },
+  'A relaxed way to see more of the Andaman in one day. We leave from our private beach in the morning and return in the afternoon.': {
+    th: 'วิธีสบายๆ ที่จะได้เห็นทะเลอันดามันมากขึ้นในหนึ่งวัน ออกเดินทางจากหาดส่วนตัวของเราในตอนเช้าและกลับถึงรีสอร์ตในตอนบ่าย',
+    zh: '轻松一日，领略更多安达曼海风光。上午从我们的私人海滩出发，下午返回度假村。',
+  },
+  'Explore the islands near Koh Lipe on your own private boat with a guide, snorkelling gear and lunch included.': {
+    th: 'เที่ยวหมู่เกาะใกล้เกาะหลีเป๊ะด้วยเรือส่วนตัว พร้อมไกด์ อุปกรณ์ดำน้ำตื้น และอาหารกลางวัน',
+    zh: '乘坐专属私人船只探索丽贝岛周边岛屿，费用包含导游、浮潜装备和午餐。',
+  },
+  'With the boat reserved for your party, this trip suits couples, families and friends who want a day at sea to themselves.': {
+    th: 'เรือทั้งลำสงวนไว้สำหรับกลุ่มของคุณ จึงเหมาะกับคู่รัก ครอบครัว และกลุ่มเพื่อนที่อยากใช้เวลาหนึ่งวันกลางทะเลอย่างเป็นส่วนตัว',
+    zh: '整艘船只为您一行人保留，适合想独享海上一日时光的情侣、家庭和朋友。',
+  },
   'Duration: Approximately 5-6 hours, depending on the tides and weather conditions': {
     th: 'ระยะเวลา: ประมาณ 5–6 ชั่วโมง ขึ้นอยู่กับระดับน้ำขึ้นน้ำลงและสภาพอากาศ',
     zh: '时长：约 5–6 小时，视潮汐和天气情况而定',
@@ -391,7 +413,7 @@ export const translations: Record<string, Entry> = {
     th: 'เรายินดีอย่างยิ่งที่จะแนะนำกิจกรรมหลากหลายที่รีสอร์ตคัดสรรมาอย่างพิถีพิถัน เพื่อให้คุณได้ดื่มด่ำกับธรรมชาติอันน่าหลงใหลของเกาะหลีเป๊ะ ไม่ว่าคุณจะชื่นชอบสิ่งใด กิจกรรมของเราจะสร้างความทรงจำที่ไม่มีวันลืม',
     zh: '我们非常荣幸为您介绍度假村精心挑选的各类活动，让您沉浸于丽贝岛迷人的自然环境之中。无论您的兴趣是什么，我们的活动都将为您留下难忘的回忆。',
   },
-  'Discovered the unspoiled Andaman Coast by boat. Enjoy snorkelling along the famous Koh Jabang, or enhance the panoramic view whist the sun sets on a Yacht. After an adventure dayout, indulge in rejuvenating spa treatment at your balcony or at our spa. Our Guest Experiences Team is on hand to assist you create your unforgettable stay.': {
+  'Discover the unspoilt Andaman coast by boat. Enjoy snorkelling off the famous Koh Jabang, or take in the panoramic view as the sun sets from a yacht. After an adventurous day out, indulge in a rejuvenating treatment on your balcony or at our spa. Our Guest Experiences Team is on hand to help you create an unforgettable stay.': {
     th: 'ล่องเรือสำรวจชายฝั่งอันดามันที่ยังคงความบริสุทธิ์ ดำน้ำตื้นที่เกาะจาบังอันเลื่องชื่อ หรือชมวิวพาโนรามาขณะพระอาทิตย์ตกบนเรือยอชต์ หลังจากผจญภัยมาทั้งวัน ผ่อนคลายด้วยทรีตเมนต์สปาที่ระเบียงวิลล่าหรือที่สปาของเรา ทีมดูแลผู้เข้าพักของเราพร้อมช่วยให้การพักผ่อนของคุณน่าประทับใจ',
     zh: '乘船探索未经雕琢的安达曼海岸。在著名的加邦岛（Koh Jabang）浮潜，或在游艇上欣赏日落全景。冒险一天后，在您的阳台或我们的水疗中心享受焕活身心的护理。我们的住客体验团队随时为您效劳，助您打造难忘的假期。',
   },
@@ -599,9 +621,9 @@ export const translations: Record<string, Entry> = {
     zh: '飞抵合艾国际机场或董里机场，乘坐度假村专车前往巴卡拉码头，再乘渡轮前往丽贝岛。途中可看到塔鲁陶岛和蛋岛等周边岛屿。我们的团队可为您安排全程接送。',
   },
   'How many villas are there?': { th: 'มีวิลล่าทั้งหมดกี่หลัง', zh: '共有多少栋别墅？' },
-  'The property offers an exclusive 10-villa experience only — oceanfront, deluxe, superior, and family ocean pool villas, each with a private pool, balcony, and sea view.': {
-    th: 'รีสอร์ตมีเพียง 10 วิลล่าเท่านั้น ได้แก่ วิลล่าริมทะเล ดีลักซ์ ซูพีเรียร์ และวิลล่าครอบครัว ทุกหลังมีสระว่ายน้ำส่วนตัว ระเบียง และวิวทะเล',
-    zh: '度假村仅有十栋别墅，包括海滨、豪华、高级和家庭海景泳池别墅，每栋均配有私人泳池、阳台和海景。',
+  'The property offers an exclusive 10-villa experience only — honeymoon oceanfront, honeymoon ocean view, deluxe ocean view, and family ocean view villas, each with a private pool, balcony, and sea view.': {
+    th: 'รีสอร์ตมีเพียง 10 วิลล่าเท่านั้น ได้แก่ วิลล่าฮันนีมูนริมทะเล วิลล่าฮันนีมูนวิวทะเล วิลล่าดีลักซ์วิวทะเล และวิลล่าครอบครัววิวทะเล ทุกหลังมีสระว่ายน้ำส่วนตัว ระเบียง และวิวทะเล',
+    zh: '度假村仅有十栋别墅，包括蜜月海滨、蜜月海景、豪华海景和家庭海景别墅，每栋均配有私人泳池、阳台和海景。',
   },
   'Is there a private beach?': { th: 'มีหาดส่วนตัวหรือไม่', zh: '有私人海滩吗？' },
   'Yes. Casa De Lipe has its own private beach on the sunset side of the island. Guests can walk from villa to sand without leaving the property.': {

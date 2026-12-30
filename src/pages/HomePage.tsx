@@ -127,7 +127,7 @@ export default function HomePage() {
               <h3>{t('Ten Pool Villas Only')}</h3>
               <p>
                 {t(
-                  'Choose from a collection of oceanfront, deluxe, superior, and family pool villas designed for couples and families seeking comfort, privacy, and style.',
+                  'Choose from a collection of honeymoon, deluxe, and family pool villas designed for couples and families seeking comfort, privacy, and style.',
                 )}
               </p>
             </div>

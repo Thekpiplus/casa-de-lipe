@@ -172,7 +172,7 @@ function buildPages(lang: Lang): PageMeta[] {
         '@type': e.category === 'sea' ? 'TouristTrip' : 'Service',
         '@id': `${url(`/experiences/${e.slug}`)}#experience`,
         name: tr(e.name),
-        description: [e.description, ...(e.details ?? [])].map(tr).join(' '),
+        description: [...new Set([e.summary, e.description, ...(e.details ?? [])])].map(tr).join(' '),
         url: url(`/experiences/${e.slug}`),
         image: absoluteImage(e.image),
         provider: { '@id': HOTEL_ID },
@@ -228,6 +228,35 @@ function buildPages(lang: Lang): PageMeta[] {
               containedInPlace: { '@id': HOTEL_ID },
             },
           })),
+        },
+        {
+          '@type': 'VideoObject',
+          '@id': `${url('/')}#tour-video`,
+          name: tr('A Day at Casa De Lipe'),
+          description: tr(
+            'Take a short walk through our resort, from the private beach and pool villas to dinner by the sea as the sun goes down.',
+          ),
+          thumbnailUrl: absoluteImage(site.tourPoster),
+          contentUrl: absoluteImage(site.tourVideo),
+          uploadDate: site.tourUploaded,
+          duration: site.tourDuration,
+          // The narration is Thai on every language version of the page.
+          inLanguage: 'th',
+          encodingFormat: 'video/mp4',
+          width: 720,
+          height: 1280,
+          ...(site.tourSubtitles[lang]
+            ? {
+                caption: {
+                  '@type': 'MediaObject',
+                  contentUrl: absoluteImage(site.tourSubtitles[lang]),
+                  encodingFormat: 'text/vtt',
+                  inLanguage: LANG_TAG[lang],
+                },
+              }
+            : {}),
+          about: { '@id': HOTEL_ID },
+          publisher: { '@id': ORG_ID },
         },
       ],
     },

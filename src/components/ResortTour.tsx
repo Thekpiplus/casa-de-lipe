@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { trackEvent } from '../analytics'
 import { bookingUrl, site } from '../data/site'
 import { Link } from '../i18n/LocalLink'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
@@ -16,6 +17,20 @@ const chapters = [
   { start: 64.1, label: 'Snorkelling and clear kayaks' },
 ]
 
+const tourTitle = 'A Day at Casa De Lipe'
+const tourLead =
+  'Take a short walk through our resort, from the private beach and pool villas to dinner by the sea as the sun goes down.'
+
+/** GA4's recommended video event names and parameters. */
+const trackVideo = (name: 'video_start' | 'video_complete', extra: Record<string, string> = {}) =>
+  trackEvent(name, {
+    video_title: tourTitle,
+    video_url: new URL(site.tourVideo.split('?')[0], window.location.origin).href,
+    video_provider: 'self-hosted',
+    video_duration: 75,
+    ...extra,
+  })
+
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 export function ResortTour() {
@@ -25,6 +40,8 @@ export function ResortTour() {
   const [failed, setFailed] = useState(false)
   const [chapter, setChapter] = useState(0)
   const pendingSeek = useRef<number | null>(null)
+  /** Where this viewing began; cleared once `video_start` has been sent. */
+  const startSource = useRef<string | null>(null)
   const subtitles = site.tourSubtitles[lang]
 
   // The `default` attribute is ignored when a track is swapped in after load.
@@ -50,6 +67,7 @@ export function ResortTour() {
     const video = videoRef.current
     if (!video) return
     if (failed) video.load()
+    if (!started) startSource.current = start === undefined ? 'play_button' : chapters.find((c) => c.start === start)!.label
     setFailed(false)
     setStarted(true)
     if (start !== undefined) {
@@ -86,14 +104,8 @@ export function ResortTour() {
       <div className="wrap tour-layout">
         <div className="tour-head">
           <p className="eyebrow">{t('Resort Tour')}</p>
-          <SectionHeading>{t('A Day at Casa De Lipe')}</SectionHeading>
-          <p className="lead">
-            {keepThaiWords(
-              t(
-                'Take a short walk through our resort, from the private beach and pool villas to dinner by the sea as the sun goes down.',
-              ),
-            )}
-          </p>
+          <SectionHeading>{t(tourTitle)}</SectionHeading>
+          <p className="lead">{keepThaiWords(t(tourLead))}</p>
         </div>
 
         <div className="tour-player">
@@ -108,7 +120,13 @@ export function ResortTour() {
             aria-label={t('Casa De Lipe resort tour video')}
             onLoadedMetadata={onLoaded}
             onTimeUpdate={onTime}
+            onPlaying={() => {
+              if (!startSource.current) return
+              trackVideo('video_start', { source: startSource.current })
+              startSource.current = null
+            }}
             onEnded={() => {
+              trackVideo('video_complete')
               if (videoRef.current) videoRef.current.currentTime = 0
               setStarted(false)
               setChapter(0)

@@ -27,7 +27,7 @@ export default function ExperiencesPage() {
           </p>
           <p className="lead">
             {t(
-              'Discovered the unspoiled Andaman Coast by boat. Enjoy snorkelling along the famous Koh Jabang, or enhance the panoramic view whist the sun sets on a Yacht. After an adventure dayout, indulge in rejuvenating spa treatment at your balcony or at our spa. Our Guest Experiences Team is on hand to assist you create your unforgettable stay.',
+              'Discover the unspoilt Andaman coast by boat. Enjoy snorkelling off the famous Koh Jabang, or take in the panoramic view as the sun sets from a yacht. After an adventurous day out, indulge in a rejuvenating treatment on your balcony or at our spa. Our Guest Experiences Team is on hand to help you create an unforgettable stay.',
             )}
           </p>
         </div>

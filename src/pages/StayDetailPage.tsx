@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { AmenityIcon } from '../components/AmenityIcon'
+import { Lightbox } from '../components/Lightbox'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
@@ -29,7 +30,7 @@ const bookingLang = { en: 'en', th: 'th', zh: 'zh_CN' } as const
 export default function StayDetailPage() {
   const { slug } = useParams()
   const { t, lang } = useT()
-  const [active, setActive] = useState<string | null>(null)
+  const [active, setActive] = useState<number | null>(null)
   const redirected = slug ? slugRedirects[slug] : undefined
   const villa = redirected ? undefined : villas.find((v) => v.slug === slug)
 
@@ -67,7 +68,7 @@ export default function StayDetailPage() {
                       key={src}
                       type="button"
                       className="dining-photo-item"
-                      onClick={() => setActive(src)}
+                      onClick={() => setActive(i)}
                       aria-label={t('Open photo {n}', { n: i + 1 })}
                     >
                       <SiteImage src={src} altHint={`${name} ${i + 1}`} sizes="(max-width: 640px) 34vw, 15vw" />
@@ -109,13 +110,8 @@ export default function StayDetailPage() {
         </div>
       </section>
 
-      {active ? (
-        <div className="lightbox" onClick={() => setActive(null)} role="presentation">
-          <button type="button" aria-label={t('Close')} onClick={() => setActive(null)}>
-            ×
-          </button>
-          <SiteImage src={active} />
-        </div>
+      {active !== null && photos ? (
+        <Lightbox photos={photos} index={active} onChange={setActive} onClose={() => setActive(null)} />
       ) : null}
     </>
   )

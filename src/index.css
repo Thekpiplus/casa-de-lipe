@@ -3638,11 +3638,24 @@ html:lang(zh-Hans) .not-found-actions > * {
   gap: 14px;
 }
 
-.masonry img {
+.masonry button {
+  display: block;
   width: 100%;
   margin-bottom: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
   break-inside: avoid;
   cursor: zoom-in;
+}
+
+.masonry button:focus-visible {
+  outline: 3px solid var(--ocean);
+  outline-offset: 2px;
+}
+
+.masonry img {
+  width: 100%;
 }
 
 .gallery-thumb-enter {
@@ -3685,28 +3698,106 @@ html:lang(zh-Hans) .not-found-actions > * {
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.88);
-  z-index: 70;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 64px 84px;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .lightbox img {
-  max-width: min(1100px, 92vw);
-  max-height: 88vh;
+  max-width: min(1100px, 100%);
+  max-height: 100%;
+  min-height: 0;
   object-fit: contain;
 }
 
 .lightbox button {
   position: absolute;
-  top: 18px;
-  right: 22px;
-  background: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
   color: #fff;
-  font-size: 32px;
+  transition: background 0.2s ease;
+}
+
+.lightbox button:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.lightbox button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.lightbox-close {
+  top: 12px;
+  right: 16px;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.lightbox-nav {
+  top: calc(50% - 24px);
+}
+
+.lightbox-nav svg {
+  width: 24px;
+  height: 24px;
+}
+
+.lightbox-prev {
+  left: 20px;
+}
+
+.lightbox-next {
+  right: 20px;
+}
+
+.lightbox-count {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .lightbox {
+    padding: 72px 12px 88px;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 20px;
+  }
+
+  .lightbox-prev {
+    left: calc(50% - 108px);
+  }
+
+  .lightbox-next {
+    right: calc(50% - 108px);
+  }
+
+  .lightbox-count {
+    bottom: 33px;
+  }
 }
 
 .offers-content-section,

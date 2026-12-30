@@ -101,6 +101,10 @@ const absoluteHref = (node) => {
   return href.startsWith('/') ? `${SITE_URL}${href}` : href
 }
 
+turndown.addRule('galleryThumbs', {
+  filter: (node) => node.nodeName === 'BUTTON' && node.classList.contains('gallery-thumb'),
+  replacement: (content) => `\n\n${content}\n\n`,
+})
 turndown.addRule('absoluteLinks', {
   filter: (node) => node.nodeName === 'A' && node.getAttribute('href'),
   replacement: (content, node) => {

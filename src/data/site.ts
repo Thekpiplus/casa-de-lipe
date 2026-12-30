@@ -35,6 +35,9 @@ export const site = {
   /** Portrait (9:16) resort tour shown on the homepage; loads only when a visitor presses play. */
   tourVideo: '/videos/casa-de-lipe-tour.mp4?v=1',
   tourPoster: '/images/resort-tour-poster.webp?v=1',
+  /** ISO 8601 length and first publish date, used for search engines. */
+  tourDuration: 'PT1M15S',
+  tourUploaded: '2026-12-30T23:40:00+07:00',
   /** The narration is in Thai, so only the other languages carry subtitles. */
   tourSubtitles: {
     en: '/videos/casa-de-lipe-tour.en.vtt?v=1',
@@ -308,22 +311,22 @@ export const diningVenues: DiningVenue[] = [
       '/images/the-deck-photo-12.webp?v=1',
     ],
     summary:
-      'Located near resort’s swimming pool where everyone can unwind their peaceful time.',
+      'Open-air dining beside the pool, serving breakfast, lunch and dinner with views of the west shore of Koh Lipe.',
     description:
-      'These rooms offer fantastic view across Adang Island. Enjoy the vista from your private balcony as you soak in the pool. Well appointed slide doors let you enjoy the view from your bed. These spacious rooms are perfect for 2 adults.',
+      'Start the day with breakfast on the terrace, then come back for Thai favourites and international dishes at lunch or dinner. Take a table by the pool and enjoy an unhurried meal in the sea breeze.',
     hours: [
       { label: 'Breakfast', time: '7.00 AM – 10.30 AM' },
       { label: 'Lunch', time: '11.00 AM – 2.00 PM' },
-      { label: 'Dinner', time: '5.00 PM – 8 PM' },
+      { label: 'Dinner', time: '5.00 PM – 8.00 PM' },
     ],
     sections: [
       {
         title: 'Honeymoon Oceanfront Villa Deck',
-        body: 'Reserved exclusively for Honeymoon Oceanfront Villa With Private Pool guests, this spot offers a 180 degree panoramic scene of the overlooking the Adang Island. Perfect setting for romantic dinner.',
+        body: 'Reserved exclusively for Honeymoon Oceanfront Villa With Private Pool guests, this spot offers a 180-degree panoramic view of Adang Island, the perfect setting for a romantic dinner.',
       },
       {
         title: 'Special Romantic Dinner',
-        body: 'Indulge your culinary fantasies with the ultimate private fining experience by Casa de Lipe team. Orchestrate the dinning of your dream at the location of your choice. Romantic Dinner for two can be arranged by the beach, at your balcony or exclusively on the deck.',
+        body: 'Indulge your culinary fantasies with the ultimate private dining experience by the Casa De Lipe team. Arrange the dinner of your dreams at the location of your choice. A romantic dinner for two can be set on the beach, on your balcony or exclusively on the deck.',
       },
     ],
   },
@@ -409,10 +412,11 @@ export const experiences: Experience[] = [
     kicker: '5–6 hours',
     image: '/images/exp-island-tour-join.webp?v=1',
     summary:
-      'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
+      'Join fellow travellers on a shared boat trip to snorkel around the islands near Koh Lipe, with a guide, snorkelling gear and lunch included.',
     description:
-      'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
+      'A relaxed way to see more of the Andaman in one day. We leave from our private beach in the morning and return in the afternoon.',
     details: [
+      'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
       'Programme Outline:',
       '9.30 am Depart from Casa de Lipe Private Beach',
       '3.00 pm Arrive back at Casa de Lipe',
@@ -429,10 +433,11 @@ export const experiences: Experience[] = [
     kicker: '5–6 hours · Private',
     image: '/images/exp-island-tour-private.webp?v=1',
     summary:
-      'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
+      'Explore the islands near Koh Lipe on your own private boat with a guide, snorkelling gear and lunch included.',
     description:
-      'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
+      'With the boat reserved for your party, this trip suits couples, families and friends who want a day at sea to themselves.',
     details: [
+      'Duration: Approximately 5-6 hours, depending on the tides and weather conditions',
       'Programme Outline:',
       '9.30 am Depart from Casa de Lipe Private Beach',
       '3.00 pm Arrive back at Casa de Lipe',
@@ -537,7 +542,7 @@ export const faqs = [
   },
   {
     q: 'How many villas are there?',
-    a: 'The property offers an exclusive 10-villa experience only — oceanfront, deluxe, superior, and family ocean pool villas, each with a private pool, balcony, and sea view.',
+    a: 'The property offers an exclusive 10-villa experience only — honeymoon oceanfront, honeymoon ocean view, deluxe ocean view, and family ocean view villas, each with a private pool, balcony, and sea view.',
   },
   {
     q: 'Is there a private beach?',
@@ -669,14 +674,14 @@ export const homeHighlights = [
     title: 'Walking Street',
     text: '10 mins walk. Island centre.',
     image: '/images/highlight-walking-street.webp?v=1',
-    to: '/location',
+    to: '/gallery?category=walking-street',
     focus: 'focus-highlight-walking',
   },
   {
     title: 'North Point Beach',
     text: '35 mins walk. From Hotel.',
     image: '/images/highlight-private-beach.webp?v=1',
-    to: '/location',
+    to: '/gallery?category=around-koh-lipe',
     focus: 'focus-highlight-beach',
   },
   {

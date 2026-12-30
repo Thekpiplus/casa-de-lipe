@@ -25,7 +25,7 @@ export default function StaysPage() {
       <section className="section villas-content-section">
         <div className="wrap">
           <p className="eyebrow">{t('Accommodation')}</p>
-          <SectionHeading>{t('Rooms, Suites & Private Pool Villas')}</SectionHeading>
+          <SectionHeading>{t('Private Pool Villas for Couples & Families')}</SectionHeading>
           <p className="lead">
             {t(
               'Soak up the picturesque view of Adang Island from a stylish modern pool villa. Unwind in comfort with the most beautiful sunset spot of Koh Lipe at the end of a day spent exploring local sites. Casa De Lipe offers an exclusive ten-villa experience only.',
