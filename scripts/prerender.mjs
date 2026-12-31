@@ -30,6 +30,7 @@ const {
   shareSource,
   gallery,
   site,
+  getImageAlt,
 } = server
 
 const template = readFileSync(path.join(dist, 'index.html'), 'utf8')
@@ -82,7 +83,12 @@ function headTags(meta, { missing = false } = {}) {
     '<meta property="og:image:type" content="image/jpeg" />',
     `<meta property="og:image:width" content="${SHARE_IMAGE.width}" />`,
     `<meta property="og:image:height" content="${SHARE_IMAGE.height}" />`,
+    `<meta property="og:image:alt" content="${escAttr(getImageAlt(shareSource(meta), meta.lang, meta.title))}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${escAttr(meta.title)}" />`,
+    `<meta name="twitter:description" content="${escAttr(meta.description)}" />`,
+    `<meta name="twitter:image" content="${ogImage}" />`,
+    `<meta name="twitter:image:alt" content="${escAttr(getImageAlt(shareSource(meta), meta.lang, meta.title))}" />`,
     GSC_TOKEN && meta.path === '/' ? `<meta name="google-site-verification" content="${escAttr(GSC_TOKEN)}" />` : '',
     `<script type="application/ld+json">${jsonForScript(pageJsonLd(meta))}</script>`,
   ]

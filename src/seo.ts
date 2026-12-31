@@ -550,6 +550,8 @@ function siteGraph(lang: Lang): Record<string, unknown>[] {
         longitude: site.geo.longitude,
       },
       hasMap: site.maps,
+      checkinTime: site.checkIn.from,
+      checkoutTime: site.checkOut.until,
       numberOfRooms: 10,
       petsAllowed: false,
       knowsLanguage: ['en', 'th', 'zh'],

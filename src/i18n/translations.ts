@@ -613,6 +613,11 @@ export const translations: Record<string, Entry> = {
     th: 'Casa De Lipe ตั้งอยู่ฝั่งพระอาทิตย์ตก (ฝั่งตะวันตก) ของเกาะหลีเป๊ะ จังหวัดสตูล ซึ่งมักได้รับการขนานนามว่าเป็นมัลดีฟส์เมืองไทย อยู่ภายในอุทยานแห่งชาติตะรุเตา อุทยานแห่งชาติทางทะเลแห่งแรกของประเทศไทย ที่อยู่คือ 88 หมู่ 8 เกาะหลีเป๊ะ ต.เกาะสาหร่าย อ.เมืองสตูล จ.สตูล 91000',
     zh: 'Casa De Lipe 位于沙敦府丽贝岛的日落（西）侧。丽贝岛常被誉为“泰国的马尔代夫”，位于泰国第一座国家海洋公园——塔鲁陶国家公园内。地址：88 M.8 Koh Lipe, T. Koh Sarai, Mueang Satun, Satun 91000。',
   },
+  'What time is check-in and check-out?': { th: 'เช็กอินและเช็กเอาต์กี่โมง', zh: '入住和退房时间是几点？' },
+  'Check-in is from 2:00 PM to 8:00 PM. Check-out is from 6:00 AM to 11:00 AM. Please tell us your arrival time if you expect to reach the island later in the afternoon.': {
+    th: 'เช็กอินได้ตั้งแต่ 14:00 ถึง 20:00 น. และเช็กเอาต์ได้ตั้งแต่ 06:00 ถึง 11:00 น. หากคาดว่าจะถึงเกาะช่วงบ่ายแก่ ๆ กรุณาแจ้งเวลาที่มาถึงให้เราทราบ',
+    zh: '入住时间为下午 2:00 至晚上 8:00，退房时间为早上 6:00 至上午 11:00。如预计下午较晚抵达岛上，请告知我们到达时间。',
+  },
   'How do I get to the resort?': { th: 'เดินทางไปรีสอร์ตอย่างไร', zh: '如何前往度假村？' },
   'Fly into Hat Yai International Airport or Trang Airport, then take the resort limousine to Pakbara Pier and the ferry to Koh Lipe. Surrounding islands such as Tarutao and Kai can be seen on the way. Our team can arrange the full transfer.': {
     th: 'บินมาลงที่ท่าอากาศยานนานาชาติหาดใหญ่หรือท่าอากาศยานตรัง จากนั้นนั่งรถลีมูซีนของรีสอร์ตไปท่าเรือปากบารา แล้วต่อเรือเฟอร์รี่ไปเกาะหลีเป๊ะ ระหว่างทางจะได้เห็นเกาะใกล้เคียงอย่างเกาะตะรุเตาและเกาะไข่ ทีมงานของเราช่วยจัดการการเดินทางให้ได้ทั้งหมด',

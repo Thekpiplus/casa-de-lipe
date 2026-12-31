@@ -26,6 +26,7 @@ export {
 } from './seo'
 export { LANG_TAG, OG_LOCALE } from './i18n/paths'
 export { missingTranslations } from './i18n/translate'
+export { getImageAlt } from './i18n/imageAlt'
 export { gallery, site }
 
 const handler = createStaticHandler(routes)
@@ -50,6 +51,8 @@ export const siteData = {
     email: site.email,
     address: site.address,
     map: site.maps,
+    checkIn: site.checkIn,
+    checkOut: site.checkOut,
     social: site.social,
     website: 'https://casadelipe.com',
     booking: { ...site.booking, url: bookingUrl() },

@@ -2,7 +2,17 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { trackPageView } from '../analytics'
 import { LANG_TAG } from '../i18n/paths'
-import { absoluteUrl, alternatePaths, findPageMeta, markdownPath, pageJsonLd, shareImagePath } from '../seo'
+import { getImageAlt } from '../i18n/imageAlt'
+import {
+  absoluteUrl,
+  alternatePaths,
+  findPageMeta,
+  markdownPath,
+  pageJsonLd,
+  SHARE_IMAGE,
+  shareImagePath,
+  shareSource,
+} from '../seo'
 
 function upsert(selector: string, create: () => HTMLElement) {
   let el = document.head.querySelector<HTMLElement>(selector)
@@ -28,13 +38,45 @@ export function HeadManager() {
       return m
     }).setAttribute('content', meta.description)
 
+    const ogImage = absoluteUrl(shareImagePath(meta))
+    const imageAlt = getImageAlt(shareSource(meta), meta.lang, meta.title)
     const shared: Record<string, string> = {
       'og:title': meta.title,
       'og:description': meta.description,
-      'og:image': absoluteUrl(shareImagePath(meta)),
+      'og:image': ogImage,
+      'og:image:width': String(SHARE_IMAGE.width),
+      'og:image:height': String(SHARE_IMAGE.height),
+      'og:image:alt': imageAlt,
     }
     for (const [property, content] of Object.entries(shared)) {
-      document.head.querySelector(`meta[property="${property}"]`)?.setAttribute('content', content)
+      upsert(`meta[property="${property}"]`, () => {
+        const m = document.createElement('meta')
+        m.setAttribute('property', property)
+        return m
+      }).setAttribute('content', content)
+    }
+    const twitter: Record<string, string> = {
+      'twitter:card': 'summary_large_image',
+      'twitter:title': meta.title,
+      'twitter:description': meta.description,
+      'twitter:image': ogImage,
+      'twitter:image:alt': imageAlt,
+    }
+    for (const [name, content] of Object.entries(twitter)) {
+      upsert(`meta[name="${name}"]`, () => {
+        const m = document.createElement('meta')
+        m.setAttribute('name', name)
+        return m
+      }).setAttribute('content', content)
+    }
+    const ogUrl = document.head.querySelector('meta[property="og:url"]')
+    if (isMissing) ogUrl?.remove()
+    else {
+      upsert('meta[property="og:url"]', () => {
+        const m = document.createElement('meta')
+        m.setAttribute('property', 'og:url')
+        return m
+      }).setAttribute('content', absoluteUrl(meta.path))
     }
 
     const canonical = document.head.querySelector('link[rel="canonical"]')

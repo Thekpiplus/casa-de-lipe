@@ -61,6 +61,7 @@ export function TermsPage() {
         {
           title: 'Check-in, cancellations and changes',
           body: [
+            'Check-in is from 2:00 PM to 8:00 PM. Check-out is from 6:00 AM to 11:00 AM. Please tell us your arrival time if you expect to reach the island later in the afternoon.',
             'Cancellation, deposit and no-show conditions depend on the rate you book and are stated in your booking confirmation. Please contact us as early as possible if your plans change.',
             'Island tours, catamaran trips and kayaking depend on tides and weather. The resort may reschedule or cancel an activity for safety reasons.',
           ],

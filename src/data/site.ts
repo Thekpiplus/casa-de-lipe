@@ -10,6 +10,9 @@ export const site = {
   maps: 'https://maps.google.com/?q=Casa+De+Lipe+Koh+Lipe',
   /** Published pin for the resort on the sunset shore of Koh Lipe. */
   geo: { latitude: 6.4888, longitude: 99.2965 },
+  /** Same windows as the Hoteliers.Guru booking engine. */
+  checkIn: { from: '14:00', until: '20:00' },
+  checkOut: { from: '06:00', until: '11:00' },
   social: {
     facebook: 'https://www.facebook.com/casadelipe/',
     instagram: 'https://www.instagram.com/casadelipe/',
@@ -537,6 +540,10 @@ export const faqs = [
   {
     q: 'Where is Casa De Lipe?',
     a: 'Casa De Lipe sits on the sunset (west) side of Koh Lipe, Satun — often called the Maldives of Thailand — inside Tarutao National Park, Thailand’s first national marine park. The address is 88 M.8 Koh Lipe, T. Koh Sarai, Mueang Satun, Satun 91000.',
+  },
+  {
+    q: 'What time is check-in and check-out?',
+    a: 'Check-in is from 2:00 PM to 8:00 PM. Check-out is from 6:00 AM to 11:00 AM. Please tell us your arrival time if you expect to reach the island later in the afternoon.',
   },
   {
     q: 'How do I get to the resort?',
