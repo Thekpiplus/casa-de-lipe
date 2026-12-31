@@ -1,5 +1,6 @@
 import { forwardRef, type ImgHTMLAttributes } from 'react'
 import variants from '../data/image-variants.json'
+import imageSize from '../data/image-size.json'
 import { useImageAlt } from '../i18n/useImageAlt'
 
 type Props = ImgHTMLAttributes<HTMLImageElement> & {
@@ -11,6 +12,7 @@ type Props = ImgHTMLAttributes<HTMLImageElement> & {
 }
 
 const widthsBySrc = variants as Record<string, number[]>
+const sizeBySrc = imageSize as unknown as Record<string, [number, number]>
 
 /**
  * Hero photos are 3:2 and use object-fit: cover. On a tall screen the crop is driven by
@@ -40,12 +42,15 @@ export const SiteImage = forwardRef<HTMLImageElement, Props>(function SiteImage(
 ) {
   const imageAlt = useImageAlt()
   const srcSet = srcSetFor(src)
+  const size = sizeBySrc[src.split('?')[0]]
   return (
     <img
       ref={ref}
       src={src}
       srcSet={srcSet}
       sizes={srcSet ? sizes : undefined}
+      width={size?.[0]}
+      height={size?.[1]}
       alt={imageAlt(src, altHint)}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined}

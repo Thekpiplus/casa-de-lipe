@@ -137,6 +137,7 @@ body {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -3656,6 +3657,7 @@ html:lang(zh-Hans) .not-found-actions > * {
 
 .masonry img {
   width: 100%;
+  height: auto;
 }
 
 .gallery-thumb-enter {

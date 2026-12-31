@@ -18,6 +18,7 @@ const ROOT = process.cwd()
 const IMAGE_DIR = path.join(ROOT, 'public', 'images')
 const OUT_DIR = path.join(ROOT, 'public', '_img')
 const MANIFEST = path.join(ROOT, 'src', 'data', 'image-variants.json')
+const SIZES = path.join(ROOT, 'src', 'data', 'image-size.json')
 const HASHES = path.join(ROOT, '.cache', 'image-variants-hashes.json')
 const WIDTHS = [480, 960, 1440]
 const ENCODE = { quality: 82, smartSubsample: true, effort: 5 }
@@ -48,13 +49,16 @@ function readHashes() {
 
 export async function buildImageVariants() {
   const manifest = {}
+  const sizes = {}
   const expected = new Set()
   const previous = readHashes()
   const hashes = {}
   let built = 0
 
   for (const file of walk(IMAGE_DIR).sort()) {
-    const { width } = await sharp(file).metadata()
+    const { width, height } = await sharp(file).metadata()
+    const url = `/${path.relative(path.join(ROOT, 'public'), file).replace(/\\/g, '/')}`
+    if (width && height) sizes[url] = [width, height]
     if (!width || width < MIN_SOURCE_WIDTH) continue
     const widths = WIDTHS.filter((w) => w < width * 0.9)
     const key = path.relative(IMAGE_DIR, file).replace(/\\/g, '/')
@@ -72,7 +76,6 @@ export async function buildImageVariants() {
       await sharp(file).resize({ width: w }).webp(ENCODE).toFile(out)
       built++
     }
-    const url = `/${path.relative(path.join(ROOT, 'public'), file).replace(/\\/g, '/')}`
     manifest[url] = [...widths, width]
   }
 
@@ -84,6 +87,8 @@ export async function buildImageVariants() {
 
   const json = `${JSON.stringify(manifest, null, 2)}\n`
   if (!fs.existsSync(MANIFEST) || fs.readFileSync(MANIFEST, 'utf8') !== json) fs.writeFileSync(MANIFEST, json)
+  const sizeJson = `${JSON.stringify(sizes, null, 2)}\n`
+  if (!fs.existsSync(SIZES) || fs.readFileSync(SIZES, 'utf8') !== sizeJson) fs.writeFileSync(SIZES, sizeJson)
 
   console.log(`[variants] ${Object.keys(manifest).length} images, ${built} sizes built`)
   return built

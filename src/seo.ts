@@ -31,6 +31,36 @@ type BasePage = Omit<PageMeta, 'basePath' | 'lang'>
 
 const brand = 'Casa De Lipe Pool Villa'
 const sameAs = [site.social.facebook, site.social.instagram, site.social.line]
+const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+
+/** '7.00 AM – 10.30 AM' -> { opens: '07:00', closes: '10:30' } */
+function clockRange(time: string) {
+  const match = time.match(/(\d{1,2})\.(\d{2})\s*(AM|PM)\s*[–-]\s*(\d{1,2})\.(\d{2})\s*(AM|PM)/i)
+  if (!match) return null
+  const to24 = (hour: string, minute: string, meridiem: string) => {
+    let h = Number(hour)
+    const ap = meridiem.toUpperCase()
+    if (ap === 'PM' && h !== 12) h += 12
+    if (ap === 'AM' && h === 12) h = 0
+    return `${String(h).padStart(2, '0')}:${minute}`
+  }
+  return { opens: to24(match[1], match[2], match[3]), closes: to24(match[4], match[5], match[6]) }
+}
+
+function openingHours(hours: { label: string; time: string }[]) {
+  return hours.flatMap((slot) => {
+    const range = clockRange(slot.time)
+    if (!range) return []
+    return [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: WEEK,
+        opens: range.opens,
+        closes: range.closes,
+      },
+    ]
+  })
+}
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : path}`
 const absoluteImage = (src: string) => `${SITE_URL}${src.split('?')[0]}`
@@ -183,6 +213,7 @@ function buildPages(lang: Lang): PageMeta[] {
         containedInPlace: { '@id': HOTEL_ID },
         servesCuisine: ['Thai', 'International'],
         menu: `${SITE_URL}/CasaDeLipe-Lunch-Dinner-Menu.pdf`,
+        ...(d.hours?.length ? { openingHoursSpecification: openingHours(d.hours) } : {}),
       },
     ],
   }))
@@ -232,7 +263,7 @@ function buildPages(lang: Lang): PageMeta[] {
   const basePages: BasePage[] = [
     {
       path: '/',
-      title: 'Casa De Lipe Pool Villa | Sunset Resort Residence, Koh Lipe',
+      title: 'Casa De Lipe | Private Pool Villas on Koh Lipe',
       description:
         'Casa De Lipe is an exclusive 10-villa pool resort on the sunset side of Koh Lipe, Thailand. Private beach, oceanfront villas, and Andaman views of Adang Island.',
       priority: 1,
@@ -513,6 +544,11 @@ function siteGraph(lang: Lang): Record<string, unknown>[] {
       telephone: '+66636495942',
       email: site.email,
       address,
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: site.geo.latitude,
+        longitude: site.geo.longitude,
+      },
       hasMap: site.maps,
       numberOfRooms: 10,
       petsAllowed: false,

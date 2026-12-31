@@ -8,6 +8,8 @@ export const site = {
   lineId: '@123lfhjq',
   address: '88 M.8 Koh Lipe, T. Koh Sarai, Mueang Satun, Satun, 91000 Thailand',
   maps: 'https://maps.google.com/?q=Casa+De+Lipe+Koh+Lipe',
+  /** Published pin for the resort on the sunset shore of Koh Lipe. */
+  geo: { latitude: 6.4888, longitude: 99.2965 },
   social: {
     facebook: 'https://www.facebook.com/casadelipe/',
     instagram: 'https://www.instagram.com/casadelipe/',

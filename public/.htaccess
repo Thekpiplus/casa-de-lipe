@@ -18,7 +18,17 @@ RewriteBase /
 # Git auto-deploy clones into the document root
 RewriteRule (^|/)\.git(/|$) - [F,L]
 
-# Legacy URLs
+# One public host. www currently serves the same pages as the apex domain.
+RewriteCond %{HTTP_HOST} ^www\.casadelipe\.com$ [NC]
+RewriteRule ^ https://casadelipe.com%{REQUEST_URI} [R=301,L]
+
+# Legacy URLs from the previous website, still listed in search results
+RewriteRule ^((?:th|zh)/)?contactus/?$ /$1contact [R=301,L]
+RewriteRule ^((?:th|zh)/)?our-story/?$ /$1about [R=301,L]
+RewriteRule ^((?:th|zh)/)?special-events/?$ /$1events [R=301,L]
+RewriteRule ^((?:th|zh)/)?wedding-packages/?$ /$1events [R=301,L]
+RewriteRule ^((?:th|zh)/)?wedding-packages/romantic-western-wedding-package/?$ /$1events/romantic-western-wedding [R=301,L]
+RewriteRule ^((?:th|zh)/)?wedding-packages/thai-serenity-wedding-experience/?$ /$1events/thai-serenity-wedding [R=301,L]
 RewriteRule ^((?:th|zh)/)?(?:villas|stays)/oceanfront-pool-villa/?$ /$1villas/honeymoon-oceanfront-villa-with-private-pool [R=301,L]
 RewriteRule ^((?:th|zh)/)?(?:villas|stays)/deluxe-ocean-pool-villa/?$ /$1villas/honeymoon-ocean-view-villa-with-private-pool [R=301,L]
 RewriteRule ^((?:th|zh)/)?(?:villas|stays)/superior-ocean-pool-villa/?$ /$1villas/deluxe-ocean-view-villa-with-private-pool [R=301,L]

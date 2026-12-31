@@ -28,6 +28,8 @@ const {
   SHARE_IMAGE,
   shareImagePath,
   shareSource,
+  gallery,
+  site,
 } = server
 
 const template = readFileSync(path.join(dist, 'index.html'), 'utf8')
@@ -279,9 +281,42 @@ const notFoundBody = await render('/__not-found__')
 checkImageAlts('404', notFoundBody)
 writeFileSync(path.join(dist, '404.html'), buildHtml(notFoundMeta, notFoundBody, { missing: true }))
 
+const galleryImages = gallery.map((item) => item.src.split('?')[0])
+
+/** Content photos on a page. Logos and icons stay out of the image sitemap. */
+function imagesIn(html) {
+  const found = []
+  const seen = new Set()
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+    if (/\b(?:point-icon|logo)\b/.test(tag)) continue
+    const src = (tag.match(/\ssrc="([^"]+)"/)?.[1] || '').split('?')[0]
+    if (!src.startsWith('/images/') || /\/(?:logo-|icon-|the-kpi-plus)/.test(src) || seen.has(src)) continue
+    seen.add(src)
+    found.push(src)
+  }
+  return found
+}
+
+function isoDurationSeconds(iso) {
+  const match = String(iso).match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/)
+  if (!match) return null
+  return Number(match[1] || 0) * 3600 + Number(match[2] || 0) * 60 + Number(match[3] || 0)
+}
+
+const imagesByPath = new Map()
+for (const meta of pages) {
+  const html = readFileSync(outFile(meta.path, 'html'), 'utf8')
+  const images = imagesIn(html)
+  if (meta.basePath === '/gallery') {
+    for (const src of galleryImages) if (!images.includes(src)) images.push(src)
+  }
+  imagesByPath.set(meta.path, images)
+}
+
+const tourSeconds = isoDurationSeconds(site.tourDuration)
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">',
   ...pages.map((p) =>
     [
       `  <url>`,
@@ -292,6 +327,21 @@ const sitemap = [
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${absoluteUrl(p.basePath)}" />`,
       `    <lastmod>${today}</lastmod>`,
       `    <priority>${(p.priority ?? 0.5).toFixed(1)}</priority>`,
+      ...(imagesByPath.get(p.path) ?? []).map(
+        (src) => `    <image:image><image:loc>${absoluteUrl(src)}</image:loc></image:image>`,
+      ),
+      ...(p.basePath === '/'
+        ? [
+            '    <video:video>',
+            `      <video:thumbnail_loc>${absoluteUrl(site.tourPoster.split('?')[0])}</video:thumbnail_loc>`,
+            '      <video:title>A Day at Casa De Lipe</video:title>',
+            '      <video:description>A short walk through Casa De Lipe, from the private beach and pool villas to dinner by the sea as the sun goes down.</video:description>',
+            `      <video:content_loc>${absoluteUrl(site.tourVideo.split('?')[0])}</video:content_loc>`,
+            tourSeconds ? `      <video:duration>${tourSeconds}</video:duration>` : '',
+            '      <video:family_friendly>yes</video:family_friendly>',
+            '    </video:video>',
+          ].filter(Boolean)
+        : []),
       `  </url>`,
     ].join('\n'),
   ),

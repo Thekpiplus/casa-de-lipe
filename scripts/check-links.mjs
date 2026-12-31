@@ -16,6 +16,12 @@ const redirects = [
   [/^(\/th|\/zh)?\/stays\/?$/, '$1/villas'],
   [/^(\/th|\/zh)?\/stays\/([^/]+)\/?$/, '$1/villas/$2'],
   [/^(\/th|\/zh)?\/faq\/?$/, '$1/contact'],
+  [/^(\/th|\/zh)?\/contactus\/?$/, '$1/contact'],
+  [/^(\/th|\/zh)?\/our-story\/?$/, '$1/about'],
+  [/^(\/th|\/zh)?\/special-events\/?$/, '$1/events'],
+  [/^(\/th|\/zh)?\/wedding-packages\/?$/, '$1/events'],
+  [/^(\/th|\/zh)?\/wedding-packages\/romantic-western-wedding-package\/?$/, '$1/events/romantic-western-wedding'],
+  [/^(\/th|\/zh)?\/wedding-packages\/thai-serenity-wedding-experience\/?$/, '$1/events/thai-serenity-wedding'],
   [/^\/mcp\/?$/, '/mcp.php'],
 ]
 
@@ -88,7 +94,8 @@ for (const file of files) {
   } else if (ext === '.md' || ext === '.txt') {
     for (const [, url] of text.matchAll(/\]\(([^)\s]+)\)/g)) checkUrl(url, where)
   } else if (ext === '.xml') {
-    for (const [, url] of text.matchAll(/(?:<loc>|href=")([^<"]+)/g)) checkUrl(url, where)
+    for (const [, url] of text.matchAll(/<(?:loc|image:loc|video:thumbnail_loc|video:content_loc)>([^<]+)/g)) checkUrl(url, where)
+    for (const [, url] of text.matchAll(/href="([^"]+)/g)) checkUrl(url, where)
   } else if (ext === '.js' || ext === '.css') {
     for (const [, url] of text.matchAll(/["'(`](\/(?:images|fonts|assets|videos?)\/[^"'`)\s?#]+)/g))
       if (!url.includes('${')) checkUrl(url, where)

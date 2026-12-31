@@ -770,9 +770,9 @@ export const translations: Record<string, Entry> = {
   'Airport transfer': { th: 'บริการรับส่งสนามบิน', zh: '机场接送' },
 
   // Search titles and descriptions
-  'Casa De Lipe Pool Villa | Sunset Resort Residence, Koh Lipe': {
-    th: 'Casa De Lipe พูลวิลล่า เกาะหลีเป๊ะ | รีสอร์ตริมหาดฝั่งพระอาทิตย์ตก',
-    zh: 'Casa De Lipe 泳池别墅 | 丽贝岛日落海滨度假村',
+  'Casa De Lipe | Private Pool Villas on Koh Lipe': {
+    th: 'Casa De Lipe | พูลวิลล่าส่วนตัวบนเกาะหลีเป๊ะ',
+    zh: 'Casa De Lipe | 丽贝岛私人泳池别墅',
   },
   'Casa De Lipe is an exclusive 10-villa pool resort on the sunset side of Koh Lipe, Thailand. Private beach, oceanfront villas, and Andaman views of Adang Island.': {
     th: 'Casa De Lipe รีสอร์ตพูลวิลล่าเพียง 10 หลังบนฝั่งพระอาทิตย์ตกของเกาะหลีเป๊ะ จ.สตูล มีหาดส่วนตัว วิลล่าริมทะเล และวิวทะเลอันดามันมองเห็นเกาะอาดัง',

@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'react-router-dom'
 import thai from 'virtual:casa-i18n/th'
 import chinese from 'virtual:casa-i18n/zh'
-import { diningVenues, experiences, faqs, site, villas, weddings, bookingUrl } from './data/site'
+import { diningVenues, experiences, faqs, gallery, site, villas, weddings, bookingUrl } from './data/site'
 import { registerDictionary } from './i18n/dictionaries'
 import { routes } from './routes'
 import { allPages } from './seo'
@@ -26,6 +26,7 @@ export {
 } from './seo'
 export { LANG_TAG, OG_LOCALE } from './i18n/paths'
 export { missingTranslations } from './i18n/translate'
+export { gallery, site }
 
 const handler = createStaticHandler(routes)
 
