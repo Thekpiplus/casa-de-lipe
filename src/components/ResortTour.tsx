@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { trackEvent } from '../analytics'
-import { bookingUrl, site } from '../data/site'
+import { bookingLanguage, bookingUrl, site } from '../data/site'
 import { Link } from '../i18n/LocalLink'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
 import { SectionHeading } from './SectionHeading'
 import { SiteImage } from './SiteImage'
-
-const bookingLang = { en: 'en', th: 'th', zh: 'zh_CN' } as const
 
 /** Seconds into public/videos/casa-de-lipe-tour.mp4 where the narration of each part starts. */
 const chapters = [
@@ -185,7 +183,7 @@ export function ResortTour() {
             ))}
           </ol>
           <div className="tour-actions">
-            <a className="book-now" href={bookingUrl({ language: bookingLang[lang] })} target="_blank" rel="noreferrer">
+            <a className="book-now" href={bookingUrl({ language: bookingLanguage[lang] })} target="_blank" rel="noreferrer">
               {t('Book Now')}
             </a>
             <Link className="text-link" to="/villas">

@@ -9,7 +9,7 @@ import { HeadManager } from './HeadManager'
 import { SiteImage } from './SiteImage'
 import { SmoothScroll } from './SmoothScroll'
 import { SocialLinks } from './SocialLinks'
-import { bookingUrl, diningVenues, site, villas } from '../data/site'
+import { bookingLanguage, bookingUrl, diningVenues, site, villas } from '../data/site'
 import { addDays, resortToday } from '../dates'
 import { loadLanguage } from '../i18n/dictionaries'
 import { LangFlag } from '../i18n/flags'
@@ -19,12 +19,6 @@ import { LANG_TAG, langFromPath, localizePath } from '../i18n/paths'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
 import { findPageMeta } from '../seo'
-
-const bookingLang: Record<Lang, string> = {
-  en: 'en',
-  th: 'th',
-  zh: 'zh_CN',
-}
 
 const nav = [
   { to: '/', label: 'Home' },
@@ -106,7 +100,7 @@ function SiteLayout() {
       rooms,
       adults,
       children: 0,
-      language: bookingLang[lang],
+      language: bookingLanguage[lang],
     })
   }
 
@@ -353,7 +347,7 @@ function SiteLayout() {
           <span>{t('Koh Lipe, Satun, Thailand')}</span>
         </div>
       </footer>
-      <FloatingCta bookingLanguage={bookingLang[lang]} />
+      <FloatingCta bookingLanguage={bookingLanguage[lang]} />
       <CookieBanner />
     </>
   )

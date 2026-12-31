@@ -57,6 +57,9 @@ export const site = {
   },
 }
 
+/** Hoteliers.Guru opens Simplified Chinese only for `zh`. `zh_CN` falls back to English. */
+export const bookingLanguage = { en: 'en', th: 'th', zh: 'zh' } as const
+
 /** Build Hoteliers.Guru IBE search URL (same engine as casadelipe.com). */
 export function bookingUrl(opts?: {
   checkIn?: string

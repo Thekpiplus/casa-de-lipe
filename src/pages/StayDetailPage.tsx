@@ -5,7 +5,7 @@ import { Lightbox } from '../components/Lightbox'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
-import { bookingUrl, villas } from '../data/site'
+import { bookingLanguage, bookingUrl, villas } from '../data/site'
 import { Link, Navigate } from '../i18n/LocalLink'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
@@ -25,8 +25,6 @@ const slugRedirects: Record<string, string> = {
   'superior-family-ocean-pool-villa': 'family-ocean-view-villa-with-private-pool',
   'deluxe-family-ocean-pool-villa': 'family-ocean-view-villa-with-private-pool',
 }
-
-const bookingLang = { en: 'en', th: 'th', zh: 'zh_CN' } as const
 
 export default function StayDetailPage() {
   const { slug } = useParams()
@@ -80,7 +78,7 @@ export default function StayDetailPage() {
               </div>
             ) : null}
             <p style={{ marginTop: 28 }}>
-              <a className="book-now" href={bookingUrl({ language: bookingLang[lang] })} target="_blank" rel="noreferrer">
+              <a className="book-now" href={bookingUrl({ language: bookingLanguage[lang] })} target="_blank" rel="noreferrer">
                 {t('Reserve this villa')}
               </a>
             </p>
