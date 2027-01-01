@@ -46,7 +46,7 @@ export function ResortTour() {
   useEffect(() => {
     const track = videoRef.current?.textTracks[0]
     if (track) track.mode = 'showing'
-  }, [subtitles])
+  }, [subtitles, started])
 
   // Stop the sound when the visitor scrolls away from the player.
   useEffect(() => {
@@ -135,10 +135,10 @@ export function ResortTour() {
               setStarted(false)
             }}
           >
-            {subtitles ? (
+            {started && subtitles ? (
               <track
                 key={lang}
-                kind="subtitles"
+                kind="captions"
                 src={subtitles}
                 srcLang={lang}
                 label={lang === 'zh' ? '中文' : 'English'}
@@ -151,9 +151,9 @@ export function ResortTour() {
               type="button"
               className="tour-cover"
               onClick={() => play()}
-              aria-label={t('Play the Casa De Lipe resort tour video')}
+              aria-label={`${t('Play the Casa De Lipe resort tour video')} ${failed ? t('The video could not load. Tap to try again.') : '1:15'}`}
             >
-              <SiteImage src={site.tourPoster} width={720} height={1280} sizes="(max-width: 760px) 90vw, 360px" />
+              <SiteImage src={site.tourPoster} width={720} height={1280} sizes="360px" />
               <span className="tour-play" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z" />

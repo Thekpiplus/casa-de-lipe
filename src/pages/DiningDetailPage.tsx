@@ -4,7 +4,7 @@ import { Lightbox } from '../components/Lightbox'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
-import { diningVenues } from '../data/site'
+import { diningVenues } from '../data/catalog'
 import { useT } from '../i18n/useT'
 import NotFoundPage from './NotFoundPage'
 

@@ -53,14 +53,14 @@ export default function SalesPage() {
                 rel="noreferrer"
                 style={{ marginTop: 0 }}
               >
-                {t('More Information')}
+                {t('Download the residences brochure')}
               </a>
               <Link className="book-now" to="/contact?intent=sale">
                 {t('Enquire to purchase')}
               </Link>
             </p>
           </div>
-          <SiteImage src={site.hero} altHint={t('Casa De Lipe villas for sale')} />
+          <SiteImage src={site.hero} altHint={t('Casa De Lipe villas for sale')} sizes="(max-width: 640px) 90vw, (max-width: 900px) 92vw, 45vw" />
         </div>
       </section>
     </>

@@ -1,4 +1,5 @@
-import { bookingUrl, diningVenues, experiences, faqs, site, villas, weddings } from './data/site'
+import { diningVenues, experiences, faqs, villas, weddings } from './data/catalog'
+import { bookingUrl, site } from './data/site'
 import { LANG_TAG, LANGS, langFromPath, localizePath, type Lang } from './i18n/paths'
 import { getDictionary } from './i18n/dictionaries'
 import { translate } from './i18n/translate'

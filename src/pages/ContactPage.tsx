@@ -2,9 +2,11 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import { trackEvent } from '../analytics'
+import { MapEmbed } from '../components/MapEmbed'
 import PageHero from '../components/PageHero'
 import { SocialLinks } from '../components/SocialLinks'
-import { experiences, faqs, site, villas, weddings } from '../data/site'
+import { experiences, faqs, villas, weddings } from '../data/catalog'
+import { site } from '../data/site'
 import { addDays, isISODate, resortToday } from '../dates'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
@@ -355,13 +357,10 @@ export default function ContactPage() {
               <h3>{keepThaiWords(t('Find us on the sunset shore'))}</h3>
               <p>{t('Casa De Lipe sits on the north-west coast of Koh Lipe near Sunset Beach.')}</p>
               <div className="contact-google-frame">
-                <iframe
+                <MapEmbed
                   className="map-embed contact-google-embed"
                   title={t('Casa De Lipe Google Map')}
                   src="https://maps.google.com/maps?q=Casa%20De%20Lipe%20Koh%20Lipe&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
                 />
               </div>
               <a className="text-link" href={site.maps} target="_blank" rel="noreferrer">

@@ -1,5 +1,6 @@
-import { bookingUrl, diningVenues, experiences, faqs, site, villas, weddings } from './data/site'
-import { SITE_URL } from './seo'
+import { diningVenues, experiences, faqs, villas, weddings } from './data/catalog'
+import { bookingUrl, site } from './data/site'
+const SITE_URL = 'https://casadelipe.com'
 
 type ToolResult = { content: { type: 'text'; text: string }[] }
 

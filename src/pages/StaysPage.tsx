@@ -1,7 +1,8 @@
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
-import { site, villas } from '../data/site'
+import { villas } from '../data/catalog'
+import { site } from '../data/site'
 import { Link } from '../i18n/LocalLink'
 import { useT } from '../i18n/useT'
 
@@ -42,7 +43,7 @@ export default function StaysPage() {
                 key={villa.slug}
               >
                 <Link className="experience-row-media" to={`/villas/${villa.slug}`}>
-                  <SiteImage src={villa.image} altHint={t(villa.name)} sizes="(max-width: 900px) 100vw, 60vw" />
+                  <SiteImage src={villa.image} altHint={t(villa.name)} sizes="(max-width: 640px) 90vw, (max-width: 900px) 92vw, 60vw" />
                 </Link>
                 <div className="experience-row-copy">
                   <p className="eyebrow">{t(villa.type)}</p>

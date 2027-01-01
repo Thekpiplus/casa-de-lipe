@@ -4,7 +4,7 @@ import type Lenis from 'lenis'
 import { Lightbox } from '../components/Lightbox'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
-import { gallery } from '../data/site'
+import { gallery } from '../data/catalog'
 import { useImageAlt } from '../i18n/useImageAlt'
 import { useT } from '../i18n/useT'
 
@@ -84,7 +84,7 @@ export default function GalleryPage() {
                     style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}
                     onClick={() => setActive(i)}
                   >
-                    <SiteImage src={src} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+                    <SiteImage src={src} sizes="(max-width: 640px) 90vw, (max-width: 1100px) 50vw, 33vw" />
                   </button>
                 ))}
               </div>

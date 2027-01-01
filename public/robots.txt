@@ -8,3 +8,4 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://casadelipe.com/sitemap.xml
+Agentmap: /.well-known/ard.json

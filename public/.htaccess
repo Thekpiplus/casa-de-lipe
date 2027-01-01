@@ -10,6 +10,7 @@ AddType application/json .json
 AddType application/xml .xml
 AddType application/manifest+json .webmanifest
 AddType image/x-icon .ico
+AddType image/avif .avif
 AddCharset utf-8 .md .vtt .txt .json .xml .html
 
 RewriteEngine On
@@ -66,18 +67,18 @@ RewriteRule ^(.+)$ $1.html [L]
 
   <FilesMatch "\.(html|md)$">
     Header append Vary Accept
-    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap"
+    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap, </.well-known/ard.json>; rel=ard"
   </FilesMatch>
   <Files "index.html">
-    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap, </index.md>; rel=alternate, </.well-known/mcp/server-card.json>; rel=service-desc"
+    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap, </index.md>; rel=alternate, </.well-known/mcp/server-card.json>; rel=service-desc, </.well-known/ard.json>; rel=ard"
   </Files>
   <Files "index.md">
     Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap, </>; rel=canonical"
   </Files>
-  <FilesMatch "^(llms\.txt|sitemap\.xml|robots\.txt|server-card\.json|ai-catalog\.json|site-data\.json)$">
+  <FilesMatch "^(llms\.txt|sitemap\.xml|robots\.txt|server-card\.json|ai-catalog\.json|ard\.json|site-data\.json)$">
     Header set Access-Control-Allow-Origin "*"
   </FilesMatch>
-  <FilesMatch "^(server-card|ai-catalog)\.json$">
+  <FilesMatch "^(server-card|ai-catalog|ard)\.json$">
     Header set Access-Control-Allow-Methods "GET"
     Header set Access-Control-Allow-Headers "Content-Type, If-None-Match"
     Header set Access-Control-Expose-Headers "ETag"
@@ -91,6 +92,6 @@ RewriteRule ^(.+)$ $1.html [L]
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
   <ElseIf "%{REQUEST_URI} =~ m#^/(images|_img|og|videos|fonts|icons)/|^/favicon\.(ico|svg)$#">
-    Header set Cache-Control "public, max-age=604800"
+    Header set Cache-Control "public, max-age=31536000"
   </ElseIf>
 </IfModule>

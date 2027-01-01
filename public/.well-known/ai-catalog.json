@@ -3,8 +3,15 @@
   "entries": [
     {
       "identifier": "urn:air:casadelipe.com:mcp:resort-info",
+      "displayName": "Casa De Lipe resort information",
       "type": "application/mcp-server-card+json",
-      "url": "https://casadelipe.com/.well-known/mcp/server-card.json"
+      "url": "https://casadelipe.com/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "What pool villas does Casa De Lipe offer on Koh Lipe?",
+        "What is the address and phone number of Casa De Lipe?",
+        "What are the check-in and check-out times at Casa De Lipe?",
+        "How can I book a villa at Casa De Lipe?"
+      ]
     }
   ]
 }

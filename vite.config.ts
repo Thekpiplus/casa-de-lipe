@@ -18,7 +18,9 @@ function imageAltPlugin(): Plugin {
       syncImageAlts()
       server.watcher.add([path.resolve('public'), path.resolve('src/assets')])
       const refresh = (file: string) => {
-        if (!file.replace(/\\/g, '/').includes('/public/images/')) return
+        const normalized = file.replace(/\\/g, '/')
+        if (normalized.includes('/public/_img/')) return
+        if (!normalized.includes('/public/images/')) return
         syncImageAlts()
         void buildImageVariants()
       }

@@ -1,7 +1,7 @@
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
-import { diningVenues } from '../data/site'
+import { diningVenues } from '../data/catalog'
 import { Link } from '../i18n/LocalLink'
 import { useT } from '../i18n/useT'
 
@@ -36,7 +36,7 @@ export default function DiningPage() {
                 key={item.slug}
               >
                 <Link className="experience-row-media" to={`/dining/${item.slug}`}>
-                  <SiteImage src={item.image} altHint={item.name} sizes="(max-width: 900px) 100vw, 60vw" />
+                  <SiteImage src={item.image} altHint={item.name} sizes="(max-width: 640px) 90vw, (max-width: 900px) 92vw, 60vw" />
                 </Link>
                 <div className="experience-row-copy">
                   <SectionHeading as="h3" waveLabel={t(item.kicker)} className="dining-venue-heading">

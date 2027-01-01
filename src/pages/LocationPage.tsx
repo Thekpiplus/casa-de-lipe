@@ -1,9 +1,10 @@
 import { SectionHeading } from '../components/SectionHeading'
+import { MapEmbed } from '../components/MapEmbed'
 import PageHero from '../components/PageHero'
 import { site } from '../data/site'
 import { Link } from '../i18n/LocalLink'
 import { useT } from '../i18n/useT'
-import { HighlightGrid } from './HomePage'
+import { HighlightGrid } from '../components/HighlightGrid'
 
 export default function LocationPage() {
   const { t } = useT()
@@ -32,11 +33,10 @@ export default function LocationPage() {
               </a>
             </p>
           </div>
-          <iframe
+          <MapEmbed
             className="map-embed"
             title={t('Casa De Lipe map')}
             src="https://maps.google.com/maps?q=Casa%20De%20Lipe%20Koh%20Lipe&t=&z=14&ie=UTF8&iwloc=&output=embed"
-            loading="lazy"
           />
         </div>
         <div className="wrap" style={{ marginTop: 56 }}>

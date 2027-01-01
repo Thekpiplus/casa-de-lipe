@@ -5,7 +5,8 @@ import { Lightbox } from '../components/Lightbox'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
-import { bookingLanguage, bookingUrl, villas } from '../data/site'
+import { villas } from '../data/catalog'
+import { bookingLanguage, bookingUrl } from '../data/site'
 import { Link, Navigate } from '../i18n/LocalLink'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
@@ -122,7 +123,7 @@ export default function StayDetailPage() {
               .map((other) => (
                 <Link className="related-villa" to={`/villas/${other.slug}`} key={other.slug}>
                   <div className="related-villa-media">
-                    <SiteImage src={other.image} altHint={t(other.name)} sizes="(max-width: 900px) 100vw, 380px" />
+                    <SiteImage src={other.image} altHint={t(other.name)} sizes="(max-width: 640px) 90vw, (max-width: 900px) 92vw, 380px" />
                   </div>
                   <div className="related-villa-copy">
                     <h3>{keepThaiWords(t(other.name))}</h3>

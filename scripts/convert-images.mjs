@@ -21,13 +21,15 @@ const TEXT_FILE = /\.(tsx?|mjs|cjs|js|json|css|html|md)$/i
 
 /** App icons must stay PNG for iOS and Android (see build-icons.mjs). */
 const KEEP_FORMAT_DIRS = [path.join(ROOT, 'public', 'icons')]
+/** Responsive copies, including AVIF, are generated and must not be converted back to WebP. */
+const SKIP_DIRS = [path.join(ROOT, 'public', '_img')]
 
 function walk(dir, match) {
   if (!fs.existsSync(dir)) return []
   const out = []
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name)
-    if (KEEP_FORMAT_DIRS.includes(full)) continue
+    if (KEEP_FORMAT_DIRS.includes(full) || SKIP_DIRS.includes(full)) continue
     if (entry.isDirectory()) out.push(...walk(full, match))
     else if (match.test(entry.name)) out.push(full)
   }
@@ -75,7 +77,7 @@ export async function convertImages(files = IMAGE_DIRS.flatMap((d) => walk(d, CO
   const renames = []
   for (const file of files) {
     if (!CONVERTIBLE.test(file) || !fs.existsSync(file)) continue
-    if (KEEP_FORMAT_DIRS.some((dir) => path.resolve(file).startsWith(dir + path.sep))) continue
+    if ([...KEEP_FORMAT_DIRS, ...SKIP_DIRS].some((dir) => path.resolve(file).startsWith(dir + path.sep))) continue
     try {
       const r = await toWebp(file)
       renames.push(r)

@@ -25,7 +25,13 @@
   --hero-page: min(58svh, 600px, var(--hero-fit));
 }
 
-/* Cormorant and Outfit have no Thai or CJK glyphs; keep Latin text in the brand fonts. */
+/* Keep absolutely positioned photos in the same box they had before the AVIF source wrapper. */
+picture {
+  display: contents;
+}
+
+/* Cormorant and Outfit have no Thai or CJK glyphs. Thai keeps Latin in the brand fonts.
+   Chinese puts the system CJK face first so each character is not measured against Outfit. */
 html:lang(th) {
   --serif: 'Cormorant Garamond', 'Noto Serif Thai', Georgia, serif;
   --sans: 'Outfit', 'Noto Sans Thai', system-ui, sans-serif;
@@ -94,8 +100,8 @@ html:lang(th) :is(.date-picker-label, .guest-picker-label) {
 }
 
 html:lang(zh-Hans) {
-  --serif: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-  --sans: 'Outfit', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --serif: 'Songti SC', 'SimSun', 'Noto Serif SC', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Outfit', system-ui, sans-serif;
 }
 
 * {
@@ -2081,15 +2087,15 @@ h1.page-hero-kicker {
 }
 
 /* Deluxe header slides: pool guest (1) / interior + ocean balcony (2) */
-.page-hero-still.focus-deluxe:nth-child(1) {
+.page-hero-slides-layer > :nth-child(1) .page-hero-still.focus-deluxe {
   object-position: 60% 64%;
 }
 
-.page-hero-still.focus-deluxe:nth-child(2) {
+.page-hero-slides-layer > :nth-child(2) .page-hero-still.focus-deluxe {
   object-position: 82% 48%;
 }
 
-.page-hero-still.focus-deluxe:nth-child(3) {
+.page-hero-slides-layer > :nth-child(3) .page-hero-still.focus-deluxe {
   object-position: 55% 48%;
 }
 
@@ -2102,11 +2108,11 @@ h1.page-hero-kicker {
   object-position: 52% 45%;
 }
 
-.page-hero-still.focus-superior:nth-child(2) {
+.page-hero-slides-layer > :nth-child(2) .page-hero-still.focus-superior {
   object-position: 48% 45%;
 }
 
-.page-hero-still.focus-superior:nth-child(3) {
+.page-hero-slides-layer > :nth-child(3) .page-hero-still.focus-superior {
   object-position: 55% 48%;
 }
 
@@ -3168,11 +3174,20 @@ html:lang(zh-Hans) .highlight-card p {
   font-size: 13px;
 }
 
+/* Skip layout and paint for sections that are still off screen. */
+.section,
+.parallax-video,
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
 /* Footer */
 .footer {
   background: var(--cream);
   padding: 72px 0 28px;
   border-top: 1px solid var(--line);
+  contain-intrinsic-size: auto 560px;
 }
 
 .footer-grid {
@@ -3204,6 +3219,14 @@ html:lang(zh-Hans) .highlight-card p {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.7;
+}
+
+.footer li a,
+.legal-links a,
+.legal-links-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .footer ul {
@@ -4300,6 +4323,18 @@ html:lang(zh-Hans) .not-found-actions > * {
   height: 420px;
   border: 0;
   filter: grayscale(0.2);
+}
+
+.map-embed-launch {
+  display: grid;
+  place-items: center;
+  background: var(--sand);
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  filter: none;
 }
 
 .cta-dark {

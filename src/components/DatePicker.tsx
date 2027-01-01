@@ -131,6 +131,7 @@ export function DatePicker({ id, label, value, min, onChange }: DatePickerProps)
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={panelId}
+        data-iso={value}
         onClick={() => setOpen((v) => !v)}
       >
         <span className="date-picker-label">{label}</span>

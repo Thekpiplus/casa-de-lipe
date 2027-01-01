@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
-import { experiences } from '../data/site'
+import { experiences } from '../data/catalog'
 import { Link } from '../i18n/LocalLink'
 import { useT } from '../i18n/useT'
 import NotFoundPage from './NotFoundPage'

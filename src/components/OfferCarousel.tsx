@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import type { Villa } from '../data/site'
+import type { Villa } from '../data/catalog'
 import { CardLink, Link, useLocalizedNavigate } from '../i18n/LocalLink'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
@@ -173,9 +173,6 @@ export function OfferCarousel({ villas }: Props) {
               <article
                 className="offer-card"
                 key={villa.slug}
-                role="link"
-                tabIndex={0}
-                aria-label={t(villa.name)}
                 draggable={false}
                 style={
                   cardW
@@ -183,12 +180,6 @@ export function OfferCarousel({ villas }: Props) {
                     : undefined
                 }
                 onClick={() => openVilla(villa.slug)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    openVilla(villa.slug)
-                  }
-                }}
               >
                 <SiteImage
                   src={villa.image}

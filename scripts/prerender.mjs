@@ -70,6 +70,7 @@ function headTags(meta, { missing = false } = {}) {
         ].join('\n    '),
     '<link rel="sitemap" type="application/xml" href="/sitemap.xml" />',
     '<link rel="help" type="text/plain" href="/llms.txt" title="llms.txt" />',
+    '<link rel="ard" type="application/json" href="/.well-known/ard.json" title="ARD manifest" />',
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Casa De Lipe Pool Villa" />`,
     `<meta property="og:locale" content="${OG_LOCALE[meta.lang]}" />`,
@@ -95,13 +96,63 @@ function headTags(meta, { missing = false } = {}) {
   return tags.filter(Boolean).join('\n    ')
 }
 
+/** Point the LCP preload at the AVIF candidates the picture element will download. */
+function avifPreload(tag) {
+  if (!tag || tag.includes('.avif')) return tag
+  const rewritten = tag.replace(/imageSrcSet="([^"]*)"/, (_, srcset) => {
+    const avif = srcset
+      .split(', ')
+      .filter((part) => part.includes('/_img/'))
+      .map((part) => part.replace(/\.webp(?=[\s?]|$)/, '.avif'))
+      .join(', ')
+    return `imageSrcSet="${avif}"`
+  })
+  return rewritten.includes('type=') ? rewritten : rewritten.replace('<link ', '<link type="image/avif" ')
+}
+
+/** React stops emitting an image preload once the LCP photo sits inside picture. */
+function lcpPreload(html) {
+  const existing = html.match(/<link rel="preload" as="image"[^>]*>/)?.[0]
+  if (existing) return avifPreload(existing)
+  const picture = html.match(
+    /<picture><source type="image\/avif" srcSet="([^"]+)" sizes="([^"]+)"\/><img[^>]*fetchPriority="high"/,
+  )
+  if (!picture) return ''
+  return `<link rel="preload" as="image" type="image/avif" imageSrcSet="${picture[1]}" imageSizes="${picture[2]}" fetchPriority="high"/>`
+}
+
+/** Start the LCP image before fonts, scripts, and the large JSON-LD block. */
+function prioritizeLcp(html) {
+  const image = lcpPreload(html)
+  const fonts = [...html.matchAll(/[ \t]*<link rel="preload" href="\/fonts\/[^"]+" as="font"[^>]*>\n?/g)].map((match) => match[0])
+  let next = html
+  const original = html.match(/<link rel="preload" as="image"[^>]*>/)?.[0]
+  for (const font of fonts) next = next.replace(font, '')
+  if (original) {
+    next = next.replace(original, '')
+    // Keep one copy in the body so hydration still matches the prerendered tree.
+    if (image) next = next.replace('<div id="root">', `<div id="root">${image}`)
+  }
+  if (image) next = next.replace(/<meta\s+name="viewport"[^>]*>/, (viewport) => `${viewport}\n    ${image}`)
+  if (fonts.length) next = next.replace('</head>', `${fonts.join('')}  </head>`)
+  return next
+}
+
 function buildHtml(meta, body, opts) {
-  return template
+  const html = template
     .replace(/<html lang="[^"]*">/, `<html lang="${LANG_TAG[meta.lang]}">`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escText(meta.title)}</title>`)
     .replace(/\s*<meta\s+name="description"[\s\S]*?\/>/, '')
-    .replace('</head>', `    ${headTags(meta, opts)}\n  </head>`)
+    .replace(
+      '</head>',
+      `    ${
+        meta.lang === 'th'
+          ? '<link rel="preload" href="/fonts/noto-sans-thai-normal-thai.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />\n    <link rel="preload" href="/fonts/noto-serif-thai-normal-thai.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />\n    '
+          : ''
+      }${headTags(meta, opts)}\n  </head>`,
+    )
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+  return prioritizeLcp(html)
 }
 
 const turndown = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced' })

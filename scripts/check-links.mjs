@@ -89,7 +89,7 @@ for (const file of files) {
       if (attr === 'content' && !/^(https?:|\/)/.test(value)) continue
       checkUrl(value, where, route)
     }
-    for (const [, set] of text.matchAll(/\ssrcset="([^"]*)"/g))
+    for (const [, set] of text.matchAll(/\s(?:srcset|srcSet|imageSrcSet)="([^"]*)"/g))
       for (const part of set.split(',')) checkUrl(part.trim().split(/\s+/)[0], where, route)
   } else if (ext === '.md' || ext === '.txt') {
     for (const [, url] of text.matchAll(/\]\(([^)\s]+)\)/g)) checkUrl(url, where)

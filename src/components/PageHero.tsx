@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useAfterPriorityImage } from '../hooks/useAfterPriorityImage'
 import { useSlideSwipe } from '../hooks/useSlideSwipe'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
@@ -40,6 +41,9 @@ export default function PageHero({
   const { t } = useT()
   const [index, setIndex] = useState(0)
   const [dragging, setDragging] = useState(false)
+  const slidesReady = useAfterPriorityImage('.page-hero-slides-layer img.page-hero-still')
+  const [heroTouched, setHeroTouched] = useState(false)
+  const slidesMounted = slidesReady || heroTouched
   const sliding = slides.length > 1
   const imageSizes = fullHeight ? HERO_IMAGE_SIZES : PAGE_HERO_IMAGE_SIZES
   const activeTitle = slideTitles?.[index]?.trim() || title
@@ -58,31 +62,39 @@ export default function PageHero({
   }, [slides])
 
   useEffect(() => {
-    if (!sliding || dragging) return
+    if (!sliding || dragging || !slidesMounted) return
     const id = window.setInterval(() => {
       setIndex((i) => (i + 1) % slides.length)
     }, SLIDE_INTERVAL_MS)
     return () => window.clearInterval(id)
-  }, [sliding, slides.length, index, dragging])
+  }, [sliding, slides.length, index, dragging, slidesMounted])
 
   return (
     <section
       className={`page-hero${fullHeight ? ' page-hero-full' : ''}${sliding ? ' page-hero-slides' : ''}${dragging ? ' is-swiping' : ''}`}
       {...(sliding ? swipeHandlers : {})}
+      onPointerDown={(event) => {
+        setHeroTouched(true)
+        swipeHandlers.onPointerDown?.(event)
+      }}
     >
       {sliding ? (
         <div className="page-hero-slides-layer">
-          {slides.map((src, i) => (
-            <SiteImage
-              key={src}
-              className={`page-hero-still${imageClassName ? ` ${imageClassName}` : ''}${i === index ? ' is-active' : ''}`}
-              src={src}
-              altHint={slideTitles?.[i] || title}
-              priority={i === 0}
-              sizes={imageSizes}
-              draggable={false}
-            />
-          ))}
+          {slides.map((src, i) =>
+            i === 0 ||
+            (slidesMounted &&
+              (i === index || i === (index + 1) % slides.length || i === (index - 1 + slides.length) % slides.length)) ? (
+              <SiteImage
+                key={src}
+                className={`page-hero-still${imageClassName ? ` ${imageClassName}` : ''}${i === index ? ' is-active' : ''}`}
+                src={src}
+                altHint={slideTitles?.[i] || title}
+                priority={i === 0}
+                sizes={imageSizes}
+                draggable={false}
+              />
+            ) : null,
+          )}
         </div>
       ) : (
         <SiteImage className={imageClassName} src={image} altHint={title} priority sizes={imageSizes} />

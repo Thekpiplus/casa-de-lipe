@@ -9,7 +9,8 @@ import { HeadManager } from './HeadManager'
 import { SiteImage } from './SiteImage'
 import { SmoothScroll } from './SmoothScroll'
 import { SocialLinks } from './SocialLinks'
-import { bookingLanguage, bookingUrl, diningVenues, site, villas } from '../data/site'
+import { diningNav, experienceNav, villaNav, weddingNav } from '../data/nav'
+import { bookingLanguage, bookingUrl, site } from '../data/site'
 import { addDays, resortToday } from '../dates'
 import { loadLanguage } from '../i18n/dictionaries'
 import { LangFlag } from '../i18n/flags'
@@ -18,19 +19,18 @@ import { Link, NavLink } from '../i18n/LocalLink'
 import { LANG_TAG, langFromPath, localizePath } from '../i18n/paths'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
-import { findPageMeta } from '../seo'
 
 const nav = [
   { to: '/', label: 'Home' },
   {
     to: '/villas',
     label: 'Villas',
-    children: villas.map((v) => ({ to: `/villas/${v.slug}`, label: v.name })),
+    children: villaNav.map((v) => ({ to: `/villas/${v.slug}`, label: v.name })),
   },
   {
     to: '/dining',
     label: 'Dining',
-    children: diningVenues.map((d) => ({ to: `/dining/${d.slug}`, label: d.name })),
+    children: diningNav.map((d) => ({ to: `/dining/${d.slug}`, label: d.name })),
   },
   { to: '/experiences', label: 'Experiences' },
   { to: '/events', label: 'Special Events' },
@@ -71,21 +71,62 @@ export default function Layout() {
   )
 }
 
+const STATIC_PATHS = new Set([
+  '/',
+  '/villas',
+  '/dining',
+  '/experiences',
+  '/events',
+  '/offers',
+  '/gallery',
+  '/about',
+  '/location',
+  '/villas-for-sale',
+  '/contact',
+  '/terms',
+  '/privacy',
+])
+
+function pageExists(pathname: string) {
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  const lang = langFromPath(clean)
+  const base = lang === 'en' ? clean : clean.replace(new RegExp(`^/${lang}`), '') || '/'
+  if (STATIC_PATHS.has(base)) return true
+  if (base.startsWith('/villas/')) return villaNav.some((villa) => `/villas/${villa.slug}` === base)
+  if (base.startsWith('/dining/')) return diningNav.some((venue) => `/dining/${venue.slug}` === base)
+  if (base.startsWith('/experiences/')) return experienceNav.some((slug) => `/experiences/${slug}` === base)
+  if (base.startsWith('/events/')) return weddingNav.some((slug) => `/events/${slug}` === base)
+  return false
+}
+
+/** Keep the prerendered stay dates so hydration matches HTML built on an earlier day. */
+function prerenderedStayDate(id: string, fallback: string) {
+  if (typeof document === 'undefined') return fallback
+  return document.getElementById(id)?.getAttribute('data-iso') || fallback
+}
+
 function SiteLayout() {
   const location = useLocation()
   const { t, lang } = useT()
   const [open, setOpen] = useState(false)
-  const isMissing = findPageMeta(location.pathname).path === '/404'
+  const isMissing = !pageExists(location.pathname)
   const switchTo = (code: Lang) =>
     isMissing ? localizePath('/', code) : localizePath(location.pathname, code) + location.search + location.hash
   const today = resortToday()
-  const [checkIn, setCheckIn] = useState(today)
-  const [checkOut, setCheckOut] = useState(() => addDays(today, 1))
+  const [checkIn, setCheckIn] = useState(() => prerenderedStayDate('checkin', today))
+  const [checkOut, setCheckOut] = useState(() => prerenderedStayDate('checkout', addDays(today, 1)))
   const [guests, setGuests] = useState('1')
 
   useEffect(() => {
     setOpen(false)
   }, [location.pathname])
+
+  useEffect(() => {
+    const now = resortToday()
+    if (checkIn >= now) return
+    setCheckIn(now)
+    setCheckOut(addDays(now, 1))
+  }, [checkIn])
 
   function goBook(e?: FormEvent) {
     e?.preventDefault()
@@ -112,8 +153,8 @@ function SiteLayout() {
         {t('Skip to content')}
       </a>
       <header className="header">
-        <Link to="/" className="logo" aria-label={t('Casa De Lipe home')}>
-          <SiteImage src={site.logo} priority />
+        <Link to="/" className="logo">
+          <SiteImage src={site.logo} eager />
           <span className="wordmark">
             Casa De Lipe
             <small>{t('Koh Lipe')}</small>
@@ -154,7 +195,7 @@ function SiteLayout() {
                 to={switchTo(item.code)}
                 className={`lang-option${item.code === lang ? ' active' : ''}`}
                 aria-current={item.code === lang ? 'true' : undefined}
-                aria-label={item.label}
+                aria-label={item.short === item.label ? item.label : `${item.short} ${item.label}`}
                 hrefLang={LANG_TAG[item.code]}
                 lang={LANG_TAG[item.code]}
                 onPointerEnter={() => void loadLanguage(item.code)}
@@ -316,7 +357,9 @@ function SiteLayout() {
           </div>
         </div>
         <div className="wrap legal">
-          <span>{t('© {year} Casa De Lipe Pool Villa. All Rights Reserved.', { year: new Date().getFullYear() })}</span>
+          <span suppressHydrationWarning>
+            {t('© {year} Casa De Lipe Pool Villa. All Rights Reserved.', { year: new Date().getFullYear() })}
+          </span>
           <nav className="legal-links" aria-label={t('Legal')}>
             <Link to="/about">{t('About Us')}</Link>
             <Link to="/contact">{t('Contact')}</Link>

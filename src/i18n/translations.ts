@@ -539,6 +539,7 @@ export const translations: Record<string, Entry> = {
     zh: '飞抵合艾或董里，乘坐度假村专车前往巴卡拉码头，再乘渡轮穿越塔鲁陶国家公园抵达丽贝岛。',
   },
   'Open in Google Maps': { th: 'เปิดใน Google Maps', zh: '在 Google 地图中打开' },
+  'Show map': { th: 'แสดงแผนที่', zh: '显示地图' },
   'Casa De Lipe map': { th: 'แผนที่ Casa De Lipe', zh: 'Casa De Lipe 地图' },
   'Let us arrange your transfer': { th: 'ให้เราจัดการการเดินทางให้คุณ', zh: '交给我们安排接送' },
   'Limousine, ferry, and villa arrival can be planned in one message.': {
@@ -559,7 +560,7 @@ export const translations: Record<string, Entry> = {
     th: 'สอบถามวิลล่าที่มีขายและนัดชมโครงการ กรุณาอีเมลถึง {email} หรือโทร {phone}',
     zh: '如需了解在售别墅或预约私人看房，请发送邮件至 {email} 或致电 {phone}。',
   },
-  'More Information': { th: 'ข้อมูลเพิ่มเติม', zh: '更多信息' },
+  'Download the residences brochure': { th: 'ดาวน์โหลดโบรชัวร์ที่พัก', zh: '下载住宅手册' },
   'Enquire to purchase': { th: 'สอบถามเพื่อซื้อ', zh: '咨询购买' },
   'Casa De Lipe villas for sale': { th: 'วิลล่า Casa De Lipe สำหรับขาย', zh: 'Casa De Lipe 别墅出售' },
 

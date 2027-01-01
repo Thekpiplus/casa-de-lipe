@@ -1,7 +1,7 @@
 import { SectionHeading } from '../components/SectionHeading'
 import PageHero from '../components/PageHero'
 import { SiteImage } from '../components/SiteImage'
-import { experiences } from '../data/site'
+import { experiences } from '../data/catalog'
 import { Link } from '../i18n/LocalLink'
 import { useT } from '../i18n/useT'
 
@@ -41,7 +41,7 @@ export default function ExperiencesPage() {
                 key={item.slug}
               >
                 <Link className="experience-row-media" to={`/experiences/${item.slug}`}>
-                  <SiteImage src={item.image} altHint={t(item.name)} sizes="(max-width: 900px) 100vw, 60vw" />
+                  <SiteImage src={item.image} altHint={t(item.name)} sizes="(max-width: 640px) 90vw, (max-width: 900px) 92vw, 60vw" />
                 </Link>
                 <div className="experience-row-copy">
                   <p className="eyebrow">{t(item.kicker)}</p>

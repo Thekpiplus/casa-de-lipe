@@ -5,10 +5,12 @@ import { ParallaxVideo } from '../components/ParallaxVideo'
 import { ResortTour } from '../components/ResortTour'
 import { SectionHeading } from '../components/SectionHeading'
 import { HERO_IMAGE_SIZES, SiteImage } from '../components/SiteImage'
+import { HighlightGrid } from '../components/HighlightGrid'
 import { WaveLine } from '../components/WaveLine'
-import { experiences, homeHighlights, site, testimonials, villas } from '../data/site'
+import { experiences, testimonials, villas } from '../data/catalog'
+import { site } from '../data/site'
+import { useAfterPriorityImage } from '../hooks/useAfterPriorityImage'
 import { useSlideSwipe } from '../hooks/useSlideSwipe'
-import { Link } from '../i18n/LocalLink'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useImageAlt } from '../i18n/useImageAlt'
 import { useT } from '../i18n/useT'
@@ -20,6 +22,9 @@ export default function HomePage() {
   const [heroIndex, setHeroIndex] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [videoOk, setVideoOk] = useState(Boolean(site.heroVideo))
+  const slidesReady = useAfterPriorityImage('.hero-slides img.hero-still')
+  const [heroTouched, setHeroTouched] = useState(false)
+  const slidesMounted = slidesReady || heroTouched
   const imageAlt = useImageAlt()
   const heroSlides = site.heroSlides?.length ? site.heroSlides : [site.hero]
   const featured = experiences.filter((e) =>
@@ -37,16 +42,23 @@ export default function HomePage() {
   bindIndex(heroIndex)
 
   useEffect(() => {
-    if (!slideEnabled || dragging) return
+    if (!slideEnabled || dragging || !slidesMounted) return
     const id = window.setInterval(() => {
       setHeroIndex((i) => (i + 1) % heroSlides.length)
     }, HERO_INTERVAL_MS)
     return () => window.clearInterval(id)
-  }, [slideEnabled, heroSlides.length, heroIndex, dragging])
+  }, [slideEnabled, heroSlides.length, heroIndex, dragging, slidesMounted])
 
   return (
     <>
-      <section className={`hero${dragging ? ' is-swiping' : ''}`} {...(slideEnabled ? swipeHandlers : {})}>
+      <section
+        className={`hero${dragging ? ' is-swiping' : ''}`}
+        {...(slideEnabled ? swipeHandlers : {})}
+        onPointerDown={(event) => {
+          setHeroTouched(true)
+          swipeHandlers.onPointerDown?.(event)
+        }}
+      >
         {videoOk ? (
           <video
             className="hero-bg hero-video"
@@ -63,16 +75,22 @@ export default function HomePage() {
           </video>
         ) : (
           <div className="hero-slides">
-            {heroSlides.map((src, i) => (
-              <SiteImage
-                key={src}
-                className={`hero-bg hero-still${i === heroIndex ? ' is-active' : ''}${i === 1 ? ' focus-hero-slide-2' : i >= 1 ? ' hero-focus-down' : ''}`}
-                src={src}
-                priority={i === 0}
-                sizes={HERO_IMAGE_SIZES}
-                draggable={false}
-              />
-            ))}
+            {heroSlides.map((src, i) =>
+              i === 0 ||
+              (slidesMounted &&
+                (i === heroIndex ||
+                  i === (heroIndex + 1) % heroSlides.length ||
+                  i === (heroIndex - 1 + heroSlides.length) % heroSlides.length)) ? (
+                <SiteImage
+                  key={src}
+                  className={`hero-bg hero-still${i === heroIndex ? ' is-active' : ''}${i === 1 ? ' focus-hero-slide-2' : i >= 1 ? ' hero-focus-down' : ''}`}
+                  src={src}
+                  priority={i === 0}
+                  sizes={HERO_IMAGE_SIZES}
+                  draggable={false}
+                />
+              ) : null,
+            )}
           </div>
         )}
         <div className="hero-copy">
@@ -106,7 +124,7 @@ export default function HomePage() {
             <div className="point">
               <SiteImage
                 className="point-icon point-icon-img"
-                src="/images/icon-private-beach.webp"
+                src="/images/icon-private-beach.webp?v=2"
                 width={72}
                 height={72}
               />
@@ -120,7 +138,7 @@ export default function HomePage() {
             <div className="point">
               <SiteImage
                 className="point-icon point-icon-img"
-                src="/images/icon-ten-villas.webp"
+                src="/images/icon-ten-villas.webp?v=2"
                 width={72}
                 height={72}
               />
@@ -134,7 +152,7 @@ export default function HomePage() {
             <div className="point">
               <SiteImage
                 className="point-icon point-icon-img"
-                src="/images/icon-heart-tarutao.webp"
+                src="/images/icon-heart-tarutao.webp?v=2"
                 width={72}
                 height={72}
               />
@@ -226,7 +244,7 @@ export default function HomePage() {
           <div className="quotes">
             {testimonials.map((item) => (
               <blockquote className="quote" key={item.name}>
-                <div className="quote-stars" aria-label={t('{n} out of 5 stars', { n: item.stars })}>
+                <div className="quote-stars" role="img" aria-label={t('{n} out of 5 stars', { n: item.stars })}>
                   {Array.from({ length: item.stars }, (_, i) => (
                     <span key={i} aria-hidden="true">
                       ★
@@ -261,22 +279,5 @@ export function HighlightsSection() {
         <HighlightGrid />
       </div>
     </section>
-  )
-}
-
-export function HighlightGrid() {
-  const { t } = useT()
-  return (
-    <div className="highlight-grid">
-      {homeHighlights.map((item) => (
-        <Link className="highlight-card" to={item.to} key={item.title}>
-          <div className="highlight-card-media">
-            <SiteImage src={item.image} altHint={t(item.title)} className={item.focus} sizes="(max-width: 900px) 50vw, 25vw" />
-          </div>
-          <h3>{keepThaiWords(t(item.title))}</h3>
-          <p>{t(item.text)}</p>
-        </Link>
-      ))}
-    </div>
   )
 }

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import type { Experience } from '../data/site'
+import type { Experience } from '../data/catalog'
 import { CardLink, useLocalizedNavigate } from '../i18n/LocalLink'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
@@ -179,9 +179,6 @@ export function ExperienceCarousel({ items }: Props) {
               <article
                 className="exp-card exp-carousel-card"
                 key={item.slug}
-                role="link"
-                tabIndex={0}
-                aria-label={t(displayName(item))}
                 draggable={false}
                 style={
                   cardW
@@ -189,12 +186,6 @@ export function ExperienceCarousel({ items }: Props) {
                     : undefined
                 }
                 onClick={() => openItem(item.slug)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    openItem(item.slug)
-                  }
-                }}
               >
                 <SiteImage
                   src={item.image}
