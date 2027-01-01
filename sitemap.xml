@@ -1,0 +1,1233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://casadelipe.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://casadelipe.com/images/resort-tour-poster.webp</video:thumbnail_loc>
+      <video:title>A Day at Casa De Lipe</video:title>
+      <video:description>A short walk through Casa De Lipe, from the private beach and pool villas to dinner by the sea as the sun goes down.</video:description>
+      <video:content_loc>https://casadelipe.com/videos/casa-de-lipe-tour.mp4</video:content_loc>
+      <video:duration>75</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/villas</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/villas/honeymoon-oceanfront-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-3.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/villas/honeymoon-ocean-view-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/villas/deluxe-ocean-view-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/villas/family-ocean-view-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/family-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/family-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/family-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/family-ocean-view-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-5.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/dining</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/dining" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/dining" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/dining" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/dining" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/the-deck-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/dining/the-deck</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/dining/the-deck" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/dining/the-deck" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/dining/the-deck" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/dining/the-deck" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/the-deck-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/dining/the-red-bar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/dining/the-red-bar" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/dining/the-red-bar" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/dining/the-red-bar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/dining/the-red-bar" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/the-red-bar.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/experiences</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/experiences-header.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/experiences/kayaking</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/kayaking" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/kayaking" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/kayaking" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/kayaking" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-kayaking.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/experiences/massage</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/massage" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/massage" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/massage" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/massage" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-massage.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/experiences/island-tour-join</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/island-tour-join" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/island-tour-join" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/island-tour-join" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/island-tour-join" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-island-tour-join.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/experiences/island-tour-private</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/island-tour-private" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/island-tour-private" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/island-tour-private" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/island-tour-private" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-island-tour-private.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/experiences/sunset-catamaran</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/sunset-catamaran" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/sunset-catamaran" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/sunset-catamaran" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/sunset-catamaran" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-sunset-catamaran.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/events</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/events" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/events" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/events" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/events" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/events-header.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/events/romantic-western-wedding</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/events/romantic-western-wedding" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/events/romantic-western-wedding" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/events/romantic-western-wedding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/events/romantic-western-wedding" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/wedding-western.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/events/thai-serenity-wedding</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/events/thai-serenity-wedding" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/events/thai-serenity-wedding" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/events/thai-serenity-wedding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/events/thai-serenity-wedding" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/wedding-thai.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/offers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/offers" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/offers" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/offers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/offers" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/offers-header.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/gallery</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/gallery" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/gallery" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/gallery" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/gallery" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-19.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-20.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-21.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-22.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-23.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-24.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-25.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-26.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-27.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-28.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-29.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-30.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-31.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-32.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-33.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-34.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-35.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-36.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-37.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-38.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-39.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-40.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-41.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-42.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-43.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-44.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-45.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-46.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-47.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-48.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-49.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-50.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-19.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-20.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-21.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-22.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-23.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-24.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-25.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-26.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-27.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-28.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-29.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-30.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-19.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-20.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-21.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-22.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-23.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-24.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-25.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-26.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-12.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/about" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/about" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/about" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/location</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/location" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/location" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/location" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/location" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/villas-for-sale</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas-for-sale" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas-for-sale" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas-for-sale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas-for-sale" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/contact" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/contact" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://casadelipe.com/images/contact-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/terms" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/terms" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/terms" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.2</priority>
+    <image:image><image:loc>https://casadelipe.com/images/contact-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/privacy" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.2</priority>
+    <image:image><image:loc>https://casadelipe.com/images/contact-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://casadelipe.com/images/resort-tour-poster.webp</video:thumbnail_loc>
+      <video:title>A Day at Casa De Lipe</video:title>
+      <video:description>A short walk through Casa De Lipe, from the private beach and pool villas to dinner by the sea as the sun goes down.</video:description>
+      <video:content_loc>https://casadelipe.com/videos/casa-de-lipe-tour.mp4</video:content_loc>
+      <video:duration>75</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/villas</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/villas/honeymoon-oceanfront-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-3.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/villas/honeymoon-ocean-view-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/villas/deluxe-ocean-view-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/villas/family-ocean-view-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/family-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/family-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/family-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/family-ocean-view-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-5.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/dining</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/dining" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/dining" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/dining" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/dining" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/the-deck-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/dining/the-deck</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/dining/the-deck" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/dining/the-deck" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/dining/the-deck" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/dining/the-deck" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/the-deck-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/dining/the-red-bar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/dining/the-red-bar" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/dining/the-red-bar" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/dining/the-red-bar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/dining/the-red-bar" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/the-red-bar.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/experiences</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/experiences-header.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/experiences/kayaking</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/kayaking" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/kayaking" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/kayaking" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/kayaking" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-kayaking.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/experiences/massage</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/massage" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/massage" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/massage" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/massage" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-massage.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/experiences/island-tour-join</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/island-tour-join" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/island-tour-join" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/island-tour-join" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/island-tour-join" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-island-tour-join.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/experiences/island-tour-private</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/island-tour-private" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/island-tour-private" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/island-tour-private" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/island-tour-private" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-island-tour-private.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/experiences/sunset-catamaran</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/sunset-catamaran" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/sunset-catamaran" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/sunset-catamaran" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/sunset-catamaran" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-sunset-catamaran.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/events</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/events" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/events" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/events" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/events" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/events-header.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/events/romantic-western-wedding</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/events/romantic-western-wedding" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/events/romantic-western-wedding" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/events/romantic-western-wedding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/events/romantic-western-wedding" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/wedding-western.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/events/thai-serenity-wedding</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/events/thai-serenity-wedding" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/events/thai-serenity-wedding" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/events/thai-serenity-wedding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/events/thai-serenity-wedding" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/wedding-thai.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/offers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/offers" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/offers" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/offers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/offers" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/offers-header.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/gallery</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/gallery" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/gallery" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/gallery" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/gallery" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-19.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-20.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-21.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-22.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-23.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-24.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-25.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-26.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-27.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-28.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-29.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-30.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-31.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-32.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-33.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-34.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-35.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-36.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-37.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-38.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-39.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-40.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-41.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-42.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-43.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-44.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-45.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-46.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-47.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-48.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-49.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-50.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-19.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-20.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-21.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-22.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-23.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-24.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-25.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-26.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-27.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-28.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-29.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-30.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-19.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-20.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-21.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-22.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-23.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-24.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-25.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-26.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-12.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/about" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/about" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/about" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/location</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/location" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/location" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/location" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/location" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/villas-for-sale</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas-for-sale" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas-for-sale" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas-for-sale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas-for-sale" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/contact" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/contact" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://casadelipe.com/images/contact-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/terms" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/terms" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/terms" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.2</priority>
+    <image:image><image:loc>https://casadelipe.com/images/contact-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/th/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/privacy" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.2</priority>
+    <image:image><image:loc>https://casadelipe.com/images/contact-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://casadelipe.com/images/resort-tour-poster.webp</video:thumbnail_loc>
+      <video:title>A Day at Casa De Lipe</video:title>
+      <video:description>A short walk through Casa De Lipe, from the private beach and pool villas to dinner by the sea as the sun goes down.</video:description>
+      <video:content_loc>https://casadelipe.com/videos/casa-de-lipe-tour.mp4</video:content_loc>
+      <video:duration>75</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/villas</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/villas/honeymoon-oceanfront-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/honeymoon-oceanfront-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-3.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/villas/honeymoon-ocean-view-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/honeymoon-ocean-view-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/villas/deluxe-ocean-view-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/deluxe-ocean-view-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/villas/family-ocean-view-villa-with-private-pool</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas/family-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas/family-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas/family-ocean-view-villa-with-private-pool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas/family-ocean-view-villa-with-private-pool" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://casadelipe.com/images/villas-header-5.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/dining</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/dining" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/dining" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/dining" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/dining" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/the-deck-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/dining/the-deck</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/dining/the-deck" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/dining/the-deck" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/dining/the-deck" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/dining/the-deck" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/the-deck-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/dining/the-red-bar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/dining/the-red-bar" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/dining/the-red-bar" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/dining/the-red-bar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/dining/the-red-bar" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/the-red-bar.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/experiences</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/experiences-header.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/experiences/kayaking</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/kayaking" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/kayaking" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/kayaking" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/kayaking" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-kayaking.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/experiences/massage</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/massage" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/massage" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/massage" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/massage" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-massage.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/experiences/island-tour-join</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/island-tour-join" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/island-tour-join" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/island-tour-join" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/island-tour-join" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-island-tour-join.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/experiences/island-tour-private</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/island-tour-private" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/island-tour-private" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/island-tour-private" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/island-tour-private" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-island-tour-private.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/experiences/sunset-catamaran</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/experiences/sunset-catamaran" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/experiences/sunset-catamaran" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/experiences/sunset-catamaran" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/experiences/sunset-catamaran" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/exp-sunset-catamaran.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/events</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/events" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/events" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/events" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/events" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/events-header.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/events/romantic-western-wedding</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/events/romantic-western-wedding" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/events/romantic-western-wedding" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/events/romantic-western-wedding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/events/romantic-western-wedding" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/wedding-western.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/events/thai-serenity-wedding</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/events/thai-serenity-wedding" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/events/thai-serenity-wedding" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/events/thai-serenity-wedding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/events/thai-serenity-wedding" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/wedding-thai.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/offers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/offers" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/offers" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/offers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/offers" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://casadelipe.com/images/offers-header.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/gallery</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/gallery" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/gallery" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/gallery" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/gallery" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-overview-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-19.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-20.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-21.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-22.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-23.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-24.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-25.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-26.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-27.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-28.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-29.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-30.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-31.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-32.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-33.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-34.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-35.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-36.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-37.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-38.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-39.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-40.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-41.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-42.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-43.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-44.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-45.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-46.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-47.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-48.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-49.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-resort-50.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-19.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-20.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-21.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-22.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-23.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-24.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-25.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-26.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-27.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-28.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-29.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-villas-30.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-16.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-17.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-18.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-19.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-20.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-21.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-22.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-23.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-24.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-25.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-dining-26.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-walking-street-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-02.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-04.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-07.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-08.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-09.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://casadelipe.com/images/gallery-island-12.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/about" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/about" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/about" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/location</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/location" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/location" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/location" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/location" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/villas-for-sale</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/villas-for-sale" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/villas-for-sale" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/villas-for-sale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/villas-for-sale" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://casadelipe.com/images/hero-aerial.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/contact" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/contact" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://casadelipe.com/images/contact-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/terms" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/terms" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/terms" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.2</priority>
+    <image:image><image:loc>https://casadelipe.com/images/contact-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://casadelipe.com/zh/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casadelipe.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://casadelipe.com/th/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://casadelipe.com/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casadelipe.com/privacy" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.2</priority>
+    <image:image><image:loc>https://casadelipe.com/images/contact-hero.webp</image:loc></image:image>
+  </url>
+</urlset>

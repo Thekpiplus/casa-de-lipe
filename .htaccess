@@ -1,0 +1,97 @@
+Options -MultiViews -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+AddType text/markdown .md
+AddType text/vtt .vtt
+AddType text/plain .txt
+AddType application/json .json
+AddType application/xml .xml
+AddType application/manifest+json .webmanifest
+AddType image/x-icon .ico
+AddType image/avif .avif
+AddCharset utf-8 .md .vtt .txt .json .xml .html
+
+RewriteEngine On
+RewriteBase /
+
+# Git auto-deploy clones into the document root
+RewriteRule (^|/)\.git(/|$) - [F,L]
+
+# One public host. www currently serves the same pages as the apex domain.
+RewriteCond %{HTTP_HOST} ^www\.casadelipe\.com$ [NC]
+RewriteRule ^ https://casadelipe.com%{REQUEST_URI} [R=301,L]
+
+# Legacy URLs from the previous website, still listed in search results
+RewriteRule ^((?:th|zh)/)?contactus/?$ /$1contact [R=301,L]
+RewriteRule ^((?:th|zh)/)?our-story/?$ /$1about [R=301,L]
+RewriteRule ^((?:th|zh)/)?special-events/?$ /$1events [R=301,L]
+RewriteRule ^((?:th|zh)/)?wedding-packages/?$ /$1events [R=301,L]
+RewriteRule ^((?:th|zh)/)?wedding-packages/romantic-western-wedding-package/?$ /$1events/romantic-western-wedding [R=301,L]
+RewriteRule ^((?:th|zh)/)?wedding-packages/thai-serenity-wedding-experience/?$ /$1events/thai-serenity-wedding [R=301,L]
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/oceanfront-pool-villa/?$ /$1villas/honeymoon-oceanfront-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/deluxe-ocean-pool-villa/?$ /$1villas/honeymoon-ocean-view-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/superior-ocean-pool-villa/?$ /$1villas/deluxe-ocean-view-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?(?:villas|stays)/(?:superior|deluxe)-family-ocean-pool-villa/?$ /$1villas/family-ocean-view-villa-with-private-pool [R=301,L]
+RewriteRule ^((?:th|zh)/)?stays/?$ /$1villas [R=301,L]
+RewriteRule ^((?:th|zh)/)?stays/([^/]+)/?$ /$1villas/$2 [R=301,L]
+RewriteRule ^((?:th|zh)/)?faq/?$ /$1contact#faq [R=301,NE,L]
+
+# MCP endpoint. Clients are given /mcp.php: Hostinger's CDN corrupts POST responses sent through this rewrite.
+RewriteRule ^mcp/?$ mcp.php [L]
+
+# Drop trailing slashes (except the root)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Markdown for agents that send Accept: text/markdown
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^$ index.md [L]
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{REQUEST_FILENAME}.md -f
+RewriteRule ^(.+)$ $1.md [L]
+
+# Clean URLs: /villas -> villas.html. Anything else that is not a file gets the 404 page.
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# Bare rel tokens: LiteSpeed keeps the backslashes of escaped quotes. `set` avoids duplicates on rewritten URLs.
+<IfModule mod_headers.c>
+  # HSTS leaves out includeSubDomains so subdomains without HTTPS keep working.
+  Header set Strict-Transport-Security "max-age=31536000"
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  <FilesMatch "\.(html|md)$">
+    Header append Vary Accept
+    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap, </.well-known/ard.json>; rel=ard"
+  </FilesMatch>
+  <Files "index.html">
+    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap, </index.md>; rel=alternate, </.well-known/mcp/server-card.json>; rel=service-desc, </.well-known/ard.json>; rel=ard"
+  </Files>
+  <Files "index.md">
+    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap, </>; rel=canonical"
+  </Files>
+  <FilesMatch "^(llms\.txt|sitemap\.xml|robots\.txt|server-card\.json|ai-catalog\.json|ard\.json|site-data\.json)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+  <FilesMatch "^(server-card|ai-catalog|ard)\.json$">
+    Header set Access-Control-Allow-Methods "GET"
+    Header set Access-Control-Allow-Headers "Content-Type, If-None-Match"
+    Header set Access-Control-Expose-Headers "ETag"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Vite fingerprints everything in /assets, so it can be cached forever.
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <ElseIf "%{REQUEST_URI} =~ m#^/(images|_img|og|videos|fonts|icons)/|^/favicon\.(ico|svg)$#">
+    Header set Cache-Control "public, max-age=31536000"
+  </ElseIf>
+</IfModule>

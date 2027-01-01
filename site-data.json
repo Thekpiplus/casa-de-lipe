@@ -1,0 +1,359 @@
+{
+  "site": {
+    "name": "Casa De Lipe Pool Villa",
+    "tagline": "The Ultimate Sunset Pool Villa Residence on Koh Lipe",
+    "telephone": "(+66) 63-649-5942",
+    "email": "casadelipe@gmail.com",
+    "address": "88 M.8 Koh Lipe, T. Koh Sarai, Mueang Satun, Satun, 91000 Thailand",
+    "map": "https://maps.google.com/?q=Casa+De+Lipe+Koh+Lipe",
+    "checkIn": {
+      "from": "14:00",
+      "until": "20:00"
+    },
+    "checkOut": {
+      "from": "06:00",
+      "until": "11:00"
+    },
+    "social": {
+      "facebook": "https://www.facebook.com/casadelipe/",
+      "instagram": "https://www.instagram.com/casadelipe/",
+      "line": "https://line.me/R/ti/p/@123lfhjq"
+    },
+    "website": "https://casadelipe.com",
+    "booking": {
+      "baseUrl": "https://ibe.hoteliers.guru/ibe/search-room-rate",
+      "hotelId": "5346",
+      "language": "en",
+      "url": "https://ibe.hoteliers.guru/ibe/search-room-rate?hotel_id=5346&language=en&chknoofroom=1&total_adult=1&total_child=0"
+    }
+  },
+  "villas": [
+    {
+      "slug": "honeymoon-oceanfront-villa-with-private-pool",
+      "name": "Honeymoon Oceanfront Villa With Private Pool",
+      "size": "42 sqm",
+      "type": "Pool Villa",
+      "guests": "2 Persons",
+      "bed": "King Bed",
+      "summary": "Set apart in its own corner of Casa De Lipe, this villa offers the most secluded stay on the property.",
+      "description": "Watch a mesmerising sunset from your private balcony as you relax in the villa’s plunge pool. Spend a romantic evening in the private indoor dining area, where our butler and chef create a memorable experience just for you.",
+      "amenities": [
+        "42 sqm",
+        "2 Persons",
+        "Private Pool",
+        "Balcony",
+        "Sea View",
+        "King Bed"
+      ],
+      "features": [
+        "Smart TV",
+        "Mini Bar",
+        "Hair Dryer",
+        "WiFi Internet Access",
+        "Individually Controlled A/C"
+      ],
+      "url": "https://casadelipe.com/villas/honeymoon-oceanfront-villa-with-private-pool"
+    },
+    {
+      "slug": "honeymoon-ocean-view-villa-with-private-pool",
+      "name": "Honeymoon Ocean View Villa With Private Pool",
+      "size": "44 sqm",
+      "type": "Pool Villa",
+      "guests": "2 Persons",
+      "bed": "King Bed",
+      "summary": "Located near the resort’s swimming pool, a peaceful spot for everyone to unwind.",
+      "description": "These villas offer fantastic views across to Adang Island. Enjoy the vista as you soak in the pool on your private balcony, or admire it from bed through the well-appointed sliding doors.",
+      "amenities": [
+        "44 sqm",
+        "2 Persons",
+        "Private Pool",
+        "Balcony",
+        "Sea View",
+        "King Bed"
+      ],
+      "features": [
+        "Smart TV",
+        "Mini Bar",
+        "Hair Dryer",
+        "WiFi Internet Access",
+        "Individually Controlled A/C"
+      ],
+      "url": "https://casadelipe.com/villas/honeymoon-ocean-view-villa-with-private-pool"
+    },
+    {
+      "slug": "deluxe-ocean-view-villa-with-private-pool",
+      "name": "Deluxe Ocean View Villa With Private Pool",
+      "size": "42 sqm",
+      "type": "Pool Villa",
+      "guests": "2 Persons",
+      "bed": "King or Twin",
+      "summary": "The Deluxe Ocean View Villa With Private Pool has a spacious private balcony overlooking its own pool, surrounded by lush tropical greenery, with ocean views from the top of the hill.",
+      "description": "",
+      "amenities": [
+        "42 sqm",
+        "2 Persons",
+        "Private Pool",
+        "Balcony",
+        "Sea View",
+        "One King Bed or Twin Beds"
+      ],
+      "features": [
+        "Smart TV",
+        "Mini Bar",
+        "Hair Dryer",
+        "WiFi Internet Access",
+        "Individually Controlled A/C"
+      ],
+      "url": "https://casadelipe.com/villas/deluxe-ocean-view-villa-with-private-pool"
+    },
+    {
+      "slug": "family-ocean-view-villa-with-private-pool",
+      "name": "Family Ocean View Villa With Private Pool",
+      "size": "50 sqm",
+      "type": "Family Villa",
+      "guests": "4 Persons",
+      "bed": "Two King Beds",
+      "summary": "Take a dip in the private pool on your terrace and admire unobstructed views of the lush landscape and shoreline, a scene of absolute tranquillity.",
+      "description": "",
+      "amenities": [
+        "50 sqm",
+        "4 Persons",
+        "Private Pool",
+        "Balcony",
+        "Sea View",
+        "Two King Beds"
+      ],
+      "features": [
+        "Smart TV",
+        "Mini Bar",
+        "Hair Dryer",
+        "WiFi Internet Access",
+        "Individually Controlled A/C"
+      ],
+      "url": "https://casadelipe.com/villas/family-ocean-view-villa-with-private-pool"
+    }
+  ],
+  "dining": [
+    {
+      "slug": "the-deck",
+      "name": "The Deck",
+      "kicker": "All-Day Dining Restaurant",
+      "summary": "Open-air dining beside the pool, serving breakfast, lunch and dinner with views of the west shore of Koh Lipe.",
+      "description": "Start the day with breakfast on the terrace, then come back for Thai favourites and international dishes at lunch or dinner. Take a table by the pool and enjoy an unhurried meal in the sea breeze.",
+      "hours": [
+        {
+          "label": "Breakfast",
+          "time": "7.00 AM – 10.30 AM"
+        },
+        {
+          "label": "Lunch",
+          "time": "11.00 AM – 2.00 PM"
+        },
+        {
+          "label": "Dinner",
+          "time": "5.00 PM – 8.00 PM"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Honeymoon Oceanfront Villa Deck",
+          "body": "Reserved exclusively for Honeymoon Oceanfront Villa With Private Pool guests, this spot offers a 180-degree panoramic view of Adang Island, the perfect setting for a romantic dinner."
+        },
+        {
+          "title": "Special Romantic Dinner",
+          "body": "Indulge your culinary fantasies with the ultimate private dining experience, created by the Casa De Lipe team. Arrange the dinner of your dreams at the location of your choice: a romantic dinner for two can be set on the beach, on your balcony or privately on the deck."
+        }
+      ],
+      "url": "https://casadelipe.com/dining/the-deck"
+    },
+    {
+      "slug": "the-red-bar",
+      "name": "The Red Bar",
+      "kicker": "Sunset Drinks",
+      "summary": "Beachfront alfresco bar for fresh juices, classic cocktails, and snacks as the sun drops into the Andaman.",
+      "description": "Sip fresh juices and classic cocktails at this blissful beachfront alfresco bar. Curb afternoon hunger with delicious snacks served right to your lounger. Relax against the glowing backdrop of the sunset and savour a romantic moment, cocktail in hand, as the sun dips below the horizon.",
+      "hours": [
+        {
+          "label": "Lunch",
+          "time": "11.00 AM – 2.00 PM"
+        },
+        {
+          "label": "Dinner",
+          "time": "5.00 PM – 8.00 PM"
+        }
+      ],
+      "url": "https://casadelipe.com/dining/the-red-bar"
+    }
+  ],
+  "experiences": [
+    {
+      "slug": "kayaking",
+      "name": "Kayaking",
+      "category": "sea",
+      "kicker": "60 mins",
+      "summary": "Create your own adventure! Explore the rich marine life of Koh Lipe in one of our clear kayaks and enjoy the amazing sight of coral and fish in the water beneath you.",
+      "description": "Create your own adventure! Explore the rich marine life of Koh Lipe in one of our clear kayaks and enjoy the amazing sight of coral and fish in the water beneath you.",
+      "details": [
+        "Duration: 60 minutes",
+        "Clear kayak over coral gardens",
+        "Best enjoyed in calm morning water"
+      ],
+      "url": "https://casadelipe.com/experiences/kayaking"
+    },
+    {
+      "slug": "massage",
+      "name": "Massage",
+      "category": "wellness",
+      "kicker": "Spa Treatment",
+      "summary": "Indulge in a rejuvenating spa treatment on your balcony or at our spa.",
+      "description": "Indulge in a rejuvenating spa treatment on your balcony or at our spa.",
+      "details": [
+        "Foot Massage: 60 mins",
+        "Traditional Thai Massage: 60 mins",
+        "Traditional Thai Oil Massage: 60 mins",
+        "Tension Reliever: 60 mins"
+      ],
+      "url": "https://casadelipe.com/experiences/massage"
+    },
+    {
+      "slug": "island-tour-join",
+      "name": "Island Tour Join Trip",
+      "category": "sea",
+      "kicker": "5–6 hours",
+      "summary": "Join fellow travellers on a shared boat trip to snorkel around the islands near Koh Lipe, with a guide, snorkelling gear and lunch included.",
+      "description": "A relaxed way to see more of the Andaman in one day. We leave from our private beach in the morning and return in the afternoon.",
+      "details": [
+        "Duration: Approximately 5-6 hours, depending on the tides and weather conditions",
+        "Programme Outline:",
+        "9.30 am Depart from Casa De Lipe’s private beach",
+        "3.00 pm Arrive back at Casa De Lipe",
+        "Included: Transportation, guide, water, snorkelling equipment and life jacket",
+        "Included: Lunch box",
+        "*Please reserve at least 1 day in advance.",
+        "Trips depend on weather conditions."
+      ],
+      "url": "https://casadelipe.com/experiences/island-tour-join"
+    },
+    {
+      "slug": "island-tour-private",
+      "name": "Island Tour Private Trip",
+      "category": "sea",
+      "kicker": "5–6 hours · Private",
+      "summary": "Explore the islands near Koh Lipe on your own private boat with a guide, snorkelling gear and lunch included.",
+      "description": "With the boat reserved for your party, this trip suits couples, families and friends who want a day at sea to themselves.",
+      "details": [
+        "Duration: Approximately 5-6 hours, depending on the tides and weather conditions",
+        "Programme Outline:",
+        "9.30 am Depart from Casa De Lipe’s private beach",
+        "3.00 pm Arrive back at Casa De Lipe",
+        "Included: Transportation, guide, water, snorkelling equipment and life jacket",
+        "Included: Lunch box",
+        "*Please reserve at least 1 day in advance.",
+        "Trips depend on weather conditions."
+      ],
+      "url": "https://casadelipe.com/experiences/island-tour-private"
+    },
+    {
+      "slug": "sunset-catamaran",
+      "name": "Sunset Catamaran Join Trip",
+      "category": "sea",
+      "kicker": "2 hours",
+      "summary": "Enjoy an exciting yet relaxing outing at sea aboard a luxury catamaran, and watch a beautiful sunset in the middle of the Andaman Sea.",
+      "description": "Enjoy an exciting yet relaxing outing at sea aboard a luxury catamaran, and watch a beautiful sunset in the middle of the Andaman Sea.",
+      "details": [
+        "Duration: Approximately 2 hours, depending on the tides and weather conditions",
+        "Included: Snacks and transfer from the resort",
+        "*Please reserve at least 1 day in advance.",
+        "Trips depend on weather conditions."
+      ],
+      "url": "https://casadelipe.com/experiences/sunset-catamaran"
+    }
+  ],
+  "weddings": [
+    {
+      "slug": "romantic-western-wedding",
+      "name": "Romantic Western Wedding Package",
+      "capacity": "Up to 30 guests · Package price includes service charge and applicable tax",
+      "summary": "Say “I do” on the white sand of Koh Lipe, with a beachfront canopy, floral aisle, and a celebrant by the Andaman.",
+      "description": "Celebrate your love amidst the stunning beauty of Koh Lipe. A wedding is a sacred union where two hearts become one — a momentous occasion filled with love, traditions, and cherished memories. This package blends the serenity of Koh Lipe’s beaches with the magic of your love story.",
+      "highlights": [
+        "Romantic bedroom setup on your wedding night",
+        "Personal wedding planner",
+        "Wedding celebrant for vows and rings",
+        "Unity Sand Ceremony",
+        "Resort wedding certificate (non-legal keepsake)",
+        "Beachfront wedding ceremony"
+      ],
+      "ceremony": [
+        "Wedding canopy with floral decorations",
+        "Ceremonial table with flower centrepiece",
+        "Flower petals along the aisle",
+        "4 flower stands, bridal bouquet, groom’s boutonniere, and 4 guest boutonnieres",
+        "Bridal toast with a bottle of sparkling wine"
+      ],
+      "url": "https://casadelipe.com/events/romantic-western-wedding"
+    },
+    {
+      "slug": "thai-serenity-wedding",
+      "name": "Thai Serenity Wedding Experience",
+      "capacity": "Up to 30 guests · Package price includes service charge and applicable tax",
+      "summary": "A traditional Thai ceremony on Koh Lipe — monk blessing, Khan Mak procession, and Rod-Nam-Sang water blessing.",
+      "description": "Discover the essence of Thai wedding traditions on Koh Lipe. A traditional Thai wedding comprises two distinct but equally important parts: the legal and ceremonial aspects. While legal formalities are handled separately, the heart of the ceremony lies in the sacred union witnessed by loved ones.",
+      "highlights": [
+        "Seating for up to 30 guests",
+        "Dedicated wedding planner",
+        "Romantic floral decorations in your room on the wedding night",
+        "Resort exclusive wedding certificate (non-legal)"
+      ],
+      "ceremony": [
+        "Monk Blessing Ceremony",
+        "Khan Mak (engagement tray) procession",
+        "Rod-Nam-Sang water blessing with a conch shell",
+        "Buddhist altar with offerings",
+        "Elegant fabric and floral designs at the ceremony station",
+        "Water blessing altar adorned with flowers",
+        "Wedding garlands for the bride and groom",
+        "Corsages for the groom and special guests"
+      ],
+      "url": "https://casadelipe.com/events/thai-serenity-wedding"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where is Casa De Lipe?",
+      "a": "Casa De Lipe sits on the sunset (west) side of Koh Lipe, Satun — often called the Maldives of Thailand — inside Tarutao National Park, Thailand’s first national marine park. The address is 88 M.8 Koh Lipe, T. Koh Sarai, Mueang Satun, Satun 91000."
+    },
+    {
+      "q": "What time is check-in and check-out?",
+      "a": "Check-in is from 2:00 PM to 8:00 PM. Check-out is from 6:00 AM to 11:00 AM. Please tell us your arrival time if you expect to reach the island later in the afternoon."
+    },
+    {
+      "q": "How do I get to the resort?",
+      "a": "Fly into Hat Yai International Airport or Trang Airport, then take the resort limousine to Pakbara Pier and the ferry to Koh Lipe. Surrounding islands such as Tarutao and Kai can be seen on the way. Our team can arrange the full transfer."
+    },
+    {
+      "q": "How many villas are there?",
+      "a": "There are just 10 villas: Honeymoon Oceanfront, Honeymoon Ocean View, Deluxe Ocean View and Family Ocean View, each with a private pool, balcony and sea view."
+    },
+    {
+      "q": "Is there a private beach?",
+      "a": "Yes. Casa De Lipe has its own private beach on the sunset side of the island. Guests can walk from villa to sand without leaving the property."
+    },
+    {
+      "q": "What time is breakfast, lunch, and dinner?",
+      "a": "Breakfast is served 7.00–10.30 AM, lunch 11.00 AM–2.00 PM, and dinner 5.00–8.00 PM."
+    },
+    {
+      "q": "Can you arrange island tours and kayaking?",
+      "a": "Yes. Clear-kayak sessions, shared or private island tours, sunset catamaran trips, and in-villa or spa massage can be booked through the resort. Tours require reservation at least one day in advance and depend on weather and tides."
+    },
+    {
+      "q": "Do you host weddings?",
+      "a": "Yes. We host western beachfront ceremonies and traditional Thai serenity weddings for up to 30 guests, with a planner, floral décor, and a commemorative resort certificate."
+    },
+    {
+      "q": "Are the villas for sale?",
+      "a": "Selected residences on the sunset side of Lipe Island may be available. Please contact the team for current villa-for-sale details."
+    }
+  ]
+}
