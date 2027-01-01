@@ -4,13 +4,12 @@
  * With GTM, page views and events are pushed to the dataLayer as `{ event, ...params }` for GTM triggers.
  */
 const GTM_ID: string = import.meta.env.VITE_GTM_ID ?? ''
-export const GA_ID: string = import.meta.env.VITE_GA_MEASUREMENT_ID ?? ''
+const GA_ID: string = import.meta.env.VITE_GA_MEASUREMENT_ID ?? ''
 const hasGtm = /^GTM-[A-Z0-9]+$/.test(GTM_ID)
 const hasGa = /^G-[A-Z0-9]+$/.test(GA_ID)
 export const analyticsAvailable = hasGtm || hasGa
 
-export const COOKIE_CONSENT_KEY = 'casa-cookie-consent'
-export const CONSENT_CHANGED_EVENT = 'casa-consent-changed'
+const COOKIE_CONSENT_KEY = 'casa-cookie-consent'
 export type Consent = 'accepted' | 'declined'
 
 type Gtag = (...args: unknown[]) => void
@@ -47,7 +46,6 @@ export function saveConsent(value: Consent) {
   }
   if (value === 'accepted') enableAnalytics()
   else disableAnalytics()
-  window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT))
 }
 
 let loaded = false

@@ -2,7 +2,7 @@ import type { Lang } from './LanguageContext'
 
 type FlagProps = { className?: string }
 
-export function FlagEn({ className }: FlagProps) {
+function FlagEn({ className }: FlagProps) {
   return (
     <svg className={className} viewBox="0 0 60 40" aria-hidden="true">
       <rect width="60" height="40" fill="#012169" />
@@ -14,7 +14,7 @@ export function FlagEn({ className }: FlagProps) {
   )
 }
 
-export function FlagTh({ className }: FlagProps) {
+function FlagTh({ className }: FlagProps) {
   return (
     <svg className={className} viewBox="0 0 60 40" aria-hidden="true">
       <rect width="60" height="40" fill="#A51931" />
@@ -24,7 +24,7 @@ export function FlagTh({ className }: FlagProps) {
   )
 }
 
-export function FlagZh({ className }: FlagProps) {
+function FlagZh({ className }: FlagProps) {
   return (
     <svg className={className} viewBox="0 0 60 40" aria-hidden="true">
       <rect width="60" height="40" fill="#DE2910" />

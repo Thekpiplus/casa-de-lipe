@@ -579,13 +579,6 @@ export const testimonials = [
   },
 ]
 
-export const distances = [
-  { label: 'Private Beach', value: 'On the property', note: 'Sunset shore' },
-  { label: 'Walking Street', value: '10 mins walk', note: 'Island centre' },
-  { label: 'North Point Beach', value: '35 mins walk', note: 'From Hotel' },
-  { label: 'Koh Kai', value: 'Island day trip', note: 'Nearby islands' },
-]
-
 export const homeHighlights = [
   {
     title: 'Private Beach',

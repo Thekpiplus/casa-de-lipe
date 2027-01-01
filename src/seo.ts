@@ -456,7 +456,7 @@ function buildPages(lang: Lang): PageMeta[] {
 const pagesCache: Partial<Record<Lang, PageMeta[]>> = {}
 
 /** Built on first use: Thai and Chinese strings load after this module, so nothing is translated at import time. */
-export function pagesFor(lang: Lang): PageMeta[] {
+function pagesFor(lang: Lang): PageMeta[] {
   const cached = pagesCache[lang]
   if (cached) return cached
   const built = buildPages(lang)

@@ -1,7 +1,7 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { routes } from './routes'
 
-export const router = createBrowserRouter(routes)
+const router = createBrowserRouter(routes)
 
 /** Resolves once the first page's code has loaded, so it replaces the prerendered HTML without a blank frame. */
 export function routerReady(): Promise<void> {

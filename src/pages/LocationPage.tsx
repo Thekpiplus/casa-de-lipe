@@ -1,10 +1,10 @@
-import { SectionHeading } from '../components/SectionHeading'
+import { HighlightGrid } from '../components/HighlightGrid'
 import { MapEmbed } from '../components/MapEmbed'
 import PageHero from '../components/PageHero'
+import { SectionHeading } from '../components/SectionHeading'
 import { site } from '../data/site'
 import { Link } from '../i18n/LocalLink'
 import { useT } from '../i18n/useT'
-import { HighlightGrid } from '../components/HighlightGrid'
 
 export default function LocationPage() {
   const { t } = useT()

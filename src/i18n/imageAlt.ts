@@ -26,7 +26,7 @@ const ROOM_LABEL: Record<string, LocalizedAlt> = {
   },
 }
 
-export function imageFileName(src: string) {
+function imageFileName(src: string) {
   const clean = src.split('?')[0] ?? src
   return clean.split('/').pop() || clean
 }
@@ -38,7 +38,7 @@ function titleFromFile(file: string) {
     .replace(/\b\w/g, (ch) => ch.toUpperCase())
 }
 
-export function autoImageAlt(src: string, lang: Lang, hint?: string): string {
+function autoImageAlt(src: string, lang: Lang, hint?: string): string {
   const file = imageFileName(src)
   const base = file.replace(/\.[^.]+$/, '').toLowerCase()
 

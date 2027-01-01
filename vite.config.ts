@@ -16,7 +16,7 @@ function imageAltPlugin(): Plugin {
     },
     configureServer(server) {
       syncImageAlts()
-      server.watcher.add([path.resolve('public'), path.resolve('src/assets')])
+      server.watcher.add(path.resolve('public'))
       const refresh = (file: string) => {
         const normalized = file.replace(/\\/g, '/')
         if (normalized.includes('/public/_img/')) return
@@ -26,7 +26,7 @@ function imageAltPlugin(): Plugin {
       }
       server.watcher.on('add', (file) => {
         const normalized = file.replace(/\\/g, '/')
-        const inImageDir = normalized.includes('/public/') || normalized.includes('/src/assets/')
+        const inImageDir = normalized.includes('/public/')
         if (inImageDir && CONVERTIBLE_IMAGE.test(file)) {
           // Wait for the copy to finish before reading the file.
           setTimeout(() => void convertImages([file]), 500)

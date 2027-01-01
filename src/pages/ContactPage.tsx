@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
-import { SectionHeading } from '../components/SectionHeading'
+import type Lenis from 'lenis'
 import { trackEvent } from '../analytics'
 import { MapEmbed } from '../components/MapEmbed'
 import PageHero from '../components/PageHero'
+import { SectionHeading } from '../components/SectionHeading'
 import { SocialLinks } from '../components/SocialLinks'
 import { experiences, faqs, villas, weddings } from '../data/catalog'
 import { site } from '../data/site'
 import { addDays, isISODate, resortToday } from '../dates'
 import { keepThaiWords } from '../i18n/thaiNoBreak'
 import { useT } from '../i18n/useT'
-import type Lenis from 'lenis'
 
 const interests = [
   { value: 'booking', label: 'Villa reservation' },

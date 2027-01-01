@@ -1,5 +1,5 @@
 /**
- * Converts every PNG/JPEG/GIF/BMP/TIFF/AVIF under public/ and src/assets/ to WebP,
+ * Converts every PNG/JPEG/GIF/BMP/TIFF/AVIF under public/ to WebP,
  * deletes the original and rewrites references to it in src/, scripts/ and index.html.
  *
  * Quality: lossless for PNG/GIF/BMP/TIFF (pixel-identical); JPEG/AVIF are already lossy,
@@ -12,7 +12,7 @@ import path from 'node:path'
 import sharp from 'sharp'
 
 const ROOT = process.cwd()
-const IMAGE_DIRS = ['public', 'src/assets'].map((d) => path.join(ROOT, d))
+const IMAGE_DIRS = ['public'].map((d) => path.join(ROOT, d))
 const REFERENCE_DIRS = ['src', 'scripts'].map((d) => path.join(ROOT, d))
 const REFERENCE_FILES = [path.join(ROOT, 'index.html')]
 const CONVERTIBLE = /\.(png|jpe?g|gif|bmp|tiff?|avif)$/i

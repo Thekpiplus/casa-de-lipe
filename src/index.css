@@ -9,7 +9,6 @@
   --line: #ddd7cc;
   --ocean: #3060b4; /* Ocean Blue — sparingly */
   --gold: var(--ocean);
-  --orange: #252525; /* primary solid CTA = charcoal */
   --orange-hover: #111111;
   --coral: #d51f1f; /* Casa Red — umbrella / chair accent */
   --coral-hover: #b81919;
@@ -2261,64 +2260,22 @@ html:lang(th) .page-hero-title {
   transform: translateX(3px);
 }
 
-.room-card {
-  display: block;
-  color: inherit;
-  transition:
-    box-shadow 0.28s ease,
-    transform 0.28s ease;
-}
-
-.room-card:hover {
-  box-shadow: 0 18px 42px rgba(37, 37, 37, 0.18);
-  transform: translateY(-4px);
-}
-
-.room-card img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  margin-bottom: 16px;
-}
-
-.room-card h3 {
-  font-size: 26px;
-  margin-bottom: 4px;
-}
-
-.room-card p {
-  color: var(--muted);
-  font-size: 13.5px;
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
 /* Parallax band (under Accommodation) */
-.parallax-video {
+.parallax-band {
   position: relative;
   height: min(68vh, 640px);
   overflow: hidden;
   background: var(--dark);
 }
 
-.parallax-video.has-overlay {
+.parallax-band.has-overlay {
   height: auto;
   min-height: min(64vh, 600px);
   display: flex;
   align-items: center;
 }
 
-.parallax-video-media {
+.parallax-band-media {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -2332,12 +2289,12 @@ html:lang(th) .page-hero-title {
 }
 
 /* Aerial clear kayak — keep craft centered, lift color */
-.parallax-video-media.focus-parallax-kayak {
+.parallax-band-media.focus-parallax-kayak {
   object-position: 52% 48%;
   filter: saturate(1.28) contrast(1.06) brightness(1.04);
 }
 
-.parallax-video::after {
+.parallax-band::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -2346,7 +2303,7 @@ html:lang(th) .page-hero-title {
   background: rgba(20, 16, 12, 0.28);
 }
 
-.parallax-video-overlay {
+.parallax-band-overlay {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -2424,19 +2381,19 @@ html:lang(th) .page-hero-title {
 }
 
 @media (max-width: 720px) {
-  .parallax-video:not(.has-overlay) {
+  .parallax-band:not(.has-overlay) {
     height: min(52vh, 420px);
   }
 
-  .parallax-video.has-overlay {
+  .parallax-band.has-overlay {
     min-height: 0;
   }
 
-  .parallax-video-overlay {
+  .parallax-band-overlay {
     padding: 36px 0;
   }
 
-  .parallax-video.has-overlay::after {
+  .parallax-band.has-overlay::after {
     background: rgba(20, 16, 12, 0.52);
   }
 
@@ -2451,7 +2408,6 @@ html:lang(th) .page-hero-title {
   }
 }
 
-.dining-section,
 .dining-page-section {
   background: var(--white);
 }
@@ -2565,150 +2521,7 @@ html:lang(th) .page-hero-title {
   object-position: 50% 42%;
 }
 
-.dining-list {
-  display: grid;
-  gap: 64px;
-  margin-top: 48px;
-}
-
-.dining-feature {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 40px;
-  align-items: center;
-}
-
-.dining-feature-full {
-  width: 100%;
-  padding: 0 20px;
-  box-sizing: border-box;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 36px;
-}
-
-.dining-feature-reverse {
-  grid-template-columns: 0.65fr 1.35fr;
-}
-
-.dining-feature-reverse .dining-feature-media {
-  order: 2;
-}
-
-.dining-feature-reverse .dining-feature-copy {
-  order: 1;
-  padding-left: clamp(24px, 4vw, 56px);
-}
-
-.dining-single-media {
-  display: block;
-  overflow: hidden;
-  height: min(52vw, 420px);
-}
-
-.dining-single-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 38%;
-  transition: transform 0.45s ease;
-}
-
-.dining-single-media:hover img {
-  transform: scale(1.03);
-}
-
-@media (min-width: 901px) {
-  .dining-single-media {
-    height: min(82vh, 860px);
-  }
-}
-
-.dining-feature-copy {
-  text-align: left;
-}
-
-.dining-feature-copy h3 {
-  font-size: clamp(28px, 3vw, 40px);
-  margin-bottom: 14px;
-}
-
-.dining-feature-copy > p {
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.7;
-  max-width: 36ch;
-}
-
-.dining-feature-copy .text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 18px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.dining-feature-copy .text-link:hover .offer-arrow {
-  color: var(--coral);
-  transform: translateX(4px);
-}
-
-.dining-feature-copy .offer-arrow {
-  margin-top: 0;
-}
-
-.dining-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.dining-gallery-item {
-  display: block;
-  overflow: hidden;
-}
-
-.dining-gallery-item img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  height: auto;
-  max-height: 380px;
-  object-fit: cover;
-  transition: transform 0.45s ease;
-}
-
-.dining-feature-full .dining-gallery-item img {
-  max-height: min(44vw, 460px);
-}
-
-.dining-gallery-item:hover img {
-  transform: scale(1.03);
-}
-
 @media (max-width: 900px) {
-  .dining-feature,
-  .dining-feature-full,
-  .dining-feature-reverse {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .dining-feature-reverse .dining-feature-media,
-  .dining-feature-reverse .dining-feature-copy {
-    order: unset;
-  }
-
-  .dining-gallery-item img,
-  .dining-feature-full .dining-gallery-item img {
-    max-height: 220px;
-  }
-
-  .dining-single-media {
-    height: 360px;
-  }
-
   .benefits-on-parallax .section-heading {
     white-space: normal;
     font-size: clamp(28px, 6vw, 40px);
@@ -2718,82 +2531,6 @@ html:lang(th) .page-hero-title {
     grid-template-columns: 1fr;
     gap: 22px;
   }
-}
-
-@media (max-width: 640px) {
-  .dining-feature-full {
-    padding: 0 16px;
-  }
-
-  .dining-gallery {
-    gap: 10px;
-  }
-
-  .dining-gallery-item img,
-  .dining-feature-full .dining-gallery-item img {
-    aspect-ratio: 3 / 4;
-    max-height: 180px;
-  }
-}
-
-.dining-split {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 40px;
-  align-items: center;
-  color: inherit;
-}
-
-.dining-split-reverse {
-  grid-template-columns: 0.95fr 1.05fr;
-}
-
-.dining-split-reverse .dining-split-media {
-  order: 2;
-}
-
-.dining-split-reverse .dining-split-copy {
-  order: 1;
-}
-
-.dining-split-media {
-  overflow: hidden;
-}
-
-.dining-split-media img {
-  width: 100%;
-  height: min(420px, 52vw);
-  object-fit: cover;
-  transition: transform 0.45s ease;
-}
-
-.dining-split:hover .dining-split-media img {
-  transform: scale(1.03);
-}
-
-.dining-split-copy .eyebrow {
-  margin-bottom: 10px;
-}
-
-.dining-split-copy h3 {
-  font-size: clamp(28px, 3vw, 40px);
-  margin-bottom: 14px;
-}
-
-.dining-split-copy > p {
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.7;
-  max-width: 36ch;
-}
-
-.dining-split-copy .offer-arrow {
-  margin-top: 22px;
-}
-
-.dining-split:hover .offer-arrow {
-  color: var(--coral);
-  transform: translateX(4px);
 }
 
 /* Experiences */
@@ -2875,13 +2612,6 @@ html:lang(th) .page-hero-title {
   color: rgba(255, 255, 255, 0.72) !important;
   -webkit-line-clamp: unset !important;
   display: block !important;
-}
-
-.exp-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr 0.85fr 1.15fr;
-  gap: 18px;
-  margin-top: 48px;
 }
 
 .exp-card {
@@ -3153,35 +2883,9 @@ html:lang(zh-Hans) .highlight-card p {
   }
 }
 
-/* Distances */
-.distance-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-top: 40px;
-}
-
-.distance {
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-
-.distance strong {
-  display: block;
-  font-family: var(--serif);
-  font-size: 28px;
-  font-weight: 500;
-  margin: 8px 0 4px;
-}
-
-.distance span {
-  color: var(--muted);
-  font-size: 13px;
-}
-
 /* Skip layout and paint for sections that are still off screen. */
 .section,
-.parallax-video,
+.parallax-band,
 .footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 720px;
@@ -3544,19 +3248,6 @@ html:lang(zh-Hans) .not-found-actions > * {
 .amenity-icon {
   width: 26px;
   height: 26px;
-}
-
-.thumb-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.thumb-row img {
-  width: 100%;
-  height: 92px;
-  object-fit: cover;
 }
 
 .hours {
@@ -4475,12 +4166,7 @@ html:lang(zh-Hans) .not-found-actions > * {
   .detail-grid,
   .footer-grid,
   .quotes,
-  .grid-3,
-  .exp-grid,
-  .distance-row,
-  .form-row,
-  .dining-split,
-  .dining-split-reverse {
+  .form-row {
     grid-template-columns: 1fr;
   }
 
@@ -4497,15 +4183,6 @@ html:lang(zh-Hans) .not-found-actions > * {
 
   .quote:first-child {
     padding-top: 0;
-  }
-
-  .dining-split-reverse .dining-split-media,
-  .dining-split-reverse .dining-split-copy {
-    order: unset;
-  }
-
-  .dining-split-media img {
-    height: 280px;
   }
 
   .exp-card {

@@ -8,7 +8,7 @@ type Props = {
 }
 
 /** Full-bleed image band with subtle scroll parallax and optional overlay. */
-export function ParallaxVideo({ src, alt, children }: Props) {
+export function ParallaxBand({ src, alt, children }: Props) {
   const sectionRef = useRef<HTMLElement>(null)
   const mediaRef = useRef<HTMLImageElement>(null)
 
@@ -45,15 +45,15 @@ export function ParallaxVideo({ src, alt, children }: Props) {
   }, [])
 
   return (
-    <section className={`parallax-video${children ? ' has-overlay' : ''}`} ref={sectionRef}>
+    <section className={`parallax-band${children ? ' has-overlay' : ''}`} ref={sectionRef}>
       <SiteImage
         ref={mediaRef}
-        className="parallax-video-media focus-parallax-kayak"
+        className="parallax-band-media focus-parallax-kayak"
         src={src}
         altHint={alt}
         draggable={false}
       />
-      {children ? <div className="parallax-video-overlay">{children}</div> : null}
+      {children ? <div className="parallax-band-overlay">{children}</div> : null}
     </section>
   )
 }

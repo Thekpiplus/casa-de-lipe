@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { ExperienceCarousel } from '../components/ExperienceCarousel'
+import { HighlightGrid } from '../components/HighlightGrid'
 import { OfferCarousel } from '../components/OfferCarousel'
-import { ParallaxVideo } from '../components/ParallaxVideo'
+import { ParallaxBand } from '../components/ParallaxBand'
 import { ResortTour } from '../components/ResortTour'
 import { SectionHeading } from '../components/SectionHeading'
 import { HERO_IMAGE_SIZES, SiteImage } from '../components/SiteImage'
-import { HighlightGrid } from '../components/HighlightGrid'
 import { WaveLine } from '../components/WaveLine'
 import { experiences, testimonials, villas } from '../data/catalog'
 import { site } from '../data/site'
@@ -179,7 +179,7 @@ export default function HomePage() {
         <OfferCarousel villas={villas} />
       </section>
 
-      <ParallaxVideo src="/images/parallax-clear-kayak.webp?v=1" alt={t('Clear kayak on the Koh Lipe shore')}>
+      <ParallaxBand src="/images/parallax-clear-kayak.webp?v=1" alt={t('Clear kayak on the Koh Lipe shore')}>
         <div className="wrap benefits-on-parallax">
           <div className="benefits-parallax-head">
             <p className="eyebrow">{t('Stay With Us')}</p>
@@ -223,7 +223,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </ParallaxVideo>
+      </ParallaxBand>
 
       <section className="section senses-section">
         <div className="wrap">
@@ -267,7 +267,7 @@ export default function HomePage() {
   )
 }
 
-export function HighlightsSection() {
+function HighlightsSection() {
   const { t } = useT()
   return (
     <section className="section highlights-section">
