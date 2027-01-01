@@ -33,8 +33,8 @@ picture {
 /* Cormorant and Outfit have no Thai or CJK glyphs. Thai keeps Latin in the brand fonts.
    Chinese puts the system CJK face first so each character is not measured against Outfit. */
 html:lang(th) {
-  --serif: 'Cormorant Garamond', 'Noto Serif Thai', Georgia, serif;
-  --sans: 'Outfit', 'Noto Sans Thai', system-ui, sans-serif;
+  --serif: 'Cormorant Garamond', 'Noto Serif Thai', 'Noto Serif Thai Noto Sans', 'Noto Serif Thai Tahoma', 'Noto Serif Thai Leelawadee', Georgia, serif;
+  --sans: 'Outfit', 'Noto Sans Thai', 'Noto Sans Thai Tahoma', 'Noto Sans Thai Leelawadee', system-ui, sans-serif;
 }
 
 /* Wide tracking splits Thai vowel and tone marks and spreads out Chinese characters. */
@@ -1501,6 +1501,11 @@ h1.page-hero-kicker {
 
 .page-hero:not(.page-hero-full) .page-hero-title {
   font-size: clamp(36px, 5vw, 62px);
+}
+
+/* Noto Serif Thai needs a taller line box than the Latin fallback. Keep that box stable. */
+html:lang(th) .page-hero-title {
+  line-height: 1.6;
 }
 
 /* Layout helpers */

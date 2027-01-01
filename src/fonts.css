@@ -124,7 +124,7 @@
   font-style: normal;
   font-weight: 300;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-thai.woff2) format('woff2');
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
@@ -135,7 +135,7 @@
   font-style: normal;
   font-weight: 300;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -146,7 +146,7 @@
   font-style: normal;
   font-weight: 300;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -157,7 +157,7 @@
   font-style: normal;
   font-weight: 400;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-thai.woff2) format('woff2');
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
@@ -168,7 +168,7 @@
   font-style: normal;
   font-weight: 400;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -179,7 +179,7 @@
   font-style: normal;
   font-weight: 400;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -190,7 +190,7 @@
   font-style: normal;
   font-weight: 500;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-thai.woff2) format('woff2');
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
@@ -201,7 +201,7 @@
   font-style: normal;
   font-weight: 500;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -212,7 +212,7 @@
   font-style: normal;
   font-weight: 500;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -223,7 +223,7 @@
   font-style: normal;
   font-weight: 600;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-thai.woff2) format('woff2');
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
@@ -234,7 +234,7 @@
   font-style: normal;
   font-weight: 600;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -245,7 +245,7 @@
   font-style: normal;
   font-weight: 600;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-sans-thai-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -256,7 +256,7 @@
   font-style: normal;
   font-weight: 400;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-serif-thai-normal-thai.woff2) format('woff2');
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
@@ -267,7 +267,7 @@
   font-style: normal;
   font-weight: 400;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-serif-thai-normal-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -278,7 +278,7 @@
   font-style: normal;
   font-weight: 400;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-serif-thai-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -289,7 +289,7 @@
   font-style: normal;
   font-weight: 500;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-serif-thai-normal-thai.woff2) format('woff2');
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
@@ -300,7 +300,7 @@
   font-style: normal;
   font-weight: 500;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-serif-thai-normal-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -311,7 +311,7 @@
   font-style: normal;
   font-weight: 500;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-serif-thai-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -322,7 +322,7 @@
   font-style: normal;
   font-weight: 600;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-serif-thai-normal-thai.woff2) format('woff2');
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
@@ -333,7 +333,7 @@
   font-style: normal;
   font-weight: 600;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-serif-thai-normal-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -344,7 +344,7 @@
   font-style: normal;
   font-weight: 600;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: optional;
   src: url(/fonts/noto-serif-thai-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -447,4 +447,70 @@
   font-display: swap;
   src: url(/fonts/outfit-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* System Thai faces, scaled to the self-hosted Noto metrics so a late webfont does not rewrap. */
+@font-face {
+  font-family: 'Noto Serif Thai Noto Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: local('Noto Sans Thai');
+  size-adjust: 104.87%;
+  ascent-override: 101.51%;
+  descent-override: 50.76%;
+  line-gap-override: 0%;
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Noto Serif Thai Tahoma';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: local('Tahoma');
+  size-adjust: 102.43%;
+  ascent-override: 103.92%;
+  descent-override: 51.97%;
+  line-gap-override: 0%;
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Noto Serif Thai Leelawadee';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: local('Leelawadee UI');
+  size-adjust: 112.94%;
+  ascent-override: 94.25%;
+  descent-override: 47.13%;
+  line-gap-override: 0%;
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Noto Sans Thai Tahoma';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: local('Tahoma');
+  size-adjust: 95.65%;
+  ascent-override: 110.36%;
+  descent-override: 46.46%;
+  line-gap-override: 0%;
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Noto Sans Thai Leelawadee';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: local('Leelawadee UI');
+  size-adjust: 105.7%;
+  ascent-override: 99.87%;
+  descent-override: 42.05%;
+  line-gap-override: 0%;
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
 }
